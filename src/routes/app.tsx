@@ -1,0 +1,356 @@
+import { Link, Outlet, createFileRoute, useRouterState, useNavigate } from "@tanstack/react-router";
+import {
+  LayoutDashboard, GitBranch, MessagesSquare, FileText, Network,
+  BarChart3, Settings, Search, Bell, Code2, Command, LogOut, Loader2, FileCode, Folder
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
+import { isAuthenticated, getUser, clearToken, apiFetch } from "@/lib/auth";
+import { toast } from "sonner";
+
+export const Route = createFileRoute("/app")({
+  component: AppLayout,
+});
+
+const nav: { to: string; label: string; icon: typeof LayoutDashboard; exact?: boolean }[] = [
+  { to: "/app", label: "Dashboard", icon: LayoutDashboard, exact: true },
+  { to: "/app/repositories", label: "Repositories", icon: GitBranch },
+  { to: "/app/chat", label: "AI Chat", icon: MessagesSquare },
+  { to: "/app/docs", label: "Documentation", icon: FileText },
+  { to: "/app/graph", label: "Dependency Graph", icon: Network },
+  { to: "/app/architecture", label: "Architecture", icon: Code2 },
+  { to: "/app/analytics", label: "Analytics", icon: BarChart3 },
+  { to: "/app/settings", label: "Settings", icon: Settings },
+];
+
+function AppLayout() {
+  const navigate = useNavigate();
+  const [verified, setVerified] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  // Dynamic user & repo stats state
+  const [user, setUserState] = useState(getUser());
+  const [repoCount, setRepoCount] = useState(0);
+
+  // Command Menu search modal states
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchResults, setSearchResults] = useState<any[]>([]);
+  const [isSearching, setIsSearching] = useState(false);
+
+  // Session verification and initial metadata fetch
+  useEffect(() => {
+    if (!isAuthenticated()) {
+      navigate({ to: "/login" });
+    } else {
+      setVerified(true);
+      fetchRepoCount();
+    }
+  }, [navigate]);
+
+  // Read actual repository counts from API
+  const fetchRepoCount = async () => {
+    try {
+      const res = await apiFetch("/repositories");
+      const data = await res.json();
+      if (data.success && data.repositories) {
+        setRepoCount(data.repositories.length);
+      }
+    } catch (err) {
+      console.error("Failed to load repositories count:", err);
+    }
+  };
+
+  // Event listeners for profile changes and repository indices
+  useEffect(() => {
+    const handleStorageChange = () => {
+      setUserState(getUser());
+    };
+    window.addEventListener("storage", handleStorageChange);
+    
+    // Custom trigger to refresh repository limits
+    window.addEventListener("repositories-changed", fetchRepoCount);
+
+    // Keyboard shortcut for Command Menu (Cmd + K or Ctrl + K)
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        setCmdOpen((open) => !open);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("repositories-changed", fetchRepoCount);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  // Quick hybrid search query execution inside Command Menu modal
+  useEffect(() => {
+    if (!searchQuery.trim()) {
+      setSearchResults([]);
+      return;
+    }
+
+    const delayDebounceFn = setTimeout(async () => {
+      setIsSearching(true);
+      try {
+        const res = await apiFetch(`/search?q=${encodeURIComponent(searchQuery)}`);
+        const data = await res.json();
+        if (data.success && data.results) {
+          setSearchResults(data.results);
+        }
+      } catch (err) {
+        console.error("Command menu search error:", err);
+      } finally {
+        setIsSearching(false);
+      }
+    }, 400); // 400ms debounce
+
+    return () => clearTimeout(delayDebounceFn);
+  }, [searchQuery]);
+
+  if (!verified) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background text-foreground">
+        <div className="text-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent mx-auto" />
+          <p className="mt-4 text-sm text-muted-foreground font-medium">Verifying session...</p>
+        </div>
+      </div>
+    );
+  }
+
+  const userInitials = user?.name 
+    ? user.name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2) 
+    : "CX";
+
+  return (
+    <div className="flex min-h-screen bg-background text-foreground">
+      {/* Sidebar navigation */}
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar lg:flex">
+        <div className="flex h-16 items-center gap-2 border-b border-sidebar-border px-5">
+          <div className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-primary to-fuchsia-500 shadow-glow">
+            <Code2 className="h-4 w-4 text-primary-foreground" />
+          </div>
+          <span className="text-lg font-semibold tracking-tight">Codex</span>
+          <Badge variant="outline" className="ml-1 border-primary/30 text-[10px] text-primary">BETA</Badge>
+        </div>
+        
+        <nav className="flex-1 space-y-0.5 p-3 overflow-y-auto">
+          {nav.map((item) => {
+            const active = item.exact ? pathname === item.to : pathname.startsWith(item.to);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
+                  active
+                    ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                    : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
+                )}
+              >
+                <item.icon className={cn("h-4 w-4", active && "text-primary")} />
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Dynamic repository limits tracker */}
+        <div className="border-t border-sidebar-border p-3">
+          <div className="glass rounded-xl p-3 text-xs">
+            <div className="font-medium text-foreground">Free plan</div>
+            <div className="mt-1 text-muted-foreground">{repoCount} of 5 repos used</div>
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
+              <div 
+                className="h-full rounded-full bg-gradient-to-r from-primary to-fuchsia-500 transition-all duration-500" 
+                style={{ width: `${Math.min(100, (repoCount / 5) * 100)}%` }}
+              />
+            </div>
+            <Button size="sm" asChild className="mt-3 w-full cursor-pointer">
+              <Link to="/app/settings">Manage Keys</Link>
+            </Button>
+          </div>
+        </div>
+      </aside>
+
+      {/* Main viewport */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Top Header */}
+        <header className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b border-border bg-background/80 px-4 backdrop-blur-md sm:px-6">
+          <div className="relative w-full max-w-md">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <button 
+              onClick={() => setCmdOpen(true)}
+              className="w-full flex items-center justify-between pl-9 pr-4 py-2 bg-card/60 hover:bg-card border border-input rounded-md text-sm text-muted-foreground cursor-pointer transition-colors"
+            >
+              <span>Search repositories, files, symbols...</span>
+              <kbd className="pointer-events-none flex items-center gap-1 rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                <Command className="h-3 w-3" /> K
+              </kbd>
+            </button>
+          </div>
+          
+          <div className="flex flex-1 items-center justify-end gap-2">
+            <Button variant="ghost" size="icon" className="relative">
+              <Bell className="h-4 w-4" />
+              <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-primary" />
+            </Button>
+            
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="flex items-center gap-2 rounded-full outline-none cursor-pointer">
+                  <Avatar className="h-8 w-8 border border-border">
+                    <AvatarFallback className="bg-gradient-to-br from-primary to-fuchsia-500 text-primary-foreground text-xs font-medium">
+                      {userInitials}
+                    </AvatarFallback>
+                  </Avatar>
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56 bg-card border-border">
+                <DropdownMenuLabel>
+                  <div className="text-sm font-medium">{user?.name || "User"}</div>
+                  <div className="text-xs text-muted-foreground">{user?.email || "user@codex.dev"}</div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator className="bg-border" />
+                <DropdownMenuItem asChild className="cursor-pointer">
+                  <Link to="/app/settings">Settings</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild className="cursor-pointer">
+                  <Link to="/app/repositories">Repositories</Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator className="bg-border" />
+                <DropdownMenuItem 
+                  onClick={() => { clearToken(); navigate({ to: "/login" }); }} 
+                  className="cursor-pointer text-destructive focus:text-destructive focus:bg-destructive/10"
+                >
+                  <LogOut className="mr-2 h-4 w-4" /> Sign out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </header>
+        
+        <main className="min-w-0 flex-1">
+          <Outlet />
+        </main>
+      </div>
+
+      {/* Command Search Menu Dialog */}
+      <Dialog open={cmdOpen} onOpenChange={setCmdOpen}>
+        <DialogContent className="max-w-2xl bg-card border-border p-0 overflow-hidden shadow-2xl">
+          <DialogHeader className="p-4 border-b border-border/80 flex flex-row items-center gap-2">
+            <Search className="h-5 w-5 text-muted-foreground" />
+            <Input 
+              placeholder="Search across files, classes, methods, and variables..." 
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="border-none focus-visible:ring-0 focus-visible:ring-offset-0 px-1 bg-transparent text-base"
+              autoFocus
+            />
+          </DialogHeader>
+          
+          <div className="max-h-[400px] overflow-y-auto p-2">
+            {/* Quick Jumps */}
+            {!searchQuery && (
+              <div className="p-2 space-y-2">
+                <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider px-2">
+                  Navigation
+                </div>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {nav.map((item) => (
+                    <button
+                      key={item.to}
+                      onClick={() => {
+                        setCmdOpen(false);
+                        navigate({ to: item.to });
+                      }}
+                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground/80 hover:bg-muted/60 text-left transition-colors cursor-pointer"
+                    >
+                      <item.icon className="h-4 w-4 text-primary" />
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Loading Search indicators */}
+            {isSearching && (
+              <div className="flex items-center justify-center py-10 gap-2">
+                <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                <span className="text-xs text-muted-foreground">Searching codebases...</span>
+              </div>
+            )}
+
+            {/* Search results list */}
+            {searchQuery && !isSearching && searchResults.length > 0 && (
+              <div className="space-y-1">
+                <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider px-3 py-1">
+                  Code Matches
+                </div>
+                {searchResults.map((res: any) => {
+                  const node = res.node;
+                  const filePath = node.filePath.split(/[\\/]/).pop();
+                  return (
+                    <button
+                      key={node.id}
+                      onClick={() => {
+                        setCmdOpen(false);
+                        // Redirect to chat with prefilled context search or repo page
+                        navigate({ 
+                          to: "/app/chat", 
+                          search: { repoId: node.repoId } 
+                        });
+                        toast.success(`Selected matching file: ${filePath}`);
+                      }}
+                      className="w-full flex items-start gap-3 rounded-lg px-3 py-2.5 hover:bg-muted/80 text-left transition-colors cursor-pointer border border-transparent hover:border-border/60"
+                    >
+                      <div className="grid h-8 w-8 shrink-0 place-items-center rounded bg-primary/10 text-primary">
+                        <FileCode className="h-4 w-4" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm font-semibold text-foreground truncate">
+                            {node.name}
+                          </span>
+                          <span className="text-[10px] font-mono text-muted-foreground uppercase border border-border/60 rounded px-1 shrink-0 bg-background/50">
+                            {node.type}
+                          </span>
+                        </div>
+                        <div className="text-xs text-muted-foreground truncate mt-0.5">
+                          {filePath} • Lines {node.startLine}-{node.endLine}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* No matches fallback */}
+            {searchQuery && !isSearching && searchResults.length === 0 && (
+              <div className="text-center py-10 space-y-2 text-muted-foreground">
+                <AlertCircle className="h-8 w-8 mx-auto text-muted-foreground/60" />
+                <div className="text-sm font-semibold">No results found</div>
+                <p className="text-xs">
+                  We couldn't find any code entities matching "{searchQuery}" in your indexed repositories.
+                </p>
+              </div>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}

@@ -1,0 +1,69 @@
+const IS_SERVER = typeof window === "undefined";
+
+export interface User {
+  id: string;
+  email: string;
+  name: string;
+}
+
+export function getToken(): string | null {
+  if (IS_SERVER) return null;
+  return localStorage.getItem("codex_auth_token");
+}
+
+export function setToken(token: string): void {
+  if (IS_SERVER) return;
+  localStorage.setItem("codex_auth_token", token);
+}
+
+export function clearToken(): void {
+  if (IS_SERVER) return;
+  localStorage.removeItem("codex_auth_token");
+  localStorage.removeItem("codex_auth_user");
+}
+
+export function getUser(): User | null {
+  if (IS_SERVER) return null;
+  const userStr = localStorage.getItem("codex_auth_user");
+  if (!userStr) return null;
+  try {
+    return JSON.parse(userStr);
+  } catch {
+    return null;
+  }
+}
+
+export function setUser(user: User): void {
+  if (IS_SERVER) return;
+  localStorage.setItem("codex_auth_user", JSON.stringify(user));
+}
+
+export function isAuthenticated(): boolean {
+  return !!getToken();
+}
+
+/**
+ * Custom fetch wrapper that appends JWT Authorization header and handles 401 redirect to login.
+ */
+export async function apiFetch(url: string, options: RequestInit = {}): Promise<Response> {
+  const headers = new Headers(options.headers || {});
+  
+  const token = getToken();
+  if (token) {
+    headers.set("Authorization", `Bearer ${token}`);
+  }
+
+  const response = await fetch(url, {
+    ...options,
+    headers,
+  });
+
+  if (response.status === 401 && !IS_SERVER) {
+    clearToken();
+    if (window.location.pathname !== "/login" && window.location.pathname !== "/register") {
+      window.location.href = "/login";
+    }
+  }
+
+  return response;
+}

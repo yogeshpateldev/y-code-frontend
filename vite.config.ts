@@ -1,0 +1,52 @@
+import { defineConfig } from "vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import react from "@vitejs/plugin-react";
+import tsconfigPaths from "vite-tsconfig-paths";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  plugins: [
+    tsconfigPaths(),
+    tanstackStart({
+      server: { entry: "server" }
+    }),
+    react(),
+    tailwindcss()
+  ],
+  server: {
+    proxy: {
+      '/auth': {
+        target: 'http://127.0.0.1:3000',
+        changeOrigin: true,
+      },
+      '/index': {
+        target: 'http://127.0.0.1:3000',
+        changeOrigin: true,
+      },
+      '/search': {
+        target: 'http://127.0.0.1:3000',
+        changeOrigin: true,
+      },
+      '/query': {
+        target: 'http://127.0.0.1:3000',
+        changeOrigin: true,
+      },
+      '/file': {
+        target: 'http://127.0.0.1:3000',
+        changeOrigin: true,
+      },
+      '/stats': {
+        target: 'http://127.0.0.1:3000',
+        changeOrigin: true,
+      },
+      '/repositories': {
+        target: 'http://127.0.0.1:3000',
+        changeOrigin: true,
+      },
+      '/settings': {
+        target: 'http://127.0.0.1:3000',
+        changeOrigin: true,
+      },
+    },
+  },
+});
