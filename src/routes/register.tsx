@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Github, Loader2 } from "lucide-react";
 import { useState } from "react";
-import { setToken, setUser } from "@/lib/auth";
+import { setToken, setUser, apiFetch } from "@/lib/auth";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/register")({
@@ -30,7 +30,7 @@ function RegisterPage() {
     setLoading(true);
 
     try {
-      const response = await fetch("/auth/register", {
+      const response = await apiFetch("/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, password }),

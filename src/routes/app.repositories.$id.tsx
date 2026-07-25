@@ -9,6 +9,7 @@ import { ChevronRight, Folder, File as FileIcon, Star, GitBranch, FileCode2, Clo
 import { fileTree, repositories } from "@/lib/mock-data";
 import { RepoStatusBadge } from "@/components/repo-status";
 import { cn } from "@/lib/utils";
+import { apiFetch } from "@/lib/auth";
 
 export const Route = createFileRoute("/app/repositories/$id")({
   head: ({ params }) => ({
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/app/repositories/$id")({
   }),
   loader: async ({ params }) => {
     try {
-      const res = await fetch(`/repositories/${params.id}`);
+      const res = await apiFetch(`/repositories/${params.id}`);
       if (!res.ok) throw notFound();
       const data = await res.json();
       return { repo: data.repository };
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/app/repositories/$id")({
 });
 
 function RepoDetail() {
-  const { repo } = Route.useLoaderData();
+  const { repo } = Route.useLoaderData() as { repo: any };
   const [fileTreeData, setFileTreeData] = useState<TreeNode[]>([]);
   const [loadingFiles, setLoadingFiles] = useState(true);
   const [activeFilePath, setActiveFilePath] = useState<string | null>(null);
@@ -41,7 +42,7 @@ function RepoDetail() {
 
   useEffect(() => {
     setLoadingFiles(true);
-    fetch(`/repositories/${repo.id}/files`)
+    apiFetch(`/repositories/${repo.id}/files`)
       .then(res => res.json())
       .then(data => {
         if (data.success && data.files) {
@@ -60,7 +61,7 @@ function RepoDetail() {
     setActiveFileContent("");
 
     try {
-      const res = await fetch(`/file?path=${encodeURIComponent(filePath)}`);
+      const res = await apiFetch(`/file?path=${encodeURIComponent(filePath)}`);
       const data = await res.json();
       if (data.success) {
         setActiveFileContent(data.content);
