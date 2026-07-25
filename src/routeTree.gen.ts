@@ -20,8 +20,8 @@ import { Route as AppArchitectureRouteImport } from './routes/app.architecture'
 import { Route as AppChatRouteImport } from './routes/app.chat'
 import { Route as AppDocsRouteImport } from './routes/app.docs'
 import { Route as AppGraphRouteImport } from './routes/app.graph'
-import { Route as AppRepositoriesRouteImport } from './routes/app.repositories'
 import { Route as AppSettingsRouteImport } from './routes/app.settings'
+import { Route as AppRepositoriesIndexRouteImport } from './routes/app.repositories.index'
 import { Route as AppRepositoriesIdRouteImport } from './routes/app.repositories.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -79,20 +79,20 @@ const AppGraphRoute = AppGraphRouteImport.update({
   path: '/graph',
   getParentRoute: () => AppRoute,
 } as any)
-const AppRepositoriesRoute = AppRepositoriesRouteImport.update({
-  id: '/repositories',
-  path: '/repositories',
-  getParentRoute: () => AppRoute,
-} as any)
 const AppSettingsRoute = AppSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => AppRoute,
 } as any)
+const AppRepositoriesIndexRoute = AppRepositoriesIndexRouteImport.update({
+  id: '/repositories/',
+  path: '/repositories/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppRepositoriesIdRoute = AppRepositoriesIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AppRepositoriesRoute,
+  id: '/repositories/$id',
+  path: '/repositories/$id',
+  getParentRoute: () => AppRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -106,10 +106,10 @@ export interface FileRoutesByFullPath {
   '/app/chat': typeof AppChatRoute
   '/app/docs': typeof AppDocsRoute
   '/app/graph': typeof AppGraphRoute
-  '/app/repositories': typeof AppRepositoriesRouteWithChildren
   '/app/settings': typeof AppSettingsRoute
   '/app/': typeof AppIndexRoute
   '/app/repositories/$id': typeof AppRepositoriesIdRoute
+  '/app/repositories/': typeof AppRepositoriesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -121,10 +121,10 @@ export interface FileRoutesByTo {
   '/app/chat': typeof AppChatRoute
   '/app/docs': typeof AppDocsRoute
   '/app/graph': typeof AppGraphRoute
-  '/app/repositories': typeof AppRepositoriesRouteWithChildren
   '/app/settings': typeof AppSettingsRoute
   '/app': typeof AppIndexRoute
   '/app/repositories/$id': typeof AppRepositoriesIdRoute
+  '/app/repositories': typeof AppRepositoriesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -138,10 +138,10 @@ export interface FileRoutesById {
   '/app/chat': typeof AppChatRoute
   '/app/docs': typeof AppDocsRoute
   '/app/graph': typeof AppGraphRoute
-  '/app/repositories': typeof AppRepositoriesRouteWithChildren
   '/app/settings': typeof AppSettingsRoute
   '/app/': typeof AppIndexRoute
   '/app/repositories/$id': typeof AppRepositoriesIdRoute
+  '/app/repositories/': typeof AppRepositoriesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -156,10 +156,10 @@ export interface FileRouteTypes {
     | '/app/chat'
     | '/app/docs'
     | '/app/graph'
-    | '/app/repositories'
     | '/app/settings'
     | '/app/'
     | '/app/repositories/$id'
+    | '/app/repositories/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -171,10 +171,10 @@ export interface FileRouteTypes {
     | '/app/chat'
     | '/app/docs'
     | '/app/graph'
-    | '/app/repositories'
     | '/app/settings'
     | '/app'
     | '/app/repositories/$id'
+    | '/app/repositories'
   id:
     | '__root__'
     | '/'
@@ -187,10 +187,10 @@ export interface FileRouteTypes {
     | '/app/chat'
     | '/app/docs'
     | '/app/graph'
-    | '/app/repositories'
     | '/app/settings'
     | '/app/'
     | '/app/repositories/$id'
+    | '/app/repositories/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -280,13 +280,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGraphRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/repositories': {
-      id: '/app/repositories'
-      path: '/repositories'
-      fullPath: '/app/repositories'
-      preLoaderRoute: typeof AppRepositoriesRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/app/settings': {
       id: '/app/settings'
       path: '/settings'
@@ -294,27 +287,22 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettingsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/repositories/': {
+      id: '/app/repositories/'
+      path: '/repositories'
+      fullPath: '/app/repositories/'
+      preLoaderRoute: typeof AppRepositoriesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/repositories/$id': {
       id: '/app/repositories/$id'
-      path: '/$id'
+      path: '/repositories/$id'
       fullPath: '/app/repositories/$id'
       preLoaderRoute: typeof AppRepositoriesIdRouteImport
-      parentRoute: typeof AppRepositoriesRoute
+      parentRoute: typeof AppRoute
     }
   }
 }
-
-interface AppRepositoriesRouteChildren {
-  AppRepositoriesIdRoute: typeof AppRepositoriesIdRoute
-}
-
-const AppRepositoriesRouteChildren: AppRepositoriesRouteChildren = {
-  AppRepositoriesIdRoute: AppRepositoriesIdRoute,
-}
-
-const AppRepositoriesRouteWithChildren = AppRepositoriesRoute._addFileChildren(
-  AppRepositoriesRouteChildren,
-)
 
 interface AppRouteChildren {
   AppAnalyticsRoute: typeof AppAnalyticsRoute
@@ -322,9 +310,10 @@ interface AppRouteChildren {
   AppChatRoute: typeof AppChatRoute
   AppDocsRoute: typeof AppDocsRoute
   AppGraphRoute: typeof AppGraphRoute
-  AppRepositoriesRoute: typeof AppRepositoriesRouteWithChildren
   AppSettingsRoute: typeof AppSettingsRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppRepositoriesIdRoute: typeof AppRepositoriesIdRoute
+  AppRepositoriesIndexRoute: typeof AppRepositoriesIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -333,9 +322,10 @@ const AppRouteChildren: AppRouteChildren = {
   AppChatRoute: AppChatRoute,
   AppDocsRoute: AppDocsRoute,
   AppGraphRoute: AppGraphRoute,
-  AppRepositoriesRoute: AppRepositoriesRouteWithChildren,
   AppSettingsRoute: AppSettingsRoute,
   AppIndexRoute: AppIndexRoute,
+  AppRepositoriesIdRoute: AppRepositoriesIdRoute,
+  AppRepositoriesIndexRoute: AppRepositoriesIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

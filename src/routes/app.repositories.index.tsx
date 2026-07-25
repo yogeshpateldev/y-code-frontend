@@ -13,7 +13,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { apiFetch } from "@/lib/auth";
 
-export const Route = createFileRoute("/app/repositories")({
+export const Route = createFileRoute("/app/repositories/")({
   head: () => ({ meta: [{ title: "Repositories — Codex" }, { name: "description", content: "Manage your indexed GitHub repositories." }] }),
   component: RepositoriesPage,
 });
