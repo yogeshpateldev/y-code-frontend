@@ -47,13 +47,28 @@ export function isAuthenticated(): boolean {
  */
 export async function apiFetch(url: string, options: RequestInit = {}): Promise<Response> {
   const headers = new Headers(options.headers || {});
-  
+
   const token = getToken();
   if (token) {
     headers.set("Authorization", `Bearer ${token}`);
   }
 
-  const response = await fetch(url, {
+  // Load active mode and API base URL from env
+  const activeEnv = (typeof import.meta !== "undefined" && import.meta.env?.VITE_ENV) || "development";
+  const apiBase = (activeEnv === "production" && typeof import.meta !== "undefined" && import.meta.env?.VITE_API_URL) || "";
+  
+  if (!IS_SERVER) {
+    console.log(`[Codex API] Active Mode: ${activeEnv}. Base URL:`, apiBase || "(Local Proxy)");
+  }
+
+  let targetUrl = url;
+  if (apiBase && !url.startsWith("http")) {
+    const cleanBase = apiBase.endsWith("/") ? apiBase.slice(0, -1) : apiBase;
+    const cleanUrl = url.startsWith("/") ? url : `/${url}`;
+    targetUrl = `${cleanBase}${cleanUrl}`;
+  }
+
+  const response = await fetch(targetUrl, {
     ...options,
     headers,
   });

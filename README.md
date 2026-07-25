@@ -102,3 +102,23 @@ proxy: {
 }
 ```
 This ensures that the client code communicates with backend endpoints natively relative to local origin (e.g. `/auth/login` maps correctly).
+
+---
+
+## 🚀 Vercel + Render Deployment & Environment Variables
+
+When deploying Codex as a split application (hosting the frontend client on **Vercel** and the backend API server on **Render**):
+
+### 1. Configure the Frontend Environment Variable
+On Vercel, you need to add an environment variable to let the frontend bundle point to your Render backend API directly instead of the local proxy:
+
+1. Go to your project settings in the **Vercel Dashboard**.
+2. Navigate to **Environment Variables**.
+3. Create a new variable:
+   - **Key:** `VITE_API_URL`
+   - **Value:** `https://your-backend.onrender.com` (replace with your actual Render service URL, make sure there is no trailing slash).
+4. Save and trigger a redeploy of your Vercel project.
+
+### 2. Configure CORS on the Backend
+To allow the browser to send requests from your Vercel URL to your Render backend, ensure that CORS is properly allowed on Render by configuring your Vercel domain in your backend settings, or setting up appropriate headers in your Fastify server.
+
