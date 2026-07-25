@@ -54,8 +54,8 @@ export async function apiFetch(url: string, options: RequestInit = {}): Promise<
   }
 
   // Load active mode and API base URL from env
-  const activeEnv = (typeof import.meta !== "undefined" && import.meta.env?.VITE_ENV) || "development";
-  const apiBase = (activeEnv === "production" && typeof import.meta !== "undefined" && import.meta.env?.VITE_API_URL) || "";
+  const activeEnv = import.meta.env.VITE_ENV || "development";
+  const apiBase = activeEnv === "production" ? (import.meta.env.VITE_API_URL || "") : "";
   
   if (!IS_SERVER) {
     console.log(`[Codex API] Active Mode: ${activeEnv}. Base URL:`, apiBase || "(Local Proxy)");
