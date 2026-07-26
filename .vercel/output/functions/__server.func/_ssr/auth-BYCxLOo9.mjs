@@ -1,0 +1,61 @@
+//#region node_modules/.nitro/vite/services/ssr/assets/auth-BYCxLOo9.js
+var IS_SERVER = typeof window === "undefined";
+function getToken() {
+	if (IS_SERVER) return null;
+	return localStorage.getItem("codex_auth_token");
+}
+function setToken(token) {
+	if (IS_SERVER) return;
+	localStorage.setItem("codex_auth_token", token);
+}
+function clearToken() {
+	if (IS_SERVER) return;
+	localStorage.removeItem("codex_auth_token");
+	localStorage.removeItem("codex_auth_user");
+}
+function getUser() {
+	if (IS_SERVER) return null;
+	const userStr = localStorage.getItem("codex_auth_user");
+	if (!userStr) return null;
+	try {
+		return JSON.parse(userStr);
+	} catch {
+		return null;
+	}
+}
+function setUser(user) {
+	if (IS_SERVER) return;
+	localStorage.setItem("codex_auth_user", JSON.stringify(user));
+}
+function isAuthenticated() {
+	return !!getToken();
+}
+function getApiUrl(path) {
+	if (IS_SERVER) return "";
+	const apiBase = "http://localhost:3000";
+	return `${apiBase.endsWith("/") ? apiBase.slice(0, -1) : apiBase}${path.startsWith("/") ? path : `/${path}`}`;
+}
+/**
+* Custom fetch wrapper that appends JWT Authorization header and handles 401 redirect to login.
+*/
+async function apiFetch(url, options = {}) {
+	const headers = new Headers(options.headers || {});
+	const token = getToken();
+	if (token) headers.set("Authorization", `Bearer ${token}`);
+	const activeEnv = "development";
+	const apiBase = "http://localhost:3000";
+	if (!IS_SERVER) console.log(`[Codex API] Active Mode: ${activeEnv}. Base URL:`, apiBase);
+	let targetUrl = url;
+	if (!url.startsWith("http")) targetUrl = `${apiBase.endsWith("/") ? apiBase.slice(0, -1) : apiBase}${url.startsWith("/") ? url : `/${url}`}`;
+	const response = await fetch(targetUrl, {
+		...options,
+		headers
+	});
+	if (response.status === 401 && !IS_SERVER) {
+		clearToken();
+		if (window.location.pathname !== "/login" && window.location.pathname !== "/register") window.location.href = "/login";
+	}
+	return response;
+}
+//#endregion
+export { getUser as a, setUser as c, getToken as i, clearToken as n, isAuthenticated as o, getApiUrl as r, setToken as s, apiFetch as t };

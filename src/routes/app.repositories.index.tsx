@@ -6,12 +6,12 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { GitBranch, Star, FileCode2, Trash2, RefreshCw, ExternalLink, Plus, Search } from "lucide-react";
+import { GitBranch, Star, FileCode2, Trash2, RefreshCw, ExternalLink, Plus, Search, Lock, Github } from "lucide-react";
 import { repositories } from "@/lib/mock-data";
 import { RepoStatusBadge } from "@/components/repo-status";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { apiFetch } from "@/lib/auth";
+import { apiFetch, getApiUrl, getToken } from "@/lib/auth";
 
 export const Route = createFileRoute("/app/repositories/")({
   head: () => ({ meta: [{ title: "Repositories — Codex" }, { name: "description", content: "Manage your indexed GitHub repositories." }] }),
@@ -40,6 +40,11 @@ function RepositoriesPage() {
 
   useEffect(() => {
     fetchRepos();
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("open_github") === "true") {
+      setOpen(true);
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
   }, []);
 
   const handleReindex = async (repo: any) => {
@@ -189,15 +194,45 @@ function AddRepoDialog({ open, setOpen, onCompleted }: { open: boolean; setOpen:
   const [logs, setLogs] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!path.trim()) return;
+  // GitHub integration states
+  const [activeTab, setActiveTab] = useState<"github" | "manual">("github");
+  const [gitHubRepos, setGitHubRepos] = useState<any[]>([]);
+  const [githubLoading, setGithubLoading] = useState(false);
+  const [githubError, setGithubError] = useState<string | null>(null);
+  const [githubSearch, setGithubSearch] = useState("");
+
+  const fetchGithubRepos = async () => {
+    setGithubLoading(true);
+    setGithubError(null);
+    try {
+      const res = await apiFetch("/auth/github/repos");
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setGitHubRepos(data.repositories || []);
+      } else {
+        setGithubError(data.error || "Failed to fetch GitHub repositories.");
+      }
+    } catch (err: any) {
+      setGithubError(err.message || "Failed to connect to server.");
+    } finally {
+      setGithubLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (open && activeTab === "github") {
+      fetchGithubRepos();
+    }
+  }, [open, activeTab]);
+
+  const startIndexing = async (targetPath: string) => {
+    if (!targetPath.trim()) return;
 
     setStatus("loading");
     setLogs([`[${new Date().toLocaleTimeString()}] Submitting indexing request...`]);
     setError(null);
 
-    const repoId = getRepoId(path);
+    const repoId = getRepoId(targetPath);
     let isFinished = false;
 
     // Start polling repository logs in DB
@@ -234,7 +269,7 @@ function AddRepoDialog({ open, setOpen, onCompleted }: { open: boolean; setOpen:
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ path }),
+        body: JSON.stringify({ path: targetPath }),
       });
 
       const data = await response.json();
@@ -254,7 +289,7 @@ function AddRepoDialog({ open, setOpen, onCompleted }: { open: boolean; setOpen:
 
       if (response.ok && data.success) {
         setStatus("success");
-        toast.success(`Repository at "${path}" indexed successfully!`);
+        toast.success(`Repository at "${targetPath}" indexed successfully!`);
         onCompleted();
       } else {
         setStatus("error");
@@ -270,6 +305,11 @@ function AddRepoDialog({ open, setOpen, onCompleted }: { open: boolean; setOpen:
     }
   };
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    startIndexing(path);
+  };
+
   const handleClose = () => {
     setOpen(false);
     // Reset states after close animation completes
@@ -277,6 +317,7 @@ function AddRepoDialog({ open, setOpen, onCompleted }: { open: boolean; setOpen:
       setStatus("idle");
       setLogs([]);
       setError(null);
+      setGithubSearch("");
     }, 300);
   };
 
@@ -294,22 +335,142 @@ function AddRepoDialog({ open, setOpen, onCompleted }: { open: boolean; setOpen:
         </DialogHeader>
 
         {status === "idle" ? (
-          <form className="space-y-4 py-2" onSubmit={handleSubmit}>
-            <div className="space-y-1.5">
-              <Label htmlFor="path">Local Directory Path or Git URL</Label>
-              <Input 
-                id="path" 
-                placeholder="e.g. src or https://github.com/owner/repo.git" 
-                value={path} 
-                onChange={(e) => setPath(e.target.value)} 
-                required 
-              />
+          <div className="space-y-4 py-2 flex-1 flex flex-col min-h-0">
+            {/* Tabs Header */}
+            <div className="flex border-b border-border">
+              <button
+                type="button"
+                className={cn(
+                  "flex-1 pb-2.5 text-sm font-semibold border-b-2 text-center transition-colors",
+                  activeTab === "github"
+                    ? "border-primary text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
+                )}
+                onClick={() => setActiveTab("github")}
+              >
+                GitHub Account
+              </button>
+              <button
+                type="button"
+                className={cn(
+                  "flex-1 pb-2.5 text-sm font-semibold border-b-2 text-center transition-colors",
+                  activeTab === "manual"
+                    ? "border-primary text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
+                )}
+                onClick={() => setActiveTab("manual")}
+              >
+                Local / Custom Git URL
+              </button>
             </div>
-            <DialogFooter>
-              <Button type="button" variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
-              <Button type="submit">Start indexing</Button>
-            </DialogFooter>
-          </form>
+
+            {/* GitHub Tab Content */}
+            {activeTab === "github" && (
+              <div className="flex-1 flex flex-col min-h-0 space-y-3">
+                {githubLoading && (
+                  <div className="flex-1 flex items-center justify-center py-12">
+                    <RefreshCw className="h-6 w-6 animate-spin text-primary" />
+                    <span className="ml-2 text-sm text-muted-foreground">Loading repositories...</span>
+                  </div>
+                )}
+
+                {githubError && (
+                  <div className="flex-1 flex flex-col items-center justify-center text-center py-8 px-4 space-y-4">
+                    <div className="rounded-full bg-destructive/10 p-3 text-destructive">
+                      <Github className="h-6 w-6" />
+                    </div>
+                    <div className="space-y-1.5 max-w-sm">
+                      <h4 className="text-sm font-semibold">GitHub Integration Needed</h4>
+                      <p className="text-xs text-muted-foreground leading-normal">
+                        {githubError}
+                      </p>
+                    </div>
+                    <Button 
+                      type="button" 
+                      onClick={() => { window.location.href = getApiUrl(`/auth/github?action=link_repo&token=${getToken() || ""}`); }}
+                      className="shadow-glow"
+                    >
+                      <Github className="mr-2 h-4 w-4" /> Connect GitHub Account
+                    </Button>
+                  </div>
+                )}
+
+                {!githubLoading && !githubError && (
+                  <>
+                    <div className="relative">
+                      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                      <Input
+                        value={githubSearch}
+                        onChange={(e) => setGithubSearch(e.target.value)}
+                        placeholder="Search your GitHub repositories..."
+                        className="pl-9"
+                      />
+                    </div>
+
+                    <div className="flex-1 min-h-[220px] max-h-[350px] overflow-y-auto border border-border rounded-lg bg-background divide-y divide-border pr-1">
+                      {gitHubRepos.filter(r => r.name.toLowerCase().includes(githubSearch.toLowerCase())).length === 0 ? (
+                        <div className="text-center py-12 text-sm text-muted-foreground">
+                          No repositories found.
+                        </div>
+                      ) : (
+                        gitHubRepos
+                          .filter(r => r.name.toLowerCase().includes(githubSearch.toLowerCase()))
+                          .map((repo) => (
+                            <div key={repo.id} className="flex items-center justify-between p-3.5 hover:bg-muted/40 transition-colors">
+                              <div className="space-y-1 min-w-0 flex-1 mr-4">
+                                <div className="flex items-center gap-1.5 flex-wrap">
+                                  <span className="font-semibold text-sm truncate">{repo.name}</span>
+                                  {repo.private && (
+                                    <Badge variant="secondary" className="gap-1 text-[10px] px-1.5 py-0">
+                                      <Lock className="h-3 w-3" /> Private
+                                    </Badge>
+                                  )}
+                                  <span className="text-[11px] text-muted-foreground font-mono">{repo.language}</span>
+                                </div>
+                                <p className="text-xs text-muted-foreground line-clamp-1 break-words leading-normal">
+                                  {repo.description || "No description provided."}
+                                </p>
+                                <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
+                                  <span className="flex items-center gap-0.5"><Star className="h-3 w-3 fill-amber-400 text-amber-400" /> {repo.stars}</span>
+                                  <span className="text-muted-foreground font-mono text-[9px] break-all">{repo.fullName}</span>
+                                </div>
+                              </div>
+                              <Button 
+                                type="button" 
+                                size="sm" 
+                                onClick={() => { setPath(repo.htmlUrl); startIndexing(repo.htmlUrl); }}
+                              >
+                                Import
+                              </Button>
+                            </div>
+                          ))
+                      )}
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
+
+            {/* Manual / Local Tab Content */}
+            {activeTab === "manual" && (
+              <form className="space-y-4" onSubmit={handleSubmit}>
+                <div className="space-y-1.5">
+                  <Label htmlFor="path">Local Directory Path or Git URL</Label>
+                  <Input 
+                    id="path" 
+                    placeholder="e.g. src or https://github.com/owner/repo.git" 
+                    value={path} 
+                    onChange={(e) => setPath(e.target.value)} 
+                    required 
+                  />
+                </div>
+                <DialogFooter>
+                  <Button type="button" variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
+                  <Button type="submit">Start indexing</Button>
+                </DialogFooter>
+              </form>
+            )}
+          </div>
         ) : (
           <div className="space-y-4 py-2 flex-1 flex flex-col min-h-0">
             <div className="flex items-center justify-between text-sm font-medium">

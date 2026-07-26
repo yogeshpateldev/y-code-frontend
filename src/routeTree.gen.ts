@@ -21,6 +21,7 @@ import { Route as AppChatRouteImport } from './routes/app.chat'
 import { Route as AppDocsRouteImport } from './routes/app.docs'
 import { Route as AppGraphRouteImport } from './routes/app.graph'
 import { Route as AppSettingsRouteImport } from './routes/app.settings'
+import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as AppRepositoriesIndexRouteImport } from './routes/app.repositories.index'
 import { Route as AppRepositoriesIdRouteImport } from './routes/app.repositories.$id'
 
@@ -84,6 +85,11 @@ const AppSettingsRoute = AppSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AppRoute,
 } as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppRepositoriesIndexRoute = AppRepositoriesIndexRouteImport.update({
   id: '/repositories/',
   path: '/repositories/',
@@ -107,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/app/docs': typeof AppDocsRoute
   '/app/graph': typeof AppGraphRoute
   '/app/settings': typeof AppSettingsRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/app/': typeof AppIndexRoute
   '/app/repositories/$id': typeof AppRepositoriesIdRoute
   '/app/repositories/': typeof AppRepositoriesIndexRoute
@@ -122,6 +129,7 @@ export interface FileRoutesByTo {
   '/app/docs': typeof AppDocsRoute
   '/app/graph': typeof AppGraphRoute
   '/app/settings': typeof AppSettingsRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/app': typeof AppIndexRoute
   '/app/repositories/$id': typeof AppRepositoriesIdRoute
   '/app/repositories': typeof AppRepositoriesIndexRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   '/app/docs': typeof AppDocsRoute
   '/app/graph': typeof AppGraphRoute
   '/app/settings': typeof AppSettingsRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/app/': typeof AppIndexRoute
   '/app/repositories/$id': typeof AppRepositoriesIdRoute
   '/app/repositories/': typeof AppRepositoriesIndexRoute
@@ -157,6 +166,7 @@ export interface FileRouteTypes {
     | '/app/docs'
     | '/app/graph'
     | '/app/settings'
+    | '/auth/callback'
     | '/app/'
     | '/app/repositories/$id'
     | '/app/repositories/'
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
     | '/app/docs'
     | '/app/graph'
     | '/app/settings'
+    | '/auth/callback'
     | '/app'
     | '/app/repositories/$id'
     | '/app/repositories'
@@ -188,6 +199,7 @@ export interface FileRouteTypes {
     | '/app/docs'
     | '/app/graph'
     | '/app/settings'
+    | '/auth/callback'
     | '/app/'
     | '/app/repositories/$id'
     | '/app/repositories/'
@@ -199,6 +211,7 @@ export interface RootRouteChildren {
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -287,6 +300,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettingsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/app/repositories/': {
       id: '/app/repositories/'
       path: '/repositories'
@@ -336,6 +356,7 @@ const rootRouteChildren: RootRouteChildren = {
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

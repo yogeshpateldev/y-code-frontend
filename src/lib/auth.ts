@@ -42,6 +42,18 @@ export function isAuthenticated(): boolean {
   return !!getToken();
 }
 
+export function getApiUrl(path: string): string {
+  if (IS_SERVER) return "";
+  const activeEnv = import.meta.env.VITE_ENV || "development";
+  const apiBase = activeEnv === "production" 
+    ? (import.meta.env.VITE_API_URL || "") 
+    : "http://localhost:3000";
+  
+  const cleanBase = apiBase.endsWith("/") ? apiBase.slice(0, -1) : apiBase;
+  const cleanPath = path.startsWith("/") ? path : `/${path}`;
+  return `${cleanBase}${cleanPath}`;
+}
+
 /**
  * Custom fetch wrapper that appends JWT Authorization header and handles 401 redirect to login.
  */
@@ -55,7 +67,9 @@ export async function apiFetch(url: string, options: RequestInit = {}): Promise<
 
   // Load active mode and API base URL from env
   const activeEnv = import.meta.env.VITE_ENV || "development";
-  const apiBase = activeEnv === "production" ? (import.meta.env.VITE_API_URL || "") : "";
+  const apiBase = activeEnv === "production" 
+    ? (import.meta.env.VITE_API_URL || "") 
+    : "http://localhost:3000";
   
   if (!IS_SERVER) {
     console.log(`[Codex API] Active Mode: ${activeEnv}. Base URL:`, apiBase || "(Local Proxy)");

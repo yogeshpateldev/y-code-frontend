@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Github, Loader2 } from "lucide-react";
 import { useState } from "react";
-import { setToken, setUser, apiFetch } from "@/lib/auth";
+import { setToken, setUser, apiFetch, getApiUrl } from "@/lib/auth";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/login")({
@@ -54,7 +54,15 @@ function LoginPage() {
       subtitle="Sign in to access your codebases."
       footer={<>Don't have an account? <Link to="/register" className="text-primary hover:underline">Create one</Link></>}
     >
-      <Button variant="outline" className="w-full" disabled={loading}><Github className="mr-2 h-4 w-4" /> Continue with GitHub</Button>
+      <Button 
+        type="button"
+        variant="outline" 
+        className="w-full" 
+        disabled={loading}
+        onClick={() => { window.location.href = getApiUrl("/auth/github?action=login"); }}
+      >
+        <Github className="mr-2 h-4 w-4" /> Continue with GitHub
+      </Button>
       <div className="relative py-2 text-center text-xs text-muted-foreground">
         <span className="relative z-10 bg-card px-3">or</span>
         <div className="absolute inset-x-0 top-1/2 h-px bg-border" />

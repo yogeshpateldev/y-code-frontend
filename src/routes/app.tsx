@@ -6,7 +6,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -37,6 +36,47 @@ function AppLayout() {
   // Dynamic user & repo stats state
   const [user, setUserState] = useState(getUser());
   const [repoCount, setRepoCount] = useState(0);
+
+  // Notifications states
+  const [notifications, setNotifications] = useState<any[]>([]);
+
+  const fetchNotifications = async () => {
+    try {
+      const res = await apiFetch("/auth/notifications");
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setNotifications(data.notifications || []);
+      }
+    } catch (err) {
+      console.error("Failed to fetch notifications:", err);
+    }
+  };
+
+  const handleMarkAllRead = async () => {
+    try {
+      const res = await apiFetch("/auth/notifications/read", { method: "POST" });
+      if (res.ok) {
+        setNotifications(prev => prev.map(n => ({ ...n, isRead: 1 })));
+      }
+    } catch (err) {
+      console.error("Failed to mark notifications as read:", err);
+    }
+  };
+
+  useEffect(() => {
+    // Initial fetch on verify
+    if (verified) {
+      fetchNotifications();
+    }
+  }, [verified]);
+
+  useEffect(() => {
+    if (!verified) return;
+    const interval = setInterval(fetchNotifications, 8000);
+    return () => clearInterval(interval);
+  }, [verified]);
+
+  const unreadCount = notifications.filter(n => !n.isRead).length;
 
   // Command Menu search modal states
   const [cmdOpen, setCmdOpen] = useState(false);
@@ -142,7 +182,6 @@ function AppLayout() {
             <Code2 className="h-4 w-4 text-primary-foreground" />
           </div>
           <span className="text-lg font-semibold tracking-tight">Codex</span>
-          <Badge variant="outline" className="ml-1 border-primary/30 text-[10px] text-primary">BETA</Badge>
         </div>
         
         <nav className="flex-1 space-y-0.5 p-3 overflow-y-auto">
@@ -202,11 +241,53 @@ function AppLayout() {
           </div>
           
           <div className="flex flex-1 items-center justify-end gap-2">
-            <Button variant="ghost" size="icon" className="relative">
-              <Bell className="h-4 w-4" />
-              <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-primary" />
-            </Button>
-            
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="relative cursor-pointer">
+                  <Bell className="h-4 w-4" />
+                  {unreadCount > 0 && (
+                    <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+                  )}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-80 bg-card border-border p-2 space-y-1">
+                <div className="flex items-center justify-between px-2 py-1.5 border-b border-border">
+                  <span className="text-xs font-semibold text-foreground">Notifications</span>
+                  {unreadCount > 0 && (
+                    <button 
+                      onClick={handleMarkAllRead}
+                      className="text-[10px] text-primary hover:underline font-semibold cursor-pointer"
+                    >
+                      Mark all as read
+                    </button>
+                  )}
+                </div>
+                
+                <div className="max-h-[260px] overflow-y-auto pr-1 divide-y divide-border/60">
+                  {notifications.length === 0 ? (
+                    <div className="text-center py-8 text-xs text-muted-foreground">
+                      No notifications yet.
+                    </div>
+                  ) : (
+                    notifications.map((n) => (
+                      <div 
+                        key={n.id} 
+                        className={cn(
+                          "px-2 py-2.5 text-xs transition-colors",
+                          !n.isRead ? "bg-muted/40 font-medium" : "text-muted-foreground"
+                        )}
+                      >
+                        <p className="leading-relaxed text-foreground">{n.message}</p>
+                        <span className="text-[9px] text-muted-foreground/60 mt-1 block font-mono">
+                          {new Date(n.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        </span>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button className="flex items-center gap-2 rounded-full outline-none cursor-pointer">

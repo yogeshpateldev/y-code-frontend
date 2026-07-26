@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Github, Loader2 } from "lucide-react";
 import { useState } from "react";
-import { setToken, setUser, apiFetch } from "@/lib/auth";
+import { setToken, setUser, apiFetch, getApiUrl } from "@/lib/auth";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/register")({
@@ -59,7 +59,15 @@ function RegisterPage() {
       subtitle="Start indexing your first repository in seconds."
       footer={<>Already have an account? <Link to="/login" className="text-primary hover:underline">Sign in</Link></>}
     >
-      <Button variant="outline" className="w-full" disabled={loading}><Github className="mr-2 h-4 w-4" /> Continue with GitHub</Button>
+      <Button 
+        type="button"
+        variant="outline" 
+        className="w-full" 
+        disabled={loading}
+        onClick={() => { window.location.href = getApiUrl("/auth/github?action=register"); }}
+      >
+        <Github className="mr-2 h-4 w-4" /> Continue with GitHub
+      </Button>
       <div className="relative py-2 text-center text-xs text-muted-foreground">
         <span className="relative z-10 bg-card px-3">or</span>
         <div className="absolute inset-x-0 top-1/2 h-px bg-border" />
