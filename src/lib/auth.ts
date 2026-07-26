@@ -44,10 +44,12 @@ export function isAuthenticated(): boolean {
 
 export function getApiUrl(path: string): string {
   if (IS_SERVER) return "";
-  const activeEnv = import.meta.env.VITE_ENV || "development";
-  const apiBase = activeEnv === "production" 
-    ? (import.meta.env.VITE_API_URL || "") 
-    : "http://localhost:3000";
+  
+  // Dynamically resolve base URL based on active window hostname
+  const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+  const apiBase = isLocal 
+    ? "http://localhost:3000" 
+    : (import.meta.env.VITE_API_URL || window.location.origin);
   
   const cleanBase = apiBase.endsWith("/") ? apiBase.slice(0, -1) : apiBase;
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
@@ -65,14 +67,14 @@ export async function apiFetch(url: string, options: RequestInit = {}): Promise<
     headers.set("Authorization", `Bearer ${token}`);
   }
 
-  // Load active mode and API base URL from env
-  const activeEnv = import.meta.env.VITE_ENV || "development";
-  const apiBase = activeEnv === "production" 
-    ? (import.meta.env.VITE_API_URL || "") 
-    : "http://localhost:3000";
+  // Dynamically resolve base URL based on active window hostname
+  const isLocal = !IS_SERVER && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+  const apiBase = isLocal 
+    ? "http://localhost:3000" 
+    : (import.meta.env.VITE_API_URL || "");
   
   if (!IS_SERVER) {
-    console.log(`[Codex API] Active Mode: ${activeEnv}. Base URL:`, apiBase || "(Local Proxy)");
+    console.log(`[Codex API] Base URL:`, apiBase || "(Local Origin)");
   }
 
   let targetUrl = url;
