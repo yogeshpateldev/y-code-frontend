@@ -6,7 +6,7 @@ import { t as Toaster } from "../_libs/sonner.mjs";
 import { t as Route$15 } from "./app.repositories._id-CbXsqp3O.mjs";
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
 import { t as QueryClientProvider } from "../_libs/tanstack__react-query.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-DePlrFtD.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-ag2BHijK.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var styles_default = "/assets/styles-CWoYmt-0.css";
@@ -305,7 +305,7 @@ var Route$2 = createFileRoute("/app/settings")({
 	}] }),
 	component: lazyRouteComponent($$splitComponentImporter$2, "component")
 });
-var $$splitComponentImporter$1 = () => import("./auth.callback-DQ0NEPQF.mjs");
+var $$splitComponentImporter$1 = () => import("./auth.callback-BP0hZYNH.mjs");
 var Route$1 = createFileRoute("/auth/callback")({
 	head: () => ({ meta: [{ title: "Authenticating — Codex" }, {
 		name: "description",

@@ -37,6 +37,9 @@ function AuthCallbackPage() {
       if (action === "link_repo") {
         toast.success("GitHub account connected successfully!");
         window.location.href = "/app/repositories?open_github=true";
+      } else if (action === "register") {
+        toast.success(`Account created successfully! Welcome, ${name}!`);
+        navigate({ to: "/app" });
       } else {
         toast.success(`Welcome back, ${name}!`);
         navigate({ to: "/app" });

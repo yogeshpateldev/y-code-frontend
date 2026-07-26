@@ -5,7 +5,7 @@ import { f as require_jsx_runtime } from "../_libs/@radix-ui/react-avatar+[...].
 import { P as LoaderCircle } from "../_libs/lucide-react.mjs";
 import { p as useNavigate } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as toast } from "../_libs/sonner.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/auth.callback-DQ0NEPQF.js
+//#region node_modules/.nitro/vite/services/ssr/assets/auth.callback-BP0hZYNH.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function AuthCallbackPage() {
@@ -34,6 +34,9 @@ function AuthCallbackPage() {
 			if (action === "link_repo") {
 				toast.success("GitHub account connected successfully!");
 				window.location.href = "/app/repositories?open_github=true";
+			} else if (action === "register") {
+				toast.success(`Account created successfully! Welcome, ${name}!`);
+				navigate({ to: "/app" });
 			} else {
 				toast.success(`Welcome back, ${name}!`);
 				navigate({ to: "/app" });

@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-BcrcD4iF.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-DuqUtBD7.js
 var tsrStartManifest = () => ({ routes: {
 	__root__: {
 		filePath: "C:/Project/Codebase Intelligence Platform/frontend-main/src/routes/__root.tsx",
@@ -11,7 +11,7 @@ var tsrStartManifest = () => ({ routes: {
 			"/auth/callback"
 		],
 		preloads: [
-			"/assets/index-C1a193B-.js",
+			"/assets/index-CTDmIywW.js",
 			"/assets/jsx-runtime-zN_dTzxO.js",
 			"/assets/link-Beqt4W-X.js",
 			"/assets/useRouter-CzGe6UX2.js"
@@ -19,7 +19,7 @@ var tsrStartManifest = () => ({ routes: {
 		scripts: [{ attrs: {
 			type: "module",
 			async: !0,
-			src: "/assets/index-C1a193B-.js"
+			src: "/assets/index-CTDmIywW.js"
 		} }]
 	},
 	"/": {
@@ -56,7 +56,7 @@ var tsrStartManifest = () => ({ routes: {
 			"/app/repositories/"
 		],
 		preloads: [
-			"/assets/app-6fuu9uvC.js",
+			"/assets/app-C8rQeWqQ.js",
 			"/assets/button-CKbKi2OF.js",
 			"/assets/createLucideIcon-BThawAOt.js",
 			"/assets/chart-column-BmsZKZ6G.js",
@@ -85,7 +85,7 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/Project/Codebase Intelligence Platform/frontend-main/src/routes/forgot-password.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/forgot-password-CmHQcy8t.js",
+			"/assets/forgot-password-C185dflx.js",
 			"/assets/button-CKbKi2OF.js",
 			"/assets/input-D7PxPfA9.js",
 			"/assets/label-zb40Uzry.js",
@@ -96,7 +96,7 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/Project/Codebase Intelligence Platform/frontend-main/src/routes/login.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/login-B5JgqVU9.js",
+			"/assets/login-DEAjWDyR.js",
 			"/assets/button-CKbKi2OF.js",
 			"/assets/github-Df3Ya4CN.js",
 			"/assets/loader-circle-BTDWYkqZ.js",
@@ -109,7 +109,7 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/Project/Codebase Intelligence Platform/frontend-main/src/routes/register.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/register-D-BjWh1a.js",
+			"/assets/register-C6P5v_iB.js",
 			"/assets/button-CKbKi2OF.js",
 			"/assets/github-Df3Ya4CN.js",
 			"/assets/loader-circle-BTDWYkqZ.js",
@@ -122,7 +122,7 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/Project/Codebase Intelligence Platform/frontend-main/src/routes/app.analytics.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/app.analytics-VG0YqWst.js",
+			"/assets/app.analytics-DPrKb1P4.js",
 			"/assets/card-BtEr7TVC.js",
 			"/assets/hard-drive-B9ohpzQ6.js",
 			"/assets/clock-DjE1JOm4.js",
@@ -135,7 +135,7 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/Project/Codebase Intelligence Platform/frontend-main/src/routes/app.architecture.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/app.architecture-CO8AiwtO.js",
+			"/assets/app.architecture-dkZdFlg8.js",
 			"/assets/card-BtEr7TVC.js",
 			"/assets/shield-check-Bfm575dC.js",
 			"/assets/book-open-DR6VBpfZ.js",
@@ -156,7 +156,7 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/Project/Codebase Intelligence Platform/frontend-main/src/routes/app.chat.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/app.chat-C4sHZhyP.js",
+			"/assets/app.chat-BOqEoezP.js",
 			"/assets/select-CxAm5A8n.js",
 			"/assets/file-code-corner-DeEJoNRk.js",
 			"/assets/trash-2-Bve34nOg.js",
@@ -170,7 +170,7 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/Project/Codebase Intelligence Platform/frontend-main/src/routes/app.docs.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/app.docs-D-9ERw8O.js",
+			"/assets/app.docs-CYmNRKwo.js",
 			"/assets/card-BtEr7TVC.js",
 			"/assets/book-open-DR6VBpfZ.js",
 			"/assets/select-CxAm5A8n.js",
@@ -184,7 +184,7 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/Project/Codebase Intelligence Platform/frontend-main/src/routes/app.graph.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/app.graph-BjqT4-pb.js",
+			"/assets/app.graph-DsnXIevA.js",
 			"/assets/card-BtEr7TVC.js",
 			"/assets/select-CxAm5A8n.js",
 			"/assets/circle-alert-JMTPvnFg.js",
@@ -197,7 +197,7 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/Project/Codebase Intelligence Platform/frontend-main/src/routes/app.settings.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/app.settings-K7NLgrYE.js",
+			"/assets/app.settings-CpUlRAt3.js",
 			"/assets/card-BtEr7TVC.js",
 			"/assets/select-CxAm5A8n.js",
 			"/assets/label-zb40Uzry.js"
@@ -206,13 +206,13 @@ var tsrStartManifest = () => ({ routes: {
 	"/auth/callback": {
 		filePath: "C:/Project/Codebase Intelligence Platform/frontend-main/src/routes/auth.callback.tsx",
 		children: void 0,
-		preloads: ["/assets/auth.callback-IChRFJK0.js", "/assets/loader-circle-BTDWYkqZ.js"]
+		preloads: ["/assets/auth.callback-DnvhUgtb.js", "/assets/loader-circle-BTDWYkqZ.js"]
 	},
 	"/app/": {
 		filePath: "C:/Project/Codebase Intelligence Platform/frontend-main/src/routes/app.index.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/app.index-Bar5gA-7.js",
+			"/assets/app.index-n619hAPk.js",
 			"/assets/card-BtEr7TVC.js",
 			"/assets/hard-drive-B9ohpzQ6.js",
 			"/assets/repo-status-DZWUOuMb.js",
@@ -224,7 +224,7 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/Project/Codebase Intelligence Platform/frontend-main/src/routes/app.repositories.$id.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/app.repositories._id-Cdwz5rUV.js",
+			"/assets/app.repositories._id-DmZHcmuJ.js",
 			"/assets/card-BtEr7TVC.js",
 			"/assets/repo-status-DZWUOuMb.js",
 			"/assets/clock-DjE1JOm4.js",
@@ -237,7 +237,7 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/Project/Codebase Intelligence Platform/frontend-main/src/routes/app.repositories.index.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/app.repositories.index-DOzzogkb.js",
+			"/assets/app.repositories.index-DihEWKHc.js",
 			"/assets/card-BtEr7TVC.js",
 			"/assets/repo-status-DZWUOuMb.js",
 			"/assets/file-code-corner-DeEJoNRk.js",
