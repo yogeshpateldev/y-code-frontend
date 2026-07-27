@@ -10,7 +10,7 @@ import { RepoStatusBadge } from "@/components/repo-status";
 import { apiFetch, getUser } from "@/lib/auth";
 
 export const Route = createFileRoute("/app/")({
-  head: () => ({ meta: [{ title: "Dashboard — Codex" }, { name: "description", content: "Your codebase intelligence dashboard." }] }),
+  head: () => ({ meta: [{ title: "Dashboard — YCode" }, { name: "description", content: "Your codebase intelligence dashboard." }] }),
   component: Dashboard,
 });
 

@@ -125,6 +125,19 @@ var Activity = createLucideIcon("activity", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ArrowLeft = createLucideIcon("arrow-left", [["path", {
+	d: "m12 19-7-7 7-7",
+	key: "1l729n"
+}], ["path", {
+	d: "M19 12H5",
+	key: "x3x0zl"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var ArrowRight = createLucideIcon("arrow-right", [["path", {
 	d: "M5 12h14",
 	key: "1ays0h"
@@ -967,6 +980,16 @@ var Mic = createLucideIcon("mic", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Minus = createLucideIcon("minus", [["path", {
+	d: "M5 12h14",
+	key: "1ays0h"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Moon = createLucideIcon("moon", [["path", {
 	d: "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401",
 	key: "kfwtm"
@@ -1560,4 +1583,4 @@ var ZoomOut = createLucideIcon("zoom-out", [
 	}]
 ]);
 //#endregion
-export { CodeXml as $, MessagesSquare as A, HardDrive as B, Plus as C, Moon as D, Move as E, LayoutGrid as F, FileText as G, GitBranch as H, LayoutDashboard as I, ExternalLink as J, FileCode as K, Layers as L, LogOut as M, Lock as N, Mic as O, LoaderCircle as P, Command as Q, Laptop as R, Printer as S, Network as T, Folder as U, Github as V, File as W, Database as X, Download as Y, Cpu as Z, Server as _, Activity as _t, User as a, CircleAlert as at, Save as b, Trash2 as c, ChevronDown as ct, Star as d, Box as dt, Clock as et, Sparkles as f, BookOpen as ft, Settings2 as g, ArrowRight as gt, Settings as h, ArrowUpRight as ht, X as i, CircleCheck as it, Maximize2 as j, MessageSquare as k, Terminal as l, Check as lt, ShieldCheck as m, ArrowUp as mt, ZoomIn as n, CircleX as nt, TriangleAlert as o, ChevronUp as ot, SlidersVertical as p, Bell as pt, FileCodeCorner as q, Zap as r, CircleQuestionMark as rt, TrendingUp as s, ChevronRight as st, ZoomOut as t, Circle as tt, Sun as u, ChartColumn as ut, Send as v, Paperclip as w, RefreshCw as x, Search as y, Key as z };
+export { Command as $, MessageSquare as A, Key as B, Plus as C, Moon as D, Move as E, LoaderCircle as F, File as G, Github as H, LayoutGrid as I, FileCodeCorner as J, FileText as K, LayoutDashboard as L, Maximize2 as M, LogOut as N, Minus as O, Lock as P, Cpu as Q, Layers as R, Printer as S, Network as T, GitBranch as U, HardDrive as V, Folder as W, Download as X, ExternalLink as Y, Database as Z, Server as _, ArrowRight as _t, User as a, CircleCheck as at, Save as b, Trash2 as c, ChevronRight as ct, Star as d, ChartColumn as dt, CodeXml as et, Sparkles as f, Box as ft, Settings2 as g, ArrowUpRight as gt, Settings as h, ArrowUp as ht, X as i, CircleQuestionMark as it, MessagesSquare as j, Mic as k, Terminal as l, ChevronDown as lt, ShieldCheck as m, Bell as mt, ZoomIn as n, Circle as nt, TriangleAlert as o, CircleAlert as ot, SlidersVertical as p, BookOpen as pt, FileCode as q, Zap as r, CircleX as rt, TrendingUp as s, ChevronUp as st, ZoomOut as t, Clock as tt, Sun as u, Check as ut, Send as v, ArrowLeft as vt, Paperclip as w, RefreshCw as x, Search as y, Activity as yt, Laptop as z };

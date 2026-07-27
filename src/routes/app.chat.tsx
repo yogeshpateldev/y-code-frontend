@@ -13,7 +13,7 @@ import { apiFetch } from "@/lib/auth";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/app/chat")({
-  head: () => ({ meta: [{ title: "AI Chat — Codex" }, { name: "description", content: "Chat with your codebase using AI." }] }),
+  head: () => ({ meta: [{ title: "AI Chat — YCode" }, { name: "description", content: "Chat with your codebase using AI." }] }),
   component: ChatPage,
 });
 

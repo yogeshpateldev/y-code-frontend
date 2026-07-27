@@ -14,7 +14,7 @@ import { Loader2, Save, User as UserIcon, Settings2, Key, Sliders, AlertTriangle
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/app/settings")({
-  head: () => ({ meta: [{ title: "Settings — Codex" }, { name: "description", content: "Manage your account and integrations." }] }),
+  head: () => ({ meta: [{ title: "Settings — YCode" }, { name: "description", content: "Manage your account and integrations." }] }),
   component: SettingsPage,
 });
 
@@ -75,13 +75,13 @@ function SettingsPage() {
     loadSettings();
 
     // Read local storage settings UI flags
-    const storedCompact = localStorage.getItem("codex_compact_spacing");
+    const storedCompact = localStorage.getItem("ycode_compact_spacing");
     if (storedCompact === "true") setCompactMode(true);
 
-    const storedTheme = localStorage.getItem("codex_theme") || "dark";
+    const storedTheme = localStorage.getItem("ycode_theme") || "dark";
     setTheme(storedTheme);
 
-    const storedAccent = localStorage.getItem("codex_accent_color") || "indigo";
+    const storedAccent = localStorage.getItem("ycode_accent_color") || "indigo";
     setAccentColor(storedAccent);
   }, []);
 
@@ -151,7 +151,7 @@ function SettingsPage() {
   // Toggle local spacing handler
   const handleToggleCompact = (checked: boolean) => {
     setCompactMode(checked);
-    localStorage.setItem("codex_compact_spacing", checked.toString());
+    localStorage.setItem("ycode_compact_spacing", checked.toString());
     if (checked) {
       document.documentElement.classList.add("compact");
     } else {
@@ -187,7 +187,7 @@ function SettingsPage() {
 
   const handleThemeChange = (newTheme: string) => {
     setTheme(newTheme);
-    localStorage.setItem("codex_theme", newTheme);
+    localStorage.setItem("ycode_theme", newTheme);
 
     const isDark = isDarkTheme(newTheme);
     if (isDark) {
@@ -204,14 +204,14 @@ function SettingsPage() {
 
   const handleAccentChange = (newAccent: string) => {
     setAccentColor(newAccent);
-    localStorage.setItem("codex_accent_color", newAccent);
+    localStorage.setItem("ycode_accent_color", newAccent);
     applyColors(theme, newAccent);
     toast.success(`Accent color set to ${newAccent}`);
   };
 
   const userInitials = profileName
     ? profileName.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2)
-    : "CX";
+    : "YC";
 
   if (loading) {
     return (

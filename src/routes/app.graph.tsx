@@ -14,7 +14,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/app/graph")({
   head: () => ({ 
     meta: [
-      { title: "Dependency Graph — Codex" }, 
+      { title: "Dependency Graph — YCode" }, 
       { name: "description", content: "Interactive dependency graph of your codebase." }
     ] 
   }),

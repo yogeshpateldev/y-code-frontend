@@ -14,7 +14,7 @@ import { apiFetch } from "@/lib/auth";
 export const Route = createFileRoute("/app/repositories/$id")({
   head: ({ params }) => ({
     meta: [
-      { title: `Repository — Codex` },
+      { title: `Repository — YCode` },
       { name: "description", content: `Explore repository ${params.id}` },
     ],
   }),

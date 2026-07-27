@@ -9,7 +9,7 @@ import { setToken, setUser, apiFetch, getApiUrl } from "@/lib/auth";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [{ title: "Sign in — Codex" }, { name: "description", content: "Sign in to your Codex account." }] }),
+  head: () => ({ meta: [{ title: "Sign in — YCode" }, { name: "description", content: "Sign in to your YCode account." }] }),
   component: LoginPage,
 });
 
@@ -18,10 +18,29 @@ function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [emailError, setEmailError] = useState("");
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const handleEmailChange = (val: string) => {
+    setEmail(val);
+    if (val && !emailRegex.test(val)) {
+      setEmailError("Please enter a valid email address.");
+    } else {
+      setEmailError("");
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (loading) return;
+    
+    if (!emailRegex.test(email)) {
+      setEmailError("Please enter a valid email address.");
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -75,10 +94,14 @@ function LoginPage() {
             type="email" 
             placeholder="you@company.com" 
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => handleEmailChange(e.target.value)}
             required 
             disabled={loading}
+            className={emailError ? "border-destructive focus-visible:ring-destructive" : ""}
           />
+          {emailError && (
+            <p className="text-xs text-destructive mt-1 font-medium">{emailError}</p>
+          )}
         </div>
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">

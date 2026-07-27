@@ -8,23 +8,23 @@ export interface User {
 
 export function getToken(): string | null {
   if (IS_SERVER) return null;
-  return localStorage.getItem("codex_auth_token");
+  return localStorage.getItem("ycode_auth_token");
 }
 
 export function setToken(token: string): void {
   if (IS_SERVER) return;
-  localStorage.setItem("codex_auth_token", token);
+  localStorage.setItem("ycode_auth_token", token);
 }
 
 export function clearToken(): void {
   if (IS_SERVER) return;
-  localStorage.removeItem("codex_auth_token");
-  localStorage.removeItem("codex_auth_user");
+  localStorage.removeItem("ycode_auth_token");
+  localStorage.removeItem("ycode_auth_user");
 }
 
 export function getUser(): User | null {
   if (IS_SERVER) return null;
-  const userStr = localStorage.getItem("codex_auth_user");
+  const userStr = localStorage.getItem("ycode_auth_user");
   if (!userStr) return null;
   try {
     return JSON.parse(userStr);
@@ -35,7 +35,7 @@ export function getUser(): User | null {
 
 export function setUser(user: User): void {
   if (IS_SERVER) return;
-  localStorage.setItem("codex_auth_user", JSON.stringify(user));
+  localStorage.setItem("ycode_auth_user", JSON.stringify(user));
 }
 
 export function isAuthenticated(): boolean {
@@ -74,7 +74,7 @@ export async function apiFetch(url: string, options: RequestInit = {}): Promise<
     : (import.meta.env.VITE_API_URL || "");
   
   if (!IS_SERVER) {
-    console.log(`[Codex API] Base URL:`, apiBase || "(Local Origin)");
+    console.log(`[YCode API] Base URL:`, apiBase || "(Local Origin)");
   }
 
   let targetUrl = url;

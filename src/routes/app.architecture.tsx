@@ -20,7 +20,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/app/architecture")({
   head: () => ({
     meta: [
-      { title: "Architecture — Codex" },
+      { title: "Architecture — YCode" },
       { name: "description", content: "System architecture overview and module dependency graph." }
     ]
   }),

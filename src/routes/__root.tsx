@@ -62,9 +62,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Codex — Codebase Intelligence Platform" },
+      { title: "YCode — Codebase Intelligence Platform" },
       { name: "description", content: "Upload GitHub repositories and chat with them. AI-powered code understanding, documentation, and architecture insight." },
-      { property: "og:title", content: "Codex — Codebase Intelligence Platform" },
+      { property: "og:title", content: "YCode — Codebase Intelligence Platform" },
       { property: "og:description", content: "Understand any codebase with AI. Semantic search, docs, and architecture graphs." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -93,7 +93,7 @@ function RootShell({ children }: { children: ReactNode }) {
             __html: `
               try {
                 // Apply compact spacing if set
-                const compact = localStorage.getItem('codex_compact_spacing');
+                const compact = localStorage.getItem('ycode_compact_spacing');
                 if (compact === 'true') {
                   document.documentElement.classList.add('compact');
                 } else {
@@ -101,7 +101,7 @@ function RootShell({ children }: { children: ReactNode }) {
                 }
 
                 // Apply theme
-                const theme = localStorage.getItem('codex_theme') || 'dark';
+                const theme = localStorage.getItem('ycode_theme') || 'dark';
                 const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
                 const isDark = theme === 'dark' || (theme === 'system' && systemPrefersDark);
                 if (isDark) {
@@ -113,7 +113,7 @@ function RootShell({ children }: { children: ReactNode }) {
                 }
 
                 // Apply accent color
-                const accent = localStorage.getItem('codex_accent_color') || 'indigo';
+                const accent = localStorage.getItem('ycode_accent_color') || 'indigo';
                 const colors = {
                   indigo: { dark: 'oklch(0.72 0.19 265)', light: 'oklch(0.62 0.19 265)' },
                   emerald: { dark: 'oklch(0.78 0.18 150)', light: 'oklch(0.65 0.18 150)' },

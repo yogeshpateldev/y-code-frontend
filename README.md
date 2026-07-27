@@ -79,7 +79,7 @@ This layout serves as the parent container for all dashboard activities:
 
 All HTTP calls to the backend are consolidated through `src/lib/auth.ts`:
 
-* **Session Storage:** JWT tokens are stored in the client's `localStorage` as `codex_auth_token`, along with basic user profiles.
+* **Session Storage:** JWT tokens are stored in the client's `localStorage` as `ycode_auth_token`, along with basic user profiles.
 * **`apiFetch` Wrapper:** A tailored wrapper around the browser `fetch` API:
   * Automatically injects the `Authorization: Bearer <token>` header if a token is present.
   * Captures `401 Unauthorized` responses, clears expired tokens, and automatically redirects the client browser back to `/login`.
@@ -107,7 +107,7 @@ This ensures that the client code communicates with backend endpoints natively r
 
 ## 🚀 Vercel + Render Deployment & Environment Variables
 
-When deploying Codex as a split application (hosting the frontend client on **Vercel** and the backend API server on **Render**):
+When deploying YCode as a split application (hosting the frontend client on **Vercel** and the backend API server on **Render**):
 
 ### 1. Configure the Frontend Environment Variable
 On Vercel, you need to add an environment variable to let the frontend bundle point to your Render backend API directly instead of the local proxy:

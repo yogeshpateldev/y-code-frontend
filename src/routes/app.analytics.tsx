@@ -16,7 +16,7 @@ import {
 export const Route = createFileRoute("/app/analytics")({
   head: () => ({ 
     meta: [
-      { title: "Analytics — Codex" }, 
+      { title: "Analytics — YCode" }, 
       { name: "description", content: "Real-time insight into your codebases, queries, and system indexing." }
     ] 
   }),

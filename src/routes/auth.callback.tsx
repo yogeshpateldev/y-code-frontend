@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/auth/callback")({
-  head: () => ({ meta: [{ title: "Authenticating — Codex" }, { name: "description", content: "Finalizing session authentication." }] }),
+  head: () => ({ meta: [{ title: "Authenticating — YCode" }, { name: "description", content: "Finalizing session authentication." }] }),
   component: AuthCallbackPage,
 });
 
