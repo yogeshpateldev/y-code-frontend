@@ -4,7 +4,7 @@ import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
 import { f as require_jsx_runtime } from "../_libs/@radix-ui/react-avatar+[...].mjs";
 import { t as Button } from "./button-BpE9Czok.mjs";
 import { t as Input } from "./input-NvmijQlt.mjs";
-import { F as LoaderCircle, H as Github, vt as ArrowLeft } from "../_libs/lucide-react.mjs";
+import { G as Github, R as LoaderCircle, xt as ArrowLeft } from "../_libs/lucide-react.mjs";
 import { f as Link, p as useNavigate } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as toast } from "../_libs/sonner.mjs";
 import { t as Label } from "./label-AutfcB-T.mjs";

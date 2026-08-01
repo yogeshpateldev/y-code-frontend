@@ -76,7 +76,7 @@ function LoginPage() {
       <Button 
         type="button"
         variant="outline" 
-        className="w-full" 
+        className="w-full btn-shine" 
         disabled={loading}
         onClick={() => { window.location.href = getApiUrl("/auth/github?action=login"); }}
       >
@@ -97,7 +97,7 @@ function LoginPage() {
             onChange={(e) => handleEmailChange(e.target.value)}
             required 
             disabled={loading}
-            className={emailError ? "border-destructive focus-visible:ring-destructive" : ""}
+            className={`input-glow ${emailError ? "border-destructive focus-visible:ring-destructive" : ""}`}
           />
           {emailError && (
             <p className="text-xs text-destructive mt-1 font-medium">{emailError}</p>
@@ -116,9 +116,10 @@ function LoginPage() {
             onChange={(e) => setPassword(e.target.value)}
             required 
             disabled={loading}
+            className="input-glow"
           />
         </div>
-        <Button type="submit" className="w-full shadow-glow" disabled={loading}>
+        <Button type="submit" className="w-full shadow-glow btn-shine" disabled={loading}>
           {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
           Sign in
         </Button>

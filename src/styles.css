@@ -55,7 +55,9 @@
   --shadow-elegant: 0 20px 60px -20px oklch(0 0 0 / 0.6);
 }
 
-/* Dark-first premium theme */
+/* ═══════════════════════════════════════════════════════════════
+   DARK-FIRST PREMIUM THEME
+   ═══════════════════════════════════════════════════════════════ */
 :root {
   --radius: 0.75rem;
   --background: oklch(0.145 0.015 260);
@@ -127,6 +129,9 @@
   --sidebar-ring: oklch(0.62 0.19 265);
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   BASE LAYER
+   ═══════════════════════════════════════════════════════════════ */
 @layer base {
   * {
     border-color: var(--color-border);
@@ -136,12 +141,16 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
   }
   ::selection {
     background: color-mix(in oklab, var(--primary) 40%, transparent);
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   CORE UTILITIES (EXISTING)
+   ═══════════════════════════════════════════════════════════════ */
 @utility glass {
   background: color-mix(in oklab, var(--card) 60%, transparent);
   backdrop-filter: blur(16px) saturate(140%);
@@ -174,6 +183,10 @@
     radial-gradient(600px circle at 20% 10%, color-mix(in oklab, var(--primary) 25%, transparent), transparent 60%),
     radial-gradient(500px circle at 80% 60%, color-mix(in oklab, oklch(0.7 0.2 320) 20%, transparent), transparent 60%);
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   KEYFRAME ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
 
 @keyframes shimmer {
   0% { background-position: -200% 0; }
@@ -217,7 +230,444 @@
   animation: draw-line 1.5s linear infinite;
 }
 
-/* Scrollbar */
+/* ═══════════════════════════════════════════════════════════════
+   ✨ NEW PREMIUM ANIMATIONS & UTILITIES
+   ═══════════════════════════════════════════════════════════════ */
+
+/* --- Noise Texture Overlay --- */
+@utility noise-overlay {
+  position: relative;
+}
+.noise-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+  opacity: 0.5;
+}
+.light .noise-overlay::before {
+  opacity: 0.3;
+}
+
+/* --- Animated Gradient Border --- */
+@keyframes gradient-rotate {
+  0% { --gradient-angle: 0deg; }
+  100% { --gradient-angle: 360deg; }
+}
+@property --gradient-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@utility gradient-border {
+  position: relative;
+  background: var(--card);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--gradient-angle, 0deg),
+    var(--primary),
+    oklch(0.7 0.2 320),
+    oklch(0.7 0.18 200),
+    var(--primary)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: gradient-rotate 4s linear infinite;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+.gradient-border:hover::before {
+  opacity: 1;
+}
+
+/* --- Gradient Border Always Visible Variant --- */
+@utility gradient-border-active {
+  position: relative;
+  background: var(--card);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+.gradient-border-active::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--gradient-angle, 0deg),
+    var(--primary),
+    oklch(0.7 0.2 320),
+    oklch(0.7 0.18 200),
+    var(--primary)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: gradient-rotate 4s linear infinite;
+  opacity: 0.7;
+  z-index: 0;
+}
+
+/* --- 3D Card Tilt on Hover --- */
+@utility card-3d {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
+}
+.card-3d:hover {
+  transform: rotateX(-2deg) rotateY(2deg) translateY(-4px);
+  box-shadow:
+    0 20px 40px -15px color-mix(in oklab, var(--primary) 25%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--primary) 15%, transparent);
+}
+
+/* --- Card Hover Lift + Glow Combo --- */
+@utility card-hover-glow {
+  transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+              box-shadow 0.35s ease,
+              border-color 0.35s ease;
+}
+.card-hover-glow:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 16px 48px -12px color-mix(in oklab, var(--primary) 30%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--primary) 20%, transparent);
+  border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+/* --- Scroll-Reveal: Slide Up --- */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@utility animate-slide-up {
+  animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* --- Scroll-Reveal: Fade In --- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@utility animate-fade-in {
+  animation: fadeIn 0.6s ease both;
+}
+
+/* --- Scroll-Reveal: Scale In --- */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@utility animate-scale-in {
+  animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* --- Staggered Animation Delays --- */
+@utility delay-1 { animation-delay: 0.1s; }
+@utility delay-2 { animation-delay: 0.2s; }
+@utility delay-3 { animation-delay: 0.3s; }
+@utility delay-4 { animation-delay: 0.4s; }
+@utility delay-5 { animation-delay: 0.5s; }
+@utility delay-6 { animation-delay: 0.6s; }
+
+/* --- Button Shine Sweep --- */
+@keyframes shine {
+  from { left: -75%; }
+  to { left: 125%; }
+}
+@utility btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    oklch(1 0 0 / 0.15),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: none;
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  animation: shine 0.6s ease forwards;
+}
+
+/* --- Animated Nav Underline --- */
+@utility nav-underline {
+  position: relative;
+}
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), oklch(0.7 0.2 320));
+  border-radius: 2px;
+  transition: width 0.3s ease, left 0.3s ease;
+}
+.nav-underline:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* --- Gradient Mesh Background --- */
+@utility bg-gradient-mesh {
+  background:
+    radial-gradient(at 0% 0%, color-mix(in oklab, var(--primary) 18%, transparent) 0%, transparent 50%),
+    radial-gradient(at 100% 0%, color-mix(in oklab, oklch(0.7 0.2 320) 15%, transparent) 0%, transparent 50%),
+    radial-gradient(at 50% 100%, color-mix(in oklab, oklch(0.7 0.18 200) 12%, transparent) 0%, transparent 50%),
+    radial-gradient(at 80% 40%, color-mix(in oklab, var(--primary) 10%, transparent) 0%, transparent 40%);
+}
+
+/* --- Floating Orbs --- */
+@keyframes orb-float-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -40px) scale(1.05); }
+  50% { transform: translate(-20px, -60px) scale(0.95); }
+  75% { transform: translate(40px, -20px) scale(1.02); }
+}
+@keyframes orb-float-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-40px, 30px) scale(1.08); }
+  66% { transform: translate(30px, -40px) scale(0.93); }
+}
+@keyframes orb-float-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  20% { transform: translate(50px, 20px) scale(0.97); }
+  50% { transform: translate(-30px, 50px) scale(1.06); }
+  80% { transform: translate(20px, -30px) scale(0.98); }
+}
+@utility animate-orb-1 {
+  animation: orb-float-1 15s ease-in-out infinite;
+}
+@utility animate-orb-2 {
+  animation: orb-float-2 18s ease-in-out infinite;
+}
+@utility animate-orb-3 {
+  animation: orb-float-3 22s ease-in-out infinite;
+}
+
+/* --- Marquee / Infinite Scroll --- */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+@utility animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+/* --- Pulsing Dot Indicator --- */
+@keyframes pulse-dot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 0.4;
+  }
+}
+@utility animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* --- Gradient Fill Animation (for progress bars) --- */
+@keyframes gradient-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@utility animate-gradient-flow {
+  background-size: 200% 200%;
+  animation: gradient-flow 3s ease infinite;
+}
+
+/* --- Notification Bounce --- */
+@keyframes bell-bounce {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(14deg); }
+  30% { transform: rotate(-10deg); }
+  45% { transform: rotate(6deg); }
+  60% { transform: rotate(-4deg); }
+  75% { transform: rotate(0deg); }
+}
+@utility animate-bell-bounce {
+  animation: bell-bounce 0.8s ease;
+}
+
+/* --- Glow Ring (for avatars / icons) --- */
+@keyframes ring-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 40%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--primary) 0%, transparent); }
+}
+@utility animate-ring-pulse {
+  animation: ring-pulse 2s ease-in-out infinite;
+}
+
+/* --- Text Reveal Stagger --- */
+@keyframes text-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px) rotateX(-10deg);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+    filter: blur(0);
+  }
+}
+@utility animate-text-reveal {
+  animation: text-reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* --- Counter Tick Animation --- */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@utility animate-count-up {
+  animation: count-up 0.5s ease-out both;
+}
+
+/* --- Terminal Cursor Blink --- */
+@keyframes terminal-cursor {
+  0%, 100% { border-color: var(--success); }
+  50% { border-color: transparent; }
+}
+
+/* --- Hover Slide Indicator --- */
+@utility hover-slide-indicator {
+  position: relative;
+}
+.hover-slide-indicator::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 0;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--primary), oklch(0.7 0.2 320));
+  transition: height 0.3s ease;
+}
+.hover-slide-indicator:hover::before {
+  height: 60%;
+}
+
+/* --- Sidebar Active Gradient Bar --- */
+@utility sidebar-active-bar {
+  position: relative;
+}
+.sidebar-active-bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15%;
+  width: 3px;
+  height: 70%;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, var(--primary), oklch(0.7 0.2 320));
+  box-shadow: 0 0 8px color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+/* --- Input Focus Glow --- */
+@utility input-glow {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.input-glow:focus,
+.input-glow:focus-within {
+  border-color: color-mix(in oklab, var(--primary) 60%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 15%, transparent),
+              0 0 20px -5px color-mix(in oklab, var(--primary) 25%, transparent);
+}
+
+/* --- Floating Particle Stars (CSS only) --- */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@utility animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+/* --- Gradient text shimmer --- */
+@keyframes text-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@utility gradient-text-animated {
+  background: linear-gradient(
+    90deg,
+    oklch(0.85 0.15 265),
+    oklch(0.75 0.2 320),
+    oklch(0.7 0.18 200),
+    oklch(0.85 0.15 265)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 4s linear infinite;
+}
+
+/* --- Logo Pulse --- */
+@keyframes logo-pulse {
+  0%, 100% {
+    box-shadow: 0 0 12px -3px color-mix(in oklab, var(--primary) 50%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 24px -3px color-mix(in oklab, var(--primary) 80%, transparent);
+  }
+}
+@utility animate-logo-pulse {
+  animation: logo-pulse 3s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SCROLLBAR
+   ═══════════════════════════════════════════════════════════════ */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: oklch(1 0 0 / 0.08); border-radius: 8px; }
@@ -225,7 +675,9 @@
 ::-webkit-scrollbar-thumb:hover { background: oklch(1 0 0 / 0.14); }
 .light ::-webkit-scrollbar-thumb:hover { background: oklch(0 0 0 / 0.14); }
 
-/* Global Compact Spacing Overrides */
+/* ═══════════════════════════════════════════════════════════════
+   COMPACT SPACING OVERRIDES
+   ═══════════════════════════════════════════════════════════════ */
 .compact {
   --radius: 0.5rem;
 }
@@ -275,4 +727,3 @@
 .compact .h-16 {
   height: 3.5rem !important; /* Compress layout headers from h-16 (4rem) to 3.5rem */
 }
-

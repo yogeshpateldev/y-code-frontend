@@ -2,7 +2,7 @@ import { i as __toESM } from "../_runtime.mjs";
 import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
 import { f as require_jsx_runtime } from "../_libs/@radix-ui/react-avatar+[...].mjs";
 import { n as cn } from "./button-BpE9Czok.mjs";
-import { O as Minus } from "../_libs/lucide-react.mjs";
+import { j as Minus } from "../_libs/lucide-react.mjs";
 import { n as jt, t as Lt } from "../_libs/input-otp.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/input-otp-BBVIDnBm.js
 var import_react = /* @__PURE__ */ __toESM(require_react());

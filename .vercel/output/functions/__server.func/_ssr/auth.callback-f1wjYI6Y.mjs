@@ -2,7 +2,7 @@ import { i as __toESM } from "../_runtime.mjs";
 import { c as setUser, s as setToken } from "./auth-BmoC5qFW.mjs";
 import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
 import { f as require_jsx_runtime } from "../_libs/@radix-ui/react-avatar+[...].mjs";
-import { F as LoaderCircle } from "../_libs/lucide-react.mjs";
+import { R as LoaderCircle } from "../_libs/lucide-react.mjs";
 import { p as useNavigate } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as toast } from "../_libs/sonner.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/auth.callback-f1wjYI6Y.js

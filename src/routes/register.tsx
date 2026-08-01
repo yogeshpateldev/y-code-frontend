@@ -184,7 +184,7 @@ function RegisterPage() {
             </InputOTP>
           </div>
           
-          <Button type="submit" className="w-full shadow-glow" disabled={loading || otp.length < 6}>
+          <Button type="submit" className="w-full shadow-glow btn-shine" disabled={loading || otp.length < 6}>
             {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
             Verify & Create Account
           </Button>
@@ -214,7 +214,7 @@ function RegisterPage() {
       <Button 
         type="button"
         variant="outline" 
-        className="w-full" 
+        className="w-full btn-shine" 
         disabled={loading}
         onClick={() => { window.location.href = getApiUrl("/auth/github?action=register"); }}
       >
@@ -234,6 +234,7 @@ function RegisterPage() {
             onChange={(e) => setName(e.target.value)}
             required 
             disabled={loading}
+            className="input-glow"
           />
         </div>
         <div className="space-y-1.5">
@@ -246,7 +247,7 @@ function RegisterPage() {
             onChange={(e) => handleEmailChange(e.target.value)}
             required 
             disabled={loading}
-            className={emailError ? "border-destructive focus-visible:ring-destructive" : ""}
+            className={`input-glow ${emailError ? "border-destructive focus-visible:ring-destructive" : ""}`}
           />
           {emailError && (
             <p className="text-xs text-destructive mt-1 font-medium">{emailError}</p>
@@ -262,13 +263,13 @@ function RegisterPage() {
             onChange={(e) => handlePasswordChange(e.target.value)}
             required 
             disabled={loading}
-            className={passwordError ? "border-destructive focus-visible:ring-destructive" : ""}
+            className={`input-glow ${passwordError ? "border-destructive focus-visible:ring-destructive" : ""}`}
           />
           {passwordError && (
             <p className="text-xs text-destructive mt-1 font-medium">{passwordError}</p>
           )}
         </div>
-        <Button type="submit" className="w-full shadow-glow" disabled={loading}>
+        <Button type="submit" className="w-full shadow-glow btn-shine" disabled={loading}>
           {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
           Continue
         </Button>

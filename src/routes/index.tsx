@@ -1,14 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   ArrowRight, Sparkles, Code2, MessagesSquare, FileText,
   Network, ShieldCheck, Zap, Github, Search, BarChart3, Check,
-  Sun, Moon, Folder, File, Database, Lock,
+  Sun, Moon, Folder, File, Database, Lock, Terminal, Globe, Cpu, Eye,
 } from "lucide-react";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/")(
+  {
   head: () => ({
     meta: [
       { title: "YCode — Chat with any codebase" },
@@ -19,6 +20,45 @@ export const Route = createFileRoute("/")({
   }),
   component: Landing,
 });
+
+/* ═══════════════════════════════════════════════════════════════
+   HELPER: Intersection Observer Hook for scroll-triggered animations
+   ═══════════════════════════════════════════════════════════════ */
+function useInView(threshold = 0.15) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setInView(true); obs.unobserve(el); } },
+      { threshold }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [threshold]);
+  return { ref, inView };
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HELPER: Animated Counter
+   ═══════════════════════════════════════════════════════════════ */
+function AnimatedCounter({ target, suffix = "", duration = 2000 }: { target: number; suffix?: string; duration?: number }) {
+  const [count, setCount] = useState(0);
+  const { ref, inView } = useInView(0.5);
+  useEffect(() => {
+    if (!inView) return;
+    let start = 0;
+    const step = Math.ceil(target / (duration / 16));
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { setCount(target); clearInterval(timer); }
+      else setCount(start);
+    }, 16);
+    return () => clearInterval(timer);
+  }, [inView, target, duration]);
+  return <span ref={ref as any} className="tabular-nums">{count.toLocaleString()}{suffix}</span>;
+}
 
 function Landing() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -65,6 +105,7 @@ function Landing() {
     <div className="min-h-screen bg-background text-foreground transition-colors duration-200">
       <Nav theme={theme} toggleTheme={toggleTheme} />
       <Hero />
+      <StatsStrip />
       <LogoStrip />
       <Features />
       <Architecture />
@@ -75,40 +116,62 @@ function Landing() {
   );
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   NAV — Sticky glass header with animated underlines
+   ═══════════════════════════════════════════════════════════════ */
 function Nav({ theme, toggleTheme }: { theme: 'dark' | 'light'; toggleTheme: () => void }) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 glass">
+    <header
+      className={`sticky top-0 z-50 transition-all duration-500 ${
+        scrolled
+          ? "glass shadow-[0_1px_20px_-6px_oklch(0_0_0/0.3)]"
+          : "bg-transparent border-b border-transparent"
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <Link to="/" className="flex items-center gap-2 group">
-          <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary to-fuchsia-500 shadow-glow transition-transform duration-300 group-hover:scale-105">
+          <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary to-fuchsia-500 animate-logo-pulse transition-transform duration-300 group-hover:scale-110">
             <Code2 className="h-5 w-5 text-primary-foreground" />
           </div>
           <span className="text-lg font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">YCode</span>
         </Link>
         <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex">
-          <a href="#features" className="hover:text-foreground transition-colors">Features</a>
-          <a href="#architecture" className="hover:text-foreground transition-colors">Architecture</a>
-          <a href="#demo" className="hover:text-foreground transition-colors">Demo</a>
-          <a href="#pricing" className="hover:text-foreground transition-colors">Pricing</a>
+          {["features", "architecture", "demo", "pricing"].map((s) => (
+            <a key={s} href={`#${s}`} className="nav-underline hover:text-foreground transition-colors capitalize py-1">
+              {s}
+            </a>
+          ))}
         </nav>
         <div className="flex items-center gap-3">
           <Button
             variant="ghost"
             size="icon"
             onClick={toggleTheme}
-            className="rounded-xl border border-border bg-card/40 hover:bg-accent text-muted-foreground hover:text-foreground transition-all duration-200"
+            className="rounded-xl border border-border bg-card/40 hover:bg-accent text-muted-foreground hover:text-foreground transition-all duration-200 hover:scale-105"
             aria-label="Toggle theme"
           >
             {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </Button>
           <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex rounded-xl"><Link to="/login">Sign in</Link></Button>
-          <Button asChild size="sm" className="rounded-xl shadow-glow hover:opacity-95"><Link to="/register">Get started <ArrowRight className="ml-1.5 h-4 w-4" /></Link></Button>
+          <Button asChild size="sm" className="rounded-xl shadow-glow hover:opacity-95 btn-shine">
+            <Link to="/register">Get started <ArrowRight className="ml-1.5 h-4 w-4" /></Link>
+          </Button>
         </div>
       </div>
     </header>
   );
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   HERO — Gradient mesh bg, staggered reveal, 3D mockup
+   ═══════════════════════════════════════════════════════════════ */
 function Hero() {
   const [activeTab, setActiveTab] = useState<'chat' | 'search' | 'graph'>('chat');
   const [typedText, setTypedText] = useState("");
@@ -133,55 +196,67 @@ function Hero() {
 
   return (
     <section className="relative overflow-hidden bg-grid">
-      <div className="absolute inset-0 bg-radial-glow opacity-80" />
-      <div className="relative mx-auto max-w-7xl px-6 pt-20 pb-28 text-center">
-        <Badge variant="outline" className="mb-6 border-primary/30 bg-primary/10 text-primary px-3 py-1 text-xs">
+      {/* Gradient mesh + floating orbs */}
+      <div className="absolute inset-0 bg-gradient-mesh" />
+      <div className="absolute top-[10%] left-[15%] h-72 w-72 rounded-full bg-primary/15 blur-[120px] animate-orb-1 pointer-events-none" />
+      <div className="absolute bottom-[15%] right-[10%] h-64 w-64 rounded-full bg-fuchsia-500/12 blur-[100px] animate-orb-2 pointer-events-none" />
+      <div className="absolute top-[50%] left-[60%] h-48 w-48 rounded-full bg-cyan-500/10 blur-[80px] animate-orb-3 pointer-events-none" />
+
+      {/* Noise overlay for texture */}
+      <div className="absolute inset-0 noise-overlay pointer-events-none" />
+
+      <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-32 text-center">
+        <Badge variant="outline" className="mb-6 border-primary/30 bg-primary/10 text-primary px-4 py-1.5 text-xs animate-slide-up font-semibold">
           <Sparkles className="mr-1.5 h-3.5 w-3.5" /> Powered by frontier LLMs
         </Badge>
+
         <h1 className="mx-auto max-w-4xl text-5xl font-extrabold tracking-tight sm:text-7xl leading-tight">
-          Chat with any <span className="gradient-text">codebase</span>
+          <span className="animate-text-reveal inline-block">Chat with any </span>
+          <span className="gradient-text-animated animate-text-reveal delay-2 inline-block">codebase</span>
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed">
+
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed animate-slide-up delay-3" style={{ animationFillMode: 'both' }}>
           YCode indexes your GitHub repositories and turns them into an intelligent, searchable knowledge base.
           Ask questions, generate docs, and understand architecture — instantly.
         </p>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <Button asChild size="lg" className="shadow-glow rounded-xl px-6 py-6 text-md font-semibold">
+
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4 animate-slide-up delay-4" style={{ animationFillMode: 'both' }}>
+          <Button asChild size="lg" className="shadow-glow rounded-xl px-8 py-6 text-md font-semibold btn-shine">
             <Link to="/register">Start indexing free <ArrowRight className="ml-2 h-5 w-5" /></Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="rounded-xl px-6 py-6 text-md">
+          <Button asChild size="lg" variant="outline" className="rounded-xl px-8 py-6 text-md hover:scale-[1.02] transition-transform">
             <a href="#demo"><Github className="mr-2 h-5 w-5" /> View demo</a>
           </Button>
         </div>
 
-        {/* Interactive App Mockup Preview */}
-        <div className="mx-auto mt-16 max-w-5xl animate-float">
-          <div className="glass rounded-2xl p-2.5 shadow-elegant border border-border/80">
-            <div className="rounded-xl border border-border bg-card/90 overflow-hidden shadow-inner">
+        {/* Interactive App Mockup Preview — 3D Tilt */}
+        <div className="mx-auto mt-20 max-w-5xl animate-slide-up delay-5" style={{ animationFillMode: 'both' }}>
+          <div className="card-3d glass rounded-2xl p-2.5 shadow-elegant border border-border/80 gradient-border-active noise-overlay">
+            <div className="relative z-10 rounded-xl border border-border bg-card/90 overflow-hidden shadow-inner">
               
               {/* Tab Selector Header */}
               <div className="flex items-center justify-between border-b border-border bg-muted/20 px-4 py-3">
                 <div className="flex gap-1.5">
-                  <div className="h-3 w-3 rounded-full bg-red-500/70" />
-                  <div className="h-3 w-3 rounded-full bg-yellow-500/70" />
-                  <div className="h-3 w-3 rounded-full bg-green-500/70" />
+                  <div className="h-3 w-3 rounded-full bg-red-500/70 hover:bg-red-500 transition-colors" />
+                  <div className="h-3 w-3 rounded-full bg-yellow-500/70 hover:bg-yellow-500 transition-colors" />
+                  <div className="h-3 w-3 rounded-full bg-green-500/70 hover:bg-green-500 transition-colors" />
                 </div>
                 <div className="flex items-center gap-1 bg-card border border-border/60 rounded-lg p-0.5 shadow-sm">
                   <button
                     onClick={() => setActiveTab('chat')}
-                    className={`px-3 py-1 text-xs font-semibold rounded-md transition-all duration-200 ${activeTab === 'chat' ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+                    className={`px-3 py-1 text-xs font-semibold rounded-md transition-all duration-200 ${activeTab === 'chat' ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/30' : 'text-muted-foreground hover:text-foreground'}`}
                   >
                     💬 AI Chat
                   </button>
                   <button
                     onClick={() => setActiveTab('search')}
-                    className={`px-3 py-1 text-xs font-semibold rounded-md transition-all duration-200 ${activeTab === 'search' ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+                    className={`px-3 py-1 text-xs font-semibold rounded-md transition-all duration-200 ${activeTab === 'search' ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/30' : 'text-muted-foreground hover:text-foreground'}`}
                   >
                     🔍 Semantic Search
                   </button>
                   <button
                     onClick={() => setActiveTab('graph')}
-                    className={`px-3 py-1 text-xs font-semibold rounded-md transition-all duration-200 ${activeTab === 'graph' ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+                    className={`px-3 py-1 text-xs font-semibold rounded-md transition-all duration-200 ${activeTab === 'graph' ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/30' : 'text-muted-foreground hover:text-foreground'}`}
                   >
                     🕸️ Dependency Graph
                   </button>
@@ -201,22 +276,22 @@ function Hero() {
                     <div className="flex items-center gap-1.5 text-foreground py-0.5 px-1.5 rounded bg-muted/40 font-semibold">
                       <Folder className="h-3.5 w-3.5 text-yellow-500/80" /> src
                     </div>
-                    <div className="flex items-center gap-1.5 pl-4 py-0.5 hover:text-foreground cursor-pointer">
+                    <div className="flex items-center gap-1.5 pl-4 py-0.5 hover:text-foreground cursor-pointer transition-colors">
                       <Folder className="h-3.5 w-3.5 text-yellow-500/80" /> lib
                     </div>
                     <div className="flex items-center gap-1.5 pl-8 py-0.5 text-primary bg-primary/5 rounded border-l-2 border-primary px-1 font-semibold">
                       <File className="h-3.5 w-3.5 text-primary" /> db.ts
                     </div>
-                    <div className="flex items-center gap-1.5 pl-8 py-0.5 hover:text-foreground cursor-pointer">
+                    <div className="flex items-center gap-1.5 pl-8 py-0.5 hover:text-foreground cursor-pointer transition-colors">
                       <File className="h-3.5 w-3.5 text-muted-foreground/75" /> auth.ts
                     </div>
-                    <div className="flex items-center gap-1.5 pl-4 py-0.5 hover:text-foreground cursor-pointer">
+                    <div className="flex items-center gap-1.5 pl-4 py-0.5 hover:text-foreground cursor-pointer transition-colors">
                       <Folder className="h-3.5 w-3.5 text-yellow-500/80" /> routes
                     </div>
-                    <div className="flex items-center gap-1.5 pl-4 py-0.5 hover:text-foreground cursor-pointer">
+                    <div className="flex items-center gap-1.5 pl-4 py-0.5 hover:text-foreground cursor-pointer transition-colors">
                       <File className="h-3.5 w-3.5 text-muted-foreground/75" /> middleware.ts
                     </div>
-                    <div className="flex items-center gap-1.5 py-0.5 hover:text-foreground cursor-pointer">
+                    <div className="flex items-center gap-1.5 py-0.5 hover:text-foreground cursor-pointer transition-colors">
                       <File className="h-3.5 w-3.5 text-muted-foreground/75" /> package.json
                     </div>
                   </div>
@@ -238,7 +313,7 @@ function Hero() {
                         </div>
 
                         {typingIndex >= chatQuestion.length && (
-                          <div className="flex gap-3 animate-pulse-glow/10">
+                          <div className="flex gap-3 animate-slide-up">
                             <div className="h-8 w-8 rounded-full bg-gradient-to-br from-primary to-fuchsia-500 shadow-glow grid place-items-center shrink-0">
                               <Sparkles className="h-4 w-4 text-primary-foreground" />
                             </div>
@@ -257,10 +332,10 @@ function Hero() {
                               </div>
                               <div className="flex flex-wrap gap-2 items-center">
                                 <span className="text-[10px] uppercase font-bold text-muted-foreground mr-1">References:</span>
-                                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline cursor-pointer bg-primary/5 px-2.5 py-0.5 rounded-full border border-primary/10">
+                                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline cursor-pointer bg-primary/5 px-2.5 py-0.5 rounded-full border border-primary/10 hover:border-primary/30 transition-colors">
                                   <FileText className="h-3 w-3" /> db.ts:10-18
                                 </span>
-                                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground cursor-pointer bg-muted/50 px-2.5 py-0.5 rounded-full border border-border">
+                                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground cursor-pointer bg-muted/50 px-2.5 py-0.5 rounded-full border border-border hover:border-primary/20 transition-colors">
                                   <FileText className="h-3 w-3" /> server.ts:42
                                 </span>
                               </div>
@@ -289,7 +364,7 @@ function Hero() {
                         </div>
                         
                         <div className="space-y-2.5 overflow-y-auto max-h-[190px]">
-                          <div className="p-3 bg-muted/40 rounded-xl border border-border/60 hover:border-primary/40 hover:bg-muted/60 transition-all cursor-pointer shadow-sm">
+                          <div className="p-3 bg-muted/40 rounded-xl border border-border/60 hover:border-primary/40 hover:bg-muted/60 transition-all cursor-pointer shadow-sm hover:-translate-y-0.5">
                             <div className="flex items-center justify-between mb-1.5">
                               <span className="font-mono text-xs font-semibold text-foreground flex items-center gap-1.5">
                                 <File className="h-3.5 w-3.5 text-primary" /> src/lib/db.ts
@@ -301,7 +376,7 @@ function Hero() {
                             </p>
                           </div>
 
-                          <div className="p-3 bg-muted/20 rounded-xl border border-border/40 hover:border-primary/30 hover:bg-muted/40 transition-all cursor-pointer shadow-sm">
+                          <div className="p-3 bg-muted/20 rounded-xl border border-border/40 hover:border-primary/30 hover:bg-muted/40 transition-all cursor-pointer shadow-sm hover:-translate-y-0.5">
                             <div className="flex items-center justify-between mb-1.5">
                               <span className="font-mono text-xs font-semibold text-muted-foreground flex items-center gap-1.5">
                                 <File className="h-3.5 w-3.5" /> src/server.ts
@@ -342,25 +417,25 @@ function Hero() {
                         </div>
 
                         {/* Connected Node 1 */}
-                        <div className="absolute top-[10%] p-1.5 px-2.5 rounded-xl border border-border bg-card/90 shadow-sm flex items-center gap-1.5 hover:scale-105 hover:border-primary/20 transition-all select-none cursor-pointer">
+                        <div className="absolute top-[10%] p-1.5 px-2.5 rounded-xl border border-border bg-card/90 shadow-sm flex items-center gap-1.5 hover:scale-110 hover:border-primary/20 transition-all select-none cursor-pointer">
                           <File className="h-3 w-3 text-muted-foreground" />
                           <span className="font-mono text-[9px] text-muted-foreground font-semibold">server.ts</span>
                         </div>
 
                         {/* Connected Node 2 */}
-                        <div className="absolute left-[8%] p-1.5 px-2.5 rounded-xl border border-border bg-card/90 shadow-sm flex items-center gap-1.5 hover:scale-105 hover:border-primary/20 transition-all select-none cursor-pointer">
+                        <div className="absolute left-[8%] p-1.5 px-2.5 rounded-xl border border-border bg-card/90 shadow-sm flex items-center gap-1.5 hover:scale-110 hover:border-primary/20 transition-all select-none cursor-pointer">
                           <File className="h-3 w-3 text-muted-foreground" />
                           <span className="font-mono text-[9px] text-muted-foreground font-semibold">auth.ts</span>
                         </div>
 
                         {/* Connected Node 3 */}
-                        <div className="absolute right-[8%] p-1.5 px-2.5 rounded-xl border border-border bg-card/90 shadow-sm flex items-center gap-1.5 hover:scale-105 hover:border-primary/20 transition-all select-none cursor-pointer">
+                        <div className="absolute right-[8%] p-1.5 px-2.5 rounded-xl border border-border bg-card/90 shadow-sm flex items-center gap-1.5 hover:scale-110 hover:border-primary/20 transition-all select-none cursor-pointer">
                           <File className="h-3 w-3 text-primary/80" />
                           <span className="font-mono text-[9px] text-foreground font-semibold">middleware.ts</span>
                         </div>
 
                         {/* Connected Node 4 */}
-                        <div className="absolute bottom-[10%] p-1.5 px-2.5 rounded-xl border border-border bg-card/90 shadow-sm flex items-center gap-1.5 hover:scale-105 hover:border-primary/20 transition-all select-none cursor-pointer">
+                        <div className="absolute bottom-[10%] p-1.5 px-2.5 rounded-xl border border-border bg-card/90 shadow-sm flex items-center gap-1.5 hover:scale-110 hover:border-primary/20 transition-all select-none cursor-pointer">
                           <File className="h-3 w-3 text-muted-foreground" />
                           <span className="font-mono text-[9px] text-muted-foreground font-semibold">routes/index.tsx</span>
                         </div>
@@ -383,17 +458,37 @@ function Hero() {
   );
 }
 
-function LogoStrip() {
+/* ═══════════════════════════════════════════════════════════════
+   STATS STRIP — Animated counters
+   ═══════════════════════════════════════════════════════════════ */
+function StatsStrip() {
+  const { ref, inView } = useInView(0.3);
+  const stats = [
+    { value: 10000, suffix: "+", label: "Repos Indexed", icon: Database },
+    { value: 500000, suffix: "+", label: "Queries Answered", icon: MessagesSquare },
+    { value: 99, suffix: "%", label: "Uptime SLA", icon: Globe },
+    { value: 50, suffix: "ms", label: "Avg Response", icon: Zap },
+  ];
+
   return (
-    <section className="border-y border-border bg-card/20 backdrop-blur-sm relative overflow-hidden py-10">
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/5 to-transparent pointer-events-none" />
+    <section ref={ref} className="relative border-y border-border bg-card/30 backdrop-blur-sm py-8 overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-mesh opacity-40 pointer-events-none" />
       <div className="relative mx-auto max-w-7xl px-6">
-        <p className="text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground/60">Trusted by engineers at</p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-4 text-sm font-semibold text-muted-foreground/70">
-          {["Vercel", "Linear", "Supabase", "Prisma", "Stripe", "Cloudflare"].map((n) => (
-            <span key={n} className="flex items-center gap-2 px-4 py-2 rounded-xl glass border-border/40 hover:border-primary/30 hover:text-foreground hover:scale-105 transition-all duration-300 shadow-sm cursor-pointer select-none">
-              <span className="h-2 w-2 rounded-full bg-primary/60 animate-pulse" /> {n}
-            </span>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          {stats.map((s, i) => (
+            <div
+              key={s.label}
+              className={`text-center transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+              style={{ transitionDelay: `${i * 120}ms` }}
+            >
+              <div className="inline-flex items-center justify-center h-10 w-10 rounded-xl bg-primary/10 text-primary mb-2 mx-auto">
+                <s.icon className="h-5 w-5" />
+              </div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-foreground">
+                <AnimatedCounter target={s.value} suffix={s.suffix} />
+              </div>
+              <div className="text-xs text-muted-foreground font-medium mt-1">{s.label}</div>
+            </div>
           ))}
         </div>
       </div>
@@ -401,7 +496,40 @@ function LogoStrip() {
   );
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   LOGO STRIP — Infinite marquee with grayscale→color hover
+   ═══════════════════════════════════════════════════════════════ */
+function LogoStrip() {
+  const logos = ["Vercel", "Linear", "Supabase", "Prisma", "Stripe", "Cloudflare", "Shopify", "Notion"];
+  const doubled = [...logos, ...logos];
+
+  return (
+    <section className="border-b border-border bg-card/10 backdrop-blur-sm relative overflow-hidden py-10">
+      <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-background pointer-events-none z-10" />
+      <div className="relative mx-auto max-w-7xl px-6">
+        <p className="text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground/60 mb-8">Trusted by engineers at</p>
+        <div className="overflow-hidden relative">
+          <div className="flex gap-8 animate-marquee w-max">
+            {doubled.map((n, i) => (
+              <span
+                key={`${n}-${i}`}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl glass border-border/40 hover:border-primary/30 text-muted-foreground/60 hover:text-foreground transition-all duration-300 shadow-sm cursor-pointer select-none shrink-0 text-sm font-semibold hover:scale-105 grayscale hover:grayscale-0"
+              >
+                <span className="h-2.5 w-2.5 rounded-full bg-primary/50 animate-pulse-dot" /> {n}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FEATURES — Cards with gradient borders and staggered entrance
+   ═══════════════════════════════════════════════════════════════ */
 function Features() {
+  const { ref, inView } = useInView(0.1);
   const items = [
     { icon: MessagesSquare, title: "AI Chat", desc: "Ask questions in natural language and get grounded answers with file references." },
     { icon: Search, title: "Semantic Search", desc: "Find code by meaning, not just keywords. Powered by embeddings." },
@@ -410,22 +538,36 @@ function Features() {
     { icon: BarChart3, title: "Analytics", desc: "Understand your codebase at a glance with rich charts and insights." },
     { icon: ShieldCheck, title: "Secure by design", desc: "Your code stays private. Bring your own LLM or vector DB." },
   ];
+
   return (
-    <section id="features" className="mx-auto max-w-7xl px-6 py-24 relative">
-      <div className="absolute top-[20%] left-[-10%] w-[350px] h-[350px] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
+    <section id="features" className="mx-auto max-w-7xl px-6 py-28 relative" ref={ref}>
+      <div className="absolute top-[20%] left-[-10%] w-[350px] h-[350px] bg-primary/10 rounded-full blur-[120px] pointer-events-none animate-orb-1" />
+      <div className="absolute bottom-[10%] right-[-5%] w-[250px] h-[250px] bg-fuchsia-500/8 rounded-full blur-[100px] pointer-events-none animate-orb-2" />
+
       <div className="relative mx-auto max-w-2xl text-center">
         <Badge variant="outline" className="mb-4 border-primary/20 bg-primary/5 text-primary">Core Capabilities</Badge>
         <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Everything you need to understand code</h2>
         <p className="mt-4 text-muted-foreground text-md leading-relaxed">A complete platform for indexing, exploring, and reasoning about repositories.</p>
       </div>
+
       <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 relative">
-        {items.map((f) => (
-          <div key={f.title} className="group relative overflow-hidden rounded-2xl border border-border/80 bg-card/45 p-6 hover:-translate-y-1 hover:border-primary/40 hover:shadow-glow transition-all duration-300">
-            <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-fuchsia-500/5 text-primary group-hover:from-primary/25 group-hover:to-fuchsia-500/15 transition-all">
-              <f.icon className="h-5.5 w-5.5" />
+        {items.map((f, i) => (
+          <div
+            key={f.title}
+            className={`group relative overflow-hidden rounded-2xl border border-border/80 bg-card/45 p-6 card-hover-glow gradient-border transition-all duration-500 ${
+              inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+            style={{ transitionDelay: `${i * 100}ms` }}
+          >
+            <div className="relative z-10">
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-fuchsia-500/5 text-primary group-hover:from-primary/30 group-hover:to-fuchsia-500/20 transition-all duration-300 group-hover:scale-110 group-hover:shadow-glow">
+                <f.icon className="h-5.5 w-5.5" />
+              </div>
+              <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">{f.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
             </div>
-            <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">{f.title}</h3>
-            <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
+            {/* Hover shimmer overlay */}
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/0 via-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:via-transparent group-hover:to-fuchsia-500/5 transition-all duration-500 z-0 pointer-events-none" />
           </div>
         ))}
       </div>
@@ -433,17 +575,24 @@ function Features() {
   );
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   ARCHITECTURE — Pipeline steps with animated connections
+   ═══════════════════════════════════════════════════════════════ */
 function Architecture() {
+  const { ref, inView } = useInView(0.15);
   const layers = [
-    { icon: Github, label: "GitHub Repo", desc: "Clone & sync" },
-    { icon: Zap, label: "Parser + Chunker", desc: "AST-aware splitting" },
-    { icon: Database, label: "Vector Store", desc: "Embeddings index" },
-    { icon: Sparkles, label: "LLM Reasoning", desc: "Retrieval augmented" },
+    { icon: Github, label: "GitHub Repo", desc: "Clone & sync", num: "01" },
+    { icon: Zap, label: "Parser + Chunker", desc: "AST-aware splitting", num: "02" },
+    { icon: Database, label: "Vector Store", desc: "Embeddings index", num: "03" },
+    { icon: Sparkles, label: "LLM Reasoning", desc: "Retrieval augmented", num: "04" },
   ];
+
   return (
-    <section id="architecture" className="border-y border-border bg-card/10 backdrop-blur-sm relative py-24">
-      <div className="absolute inset-0 bg-radial-glow opacity-30 pointer-events-none" />
-      <div className="relative mx-auto max-w-7xl px-6">
+    <section id="architecture" className="border-y border-border bg-card/10 backdrop-blur-sm relative py-28 overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-mesh opacity-30 pointer-events-none" />
+      <div className="absolute inset-0 noise-overlay pointer-events-none" />
+
+      <div className="relative mx-auto max-w-7xl px-6" ref={ref}>
         <div className="mx-auto max-w-2xl text-center">
           <Badge variant="outline" className="mb-4 border-primary/20 bg-primary/5 text-primary">Data Ingestion</Badge>
           <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">How it works</h2>
@@ -451,16 +600,28 @@ function Architecture() {
         </div>
         <div className="mt-16 grid gap-6 md:grid-cols-4">
           {layers.map((l, i) => (
-            <div key={l.label} className="group relative rounded-2xl border border-border/80 bg-background/80 p-6 text-center hover:border-primary/30 transition-all duration-300 shadow-sm">
+            <div
+              key={l.label}
+              className={`group relative rounded-2xl border border-border/80 bg-background/80 p-6 text-center card-hover-glow gradient-border transition-all duration-700 ${
+                inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+              }`}
+              style={{ transitionDelay: `${i * 150}ms` }}
+            >
               <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-primary/15 to-fuchsia-500/10 text-primary shadow-inner group-hover:scale-105 transition-transform">
-                <l.icon className="h-5.5 w-5.5" />
+
+              {/* Step number badge */}
+              <div className="absolute -top-3 -right-3 h-7 w-7 rounded-full bg-gradient-to-br from-primary to-fuchsia-500 text-primary-foreground text-[10px] font-bold grid place-items-center shadow-glow z-10">
+                {l.num}
+              </div>
+
+              <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-xl bg-gradient-to-br from-primary/15 to-fuchsia-500/10 text-primary shadow-inner group-hover:scale-110 group-hover:shadow-glow transition-all duration-300">
+                <l.icon className="h-6 w-6" />
               </div>
               <div className="text-sm font-semibold text-foreground">{l.label}</div>
               <div className="text-xs text-muted-foreground mt-1.5">{l.desc}</div>
               {i < layers.length - 1 && (
-                <div className="absolute top-1/2 -right-4 hidden -translate-y-1/2 text-muted-foreground/30 md:block z-10 scale-125 font-bold">
-                  ➔
+                <div className="absolute top-1/2 -right-4 hidden -translate-y-1/2 text-primary/40 md:block z-10 text-xl font-bold">
+                  →
                 </div>
               )}
             </div>
@@ -471,76 +632,79 @@ function Architecture() {
   );
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   DEMO — Terminal with typing animation
+   ═══════════════════════════════════════════════════════════════ */
 function Demo() {
+  const { ref, inView } = useInView(0.15);
   const bullets = [
     "Ground answers in real files with line-level references",
     "Streaming responses with confidence scores",
     "Works with private repos via access token",
     "One-click documentation export",
   ];
+
   return (
-    <section id="demo" className="mx-auto max-w-7xl px-6 py-24">
-      <div className="grid items-center gap-12 lg:grid-cols-2">
-        <div className="text-left">
+    <section id="demo" className="mx-auto max-w-7xl px-6 py-28" ref={ref}>
+      <div className="grid items-center gap-16 lg:grid-cols-2">
+        <div className={`text-left transition-all duration-700 ${inView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
           <Badge variant="outline" className="mb-4 border-success/30 bg-success/10 text-success font-medium">Live terminal preview</Badge>
           <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">See YCode think</h2>
           <p className="mt-4 text-muted-foreground text-md leading-relaxed">
             Every answer is grounded in your actual source code. YCode retrieves the most relevant snippets, reasons across them, and cites its sources.
           </p>
           <ul className="mt-6 space-y-3.5">
-            {bullets.map((b) => (
-              <li key={b} className="flex items-start gap-3 text-sm text-muted-foreground">
-                <Check className="mt-0.5 h-4.5 w-4.5 text-success shrink-0" /> {b}
+            {bullets.map((b, i) => (
+              <li
+                key={b}
+                className={`flex items-start gap-3 text-sm text-muted-foreground transition-all duration-500 ${
+                  inView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
+                }`}
+                style={{ transitionDelay: `${300 + i * 100}ms` }}
+              >
+                <div className="mt-0.5 h-5 w-5 rounded-full bg-success/15 grid place-items-center shrink-0">
+                  <Check className="h-3 w-3 text-success" />
+                </div>
+                {b}
               </li>
             ))}
           </ul>
           <div className="mt-8">
-            <Button asChild size="lg" className="rounded-xl px-6 shadow-glow"><Link to="/app">Open dashboard <ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
+            <Button asChild size="lg" className="rounded-xl px-6 shadow-glow btn-shine"><Link to="/app">Open dashboard <ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
           </div>
         </div>
-        <div className="glass rounded-2xl p-4 shadow-elegant border border-border/80">
-          <div className="flex items-center justify-between border-b border-border/60 pb-2 mb-3">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground flex items-center gap-1.5"><Code2 className="h-3.5 w-3.5" /> ycode-cli v1.0.4</span>
-            <div className="flex gap-1">
-              <div className="h-2 w-2 rounded-full bg-muted" />
-              <div className="h-2 w-2 rounded-full bg-muted" />
-            </div>
-          </div>
-          <pre className="overflow-x-auto text-left rounded-lg bg-background/80 p-4 text-xs leading-relaxed font-mono text-muted-foreground">
+
+        <div className={`transition-all duration-700 ${inView ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`} style={{ transitionDelay: '200ms' }}>
+          <div className="glass rounded-2xl p-4 shadow-elegant border border-border/80 card-3d gradient-border-active noise-overlay">
+            <div className="relative z-10">
+              <div className="flex items-center justify-between border-b border-border/60 pb-2 mb-3">
+                <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground flex items-center gap-1.5">
+                  <Terminal className="h-3.5 w-3.5 text-success" /> ycode-cli v1.0.4
+                </span>
+                <div className="flex gap-1.5">
+                  <div className="h-2.5 w-2.5 rounded-full bg-red-500/60" />
+                  <div className="h-2.5 w-2.5 rounded-full bg-yellow-500/60" />
+                  <div className="h-2.5 w-2.5 rounded-full bg-green-500/60" />
+                </div>
+              </div>
+              <pre className="overflow-x-auto text-left rounded-lg bg-background/80 p-4 text-xs leading-relaxed font-mono text-muted-foreground">
 {`> ycode ask "where is rate limiting?"
 
-✓ Retrieved 4 files (avg similarity: 0.87)
-✓ Reasoning across 128 tokens
+`}<span className="text-success font-semibold">✓</span>{` Retrieved 4 files (avg similarity: `}<span className="text-primary">0.87</span>{`)
+`}<span className="text-success font-semibold">✓</span>{` Reasoning across `}<span className="text-primary">128</span>{` tokens
 
-Answer:
+`}<span className="text-foreground font-semibold">Answer:</span>{`
 Rate limiting is implemented in \`src/middleware.ts\`
 using Upstash Redis via the \`@upstash/ratelimit\` package.
 It runs on the edge for all /api/* routes with a
-sliding window of 10 requests / 10 seconds per IP.
+sliding window of `}<span className="text-amber-400">10</span>{` requests / `}<span className="text-amber-400">10</span>{` seconds per IP.
 
-References:
-  ↳ src/middleware.ts:12-38
-  ↳ src/lib/rate-limit.ts:1-24
-  ↳ package.json:34
-`}
-          </pre>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CTA() {
-  return (
-    <section id="pricing" className="mx-auto max-w-5xl px-6 py-20">
-      <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-primary/10 via-card to-fuchsia-500/10 p-12 text-center shadow-elegant">
-        <div className="absolute inset-0 bg-radial-glow opacity-60" />
-        <div className="relative max-w-2xl mx-auto">
-          <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Ready to understand your code?</h2>
-          <p className="mx-auto mt-4 max-w-lg text-muted-foreground text-md leading-relaxed">Free while in beta. No credit card required. Connect your first repository in 30 seconds.</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button asChild size="lg" className="shadow-glow rounded-xl px-6 py-6 text-md font-semibold"><Link to="/register">Get started <ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
-            <Button asChild size="lg" variant="outline" className="rounded-xl px-6 py-6 text-md"><Link to="/app">Open dashboard</Link></Button>
+`}<span className="text-muted-foreground/60">References:</span>{`
+  `}<span className="text-primary">↳</span>{` src/middleware.ts:12-38
+  `}<span className="text-primary">↳</span>{` src/lib/rate-limit.ts:1-24
+  `}<span className="text-primary">↳</span>{` package.json:34`}
+              </pre>
+            </div>
           </div>
         </div>
       </div>
@@ -548,21 +712,65 @@ function CTA() {
   );
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   CTA — Animated gradient bg with floating particles
+   ═══════════════════════════════════════════════════════════════ */
+function CTA() {
+  const { ref, inView } = useInView(0.2);
+  return (
+    <section id="pricing" className="mx-auto max-w-5xl px-6 py-20" ref={ref}>
+      <div className={`relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-primary/10 via-card to-fuchsia-500/10 p-12 sm:p-16 text-center shadow-elegant gradient-border-active noise-overlay transition-all duration-700 ${
+        inView ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+      }`}>
+        <div className="absolute inset-0 bg-gradient-mesh opacity-60 pointer-events-none" />
+        
+        {/* Floating particles */}
+        <div className="absolute top-[15%] left-[10%] h-2 w-2 rounded-full bg-primary/40 animate-twinkle pointer-events-none" />
+        <div className="absolute top-[25%] right-[15%] h-1.5 w-1.5 rounded-full bg-fuchsia-400/40 animate-twinkle pointer-events-none" style={{ animationDelay: '0.5s' }} />
+        <div className="absolute bottom-[20%] left-[20%] h-1.5 w-1.5 rounded-full bg-cyan-400/40 animate-twinkle pointer-events-none" style={{ animationDelay: '1s' }} />
+        <div className="absolute top-[60%] right-[25%] h-2 w-2 rounded-full bg-primary/30 animate-twinkle pointer-events-none" style={{ animationDelay: '1.5s' }} />
+        <div className="absolute bottom-[35%] left-[60%] h-1 w-1 rounded-full bg-fuchsia-300/50 animate-twinkle pointer-events-none" style={{ animationDelay: '2s' }} />
+        <div className="absolute top-[40%] left-[5%] h-1 w-1 rounded-full bg-primary/50 animate-twinkle pointer-events-none" style={{ animationDelay: '0.8s' }} />
+
+        <div className="relative max-w-2xl mx-auto z-10">
+          <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Ready to understand your code?</h2>
+          <p className="mx-auto mt-4 max-w-lg text-muted-foreground text-md leading-relaxed">Free while in beta. No credit card required. Connect your first repository in 30 seconds.</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Button asChild size="lg" className="shadow-glow rounded-xl px-8 py-6 text-md font-semibold btn-shine">
+              <Link to="/register">Get started <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="rounded-xl px-8 py-6 text-md hover:scale-[1.02] transition-transform">
+              <Link to="/app">Open dashboard</Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FOOTER — Gradient border, hover effects
+   ═══════════════════════════════════════════════════════════════ */
 function Footer() {
   return (
-    <footer className="border-t border-border">
+    <footer className="relative border-t border-border overflow-hidden">
+      {/* Animated top gradient line */}
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+      
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-muted-foreground md:flex-row">
         <div className="flex items-center gap-2 font-semibold">
-          <div className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-primary to-fuchsia-500 shadow-glow">
+          <div className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-primary to-fuchsia-500 animate-logo-pulse">
             <Code2 className="h-3.5 w-3.5 text-primary-foreground" />
           </div>
           © {new Date().getFullYear()} YCode Labs
         </div>
         <div className="flex gap-6 font-medium">
-          <a href="#" className="hover:text-foreground transition-colors">Privacy</a>
-          <a href="#" className="hover:text-foreground transition-colors">Terms</a>
-          <a href="#" className="hover:text-foreground transition-colors">Docs</a>
-          <a href="#" className="hover:text-foreground transition-colors">GitHub</a>
+          {["Privacy", "Terms", "Docs", "GitHub"].map((link) => (
+            <a key={link} href="#" className="nav-underline hover:text-foreground transition-colors py-1">
+              {link}
+            </a>
+          ))}
         </div>
       </div>
     </footer>

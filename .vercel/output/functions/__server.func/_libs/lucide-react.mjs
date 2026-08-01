@@ -1274,12 +1274,42 @@ var Settings = createLucideIcon("settings", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ShieldAlert = createLucideIcon("shield-alert", [
+	["path", {
+		d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+		key: "oel41y"
+	}],
+	["path", {
+		d: "M12 8v4",
+		key: "1got3b"
+	}],
+	["path", {
+		d: "M12 16h.01",
+		key: "1drbdi"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var ShieldCheck = createLucideIcon("shield-check", [["path", {
 	d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
 	key: "oel41y"
 }], ["path", {
 	d: "m9 12 2 2 4-4",
 	key: "dzmm74"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Shield = createLucideIcon("shield", [["path", {
+	d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+	key: "oel41y"
 }]]);
 /**
 * @license lucide-react v0.575.0 - ISC
@@ -1502,6 +1532,32 @@ var User = createLucideIcon("user", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Users = createLucideIcon("users", [
+	["path", {
+		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+		key: "1yyitq"
+	}],
+	["path", {
+		d: "M16 3.128a4 4 0 0 1 0 7.744",
+		key: "16gr8j"
+	}],
+	["path", {
+		d: "M22 21v-2a4 4 0 0 0-3-3.87",
+		key: "kshegd"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var X = createLucideIcon("x", [["path", {
 	d: "M18 6 6 18",
 	key: "1bl5f8"
@@ -1583,4 +1639,4 @@ var ZoomOut = createLucideIcon("zoom-out", [
 	}]
 ]);
 //#endregion
-export { Command as $, MessageSquare as A, Key as B, Plus as C, Moon as D, Move as E, LoaderCircle as F, File as G, Github as H, LayoutGrid as I, FileCodeCorner as J, FileText as K, LayoutDashboard as L, Maximize2 as M, LogOut as N, Minus as O, Lock as P, Cpu as Q, Layers as R, Printer as S, Network as T, GitBranch as U, HardDrive as V, Folder as W, Download as X, ExternalLink as Y, Database as Z, Server as _, ArrowRight as _t, User as a, CircleCheck as at, Save as b, Trash2 as c, ChevronRight as ct, Star as d, ChartColumn as dt, CodeXml as et, Sparkles as f, Box as ft, Settings2 as g, ArrowUpRight as gt, Settings as h, ArrowUp as ht, X as i, CircleQuestionMark as it, MessagesSquare as j, Mic as k, Terminal as l, ChevronDown as lt, ShieldCheck as m, Bell as mt, ZoomIn as n, Circle as nt, TriangleAlert as o, CircleAlert as ot, SlidersVertical as p, BookOpen as pt, FileCode as q, Zap as r, CircleX as rt, TrendingUp as s, ChevronUp as st, ZoomOut as t, Clock as tt, Sun as u, Check as ut, Send as v, ArrowLeft as vt, Paperclip as w, RefreshCw as x, Search as y, Activity as yt, Laptop as z };
+export { Download as $, Moon as A, LayoutDashboard as B, Save as C, Paperclip as D, Plus as E, Maximize2 as F, Github as G, Laptop as H, LogOut as I, File as J, GitBranch as K, Lock as L, Mic as M, MessageSquare as N, Network as O, MessagesSquare as P, ExternalLink as Q, LoaderCircle as R, Search as S, Activity as St, Printer as T, Key as U, Layers as V, HardDrive as W, FileCode as X, FileText as Y, FileCodeCorner as Z, ShieldAlert as _, Bell as _t, Users as a, Circle as at, Server as b, ArrowRight as bt, TrendingUp as c, CircleCheck as ct, Sun as d, ChevronRight as dt, Database as et, Star as f, ChevronDown as ft, ShieldCheck as g, BookOpen as gt, Shield as h, Box as ht, X as i, Clock as it, Minus as j, Move as k, Trash2 as l, CircleAlert as lt, SlidersVertical as m, ChartColumn as mt, ZoomIn as n, Command as nt, User as o, CircleX as ot, Sparkles as p, Check as pt, Folder as q, Zap as r, CodeXml as rt, TriangleAlert as s, CircleQuestionMark as st, ZoomOut as t, Cpu as tt, Terminal as u, ChevronUp as ut, Settings as v, ArrowUp as vt, RefreshCw as w, Send as x, ArrowLeft as xt, Settings2 as y, ArrowUpRight as yt, LayoutGrid as z };
