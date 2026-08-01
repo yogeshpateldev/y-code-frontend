@@ -702,6 +702,28 @@ var Github = createLucideIcon("github", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Globe = createLucideIcon("globe", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["path", {
+		d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20",
+		key: "13o1zl"
+	}],
+	["path", {
+		d: "M2 12h20",
+		key: "9i4pu4"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var HardDrive = createLucideIcon("hard-drive", [
 	["path", {
 		d: "M10 16h.01",
@@ -1639,4 +1661,4 @@ var ZoomOut = createLucideIcon("zoom-out", [
 	}]
 ]);
 //#endregion
-export { Download as $, Moon as A, LayoutDashboard as B, Save as C, Paperclip as D, Plus as E, Maximize2 as F, Github as G, Laptop as H, LogOut as I, File as J, GitBranch as K, Lock as L, Mic as M, MessageSquare as N, Network as O, MessagesSquare as P, ExternalLink as Q, LoaderCircle as R, Search as S, Activity as St, Printer as T, Key as U, Layers as V, HardDrive as W, FileCode as X, FileText as Y, FileCodeCorner as Z, ShieldAlert as _, Bell as _t, Users as a, Circle as at, Server as b, ArrowRight as bt, TrendingUp as c, CircleCheck as ct, Sun as d, ChevronRight as dt, Database as et, Star as f, ChevronDown as ft, ShieldCheck as g, BookOpen as gt, Shield as h, Box as ht, X as i, Clock as it, Minus as j, Move as k, Trash2 as l, CircleAlert as lt, SlidersVertical as m, ChartColumn as mt, ZoomIn as n, Command as nt, User as o, CircleX as ot, Sparkles as p, Check as pt, Folder as q, Zap as r, CodeXml as rt, TriangleAlert as s, CircleQuestionMark as st, ZoomOut as t, Cpu as tt, Terminal as u, ChevronUp as ut, Settings as v, ArrowUp as vt, RefreshCw as w, Send as x, ArrowLeft as xt, Settings2 as y, ArrowUpRight as yt, LayoutGrid as z };
+export { ExternalLink as $, Moon as A, LayoutDashboard as B, Save as C, Activity as Ct, Paperclip as D, Plus as E, Maximize2 as F, Globe as G, Laptop as H, LogOut as I, Folder as J, Github as K, Lock as L, Mic as M, MessageSquare as N, Network as O, MessagesSquare as P, FileCodeCorner as Q, LoaderCircle as R, Search as S, ArrowLeft as St, Printer as T, Key as U, Layers as V, HardDrive as W, FileText as X, File as Y, FileCode as Z, ShieldAlert as _, BookOpen as _t, Users as a, Clock as at, Server as b, ArrowUpRight as bt, TrendingUp as c, CircleQuestionMark as ct, Sun as d, ChevronUp as dt, Download as et, Star as f, ChevronRight as ft, ShieldCheck as g, Box as gt, Shield as h, ChartColumn as ht, X as i, CodeXml as it, Minus as j, Move as k, Trash2 as l, CircleCheck as lt, SlidersVertical as m, Check as mt, ZoomIn as n, Cpu as nt, User as o, Circle as ot, Sparkles as p, ChevronDown as pt, GitBranch as q, Zap as r, Command as rt, TriangleAlert as s, CircleX as st, ZoomOut as t, Database as tt, Terminal as u, CircleAlert as ut, Settings as v, Bell as vt, RefreshCw as w, Send as x, ArrowRight as xt, Settings2 as y, ArrowUp as yt, LayoutGrid as z };
