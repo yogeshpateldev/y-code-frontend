@@ -303,8 +303,8 @@ function AnalyticsPage() {
         </Card>
       </div>
 
-      {/* Charts Row 2: Ingestion Growth & Citations and Recent QAs */}
-      <div className="grid gap-6 lg:grid-cols-3">
+      {/* Charts Row 2: Ingestion Growth & Recent QAs with Cited Files */}
+      <div className="grid gap-6 lg:grid-cols-2">
         {/* Growth timeline */}
         <Card className="lg:col-span-1 border border-border/80 bg-card shadow-sm hover:border-primary/10 transition-all">
           <CardHeader className="pb-3 border-b border-border/30">
@@ -332,46 +332,15 @@ function AnalyticsPage() {
           </CardContent>
         </Card>
 
-        {/* Top cited files in chat */}
-        <Card className="lg:col-span-1 border border-border/80 bg-card shadow-sm hover:border-primary/10 transition-all">
-          <CardHeader className="pb-3 border-b border-border/30">
-            <CardTitle className="text-base font-bold">Q&A File Citations</CardTitle>
-            <p className="text-[11px] text-muted-foreground leading-tight mt-0.5">
-              Codebase files most frequently referenced in assistant answers.
-            </p>
-          </CardHeader>
-          <CardContent className="h-80 pt-6">
-            {!stats || !stats.topCitations || stats.topCitations.length === 0 ? (
-              <div className="flex h-full flex-col items-center justify-center text-center p-6 border border-dashed border-border rounded-xl">
-                <Database className="h-7 w-7 text-muted-foreground mb-1.5" />
-                <h4 className="text-xs font-bold text-foreground">No citations recorded</h4>
-                <p className="text-[10px] text-muted-foreground max-w-xs mt-0.5">
-                  Start conversations with code citations to build aggregated metrics.
-                </p>
-              </div>
-            ) : (
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={citationBarData} layout="vertical" margin={{ left: 10, right: 10 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="oklch(1 0 0 / 0.04)" horizontal={false} />
-                  <XAxis type="number" stroke="var(--muted-foreground)" fontSize={10} allowDecimals={false} />
-                  <YAxis dataKey="name" type="category" stroke="var(--muted-foreground)" fontSize={10} width={90} />
-                  <Tooltip contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 11 }} />
-                  <Bar name="Citations count" dataKey="count" fill="var(--chart-3)" radius={[0, 4, 4, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* Recent queries Timeline */}
+        {/* Recent queries Timeline with Cited Files */}
         <Card className="lg:col-span-1 border border-border/80 bg-card shadow-sm hover:border-primary/10 transition-all flex flex-col justify-between">
           <CardHeader className="pb-3 border-b border-border/30">
             <CardTitle className="text-base font-bold">Recent Q&A Activity</CardTitle>
             <p className="text-[11px] text-muted-foreground leading-tight mt-0.5">
-              Feed of the latest questions asked inside chats.
+              Feed of the latest questions asked inside chats with cited files.
             </p>
           </CardHeader>
-          <CardContent className="flex-1 p-0 overflow-y-auto max-h-[300px] divide-y divide-border/40">
+          <CardContent className="flex-1 p-0 overflow-y-auto max-h-[320px] divide-y divide-border/40">
             {!stats || !stats.recentQueries || stats.recentQueries.length === 0 ? (
               <div className="flex h-56 flex-col items-center justify-center text-center p-6">
                 <Terminal className="h-7 w-7 text-muted-foreground mb-1.5" />
@@ -390,9 +359,22 @@ function AnalyticsPage() {
                     <p className="text-xs text-foreground leading-snug line-clamp-2" title={item.q}>
                       {item.q}
                     </p>
-                    <div className="mt-1.5 flex items-center gap-1 text-[9px] text-muted-foreground font-semibold">
-                      <Clock className="h-3 w-3" />
-                      <span>{formatRelativeTime(item.createdAt)}</span>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[10px] text-muted-foreground font-mono">
+                      <div className="flex items-center gap-1">
+                        <Clock className="h-2.5 w-2.5" />
+                        <span>{formatRelativeTime(item.createdAt)}</span>
+                      </div>
+                      {item.citedFiles && item.citedFiles.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1 border-l border-border/50 pl-2">
+                          <span className="text-[9px] font-semibold text-muted-foreground/80 uppercase">Cited:</span>
+                          {item.citedFiles.map((file: string, idx: number) => (
+                            <span key={idx} className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-primary/10 text-primary border border-primary/20 text-[9px] font-mono">
+                              <FileCode className="h-2.5 w-2.5" />
+                              {file}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>

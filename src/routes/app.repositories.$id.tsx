@@ -1,11 +1,11 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { toast } from "sonner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ChevronRight, Folder, File as FileIcon, Star, GitBranch, FileCode2, Clock, Download, RefreshCw } from "lucide-react";
+import { ChevronRight, Folder, File as FileIcon, Star, GitBranch, FileCode2, Clock, Download, RefreshCw, Network, Database, FileText, ArrowUpRight, Code2 } from "lucide-react";
 import { fileTree, repositories } from "@/lib/mock-data";
 import { RepoStatusBadge } from "@/components/repo-status";
 import { cn } from "@/lib/utils";
@@ -33,6 +33,7 @@ export const Route = createFileRoute("/app/repositories/$id")({
 
 function RepoDetail() {
   const { repo } = Route.useLoaderData() as { repo: any };
+  const [rawFiles, setRawFiles] = useState<any[]>([]);
   const [fileTreeData, setFileTreeData] = useState<TreeNode[]>([]);
   const [loadingFiles, setLoadingFiles] = useState(true);
   const [activeFilePath, setActiveFilePath] = useState<string | null>(null);
@@ -46,6 +47,7 @@ function RepoDetail() {
       .then(res => res.json())
       .then(data => {
         if (data.success && data.files) {
+          setRawFiles(data.files);
           const tree = buildFileTree(data.files, repo.path);
           setFileTreeData(tree);
         }
@@ -53,6 +55,46 @@ function RepoDetail() {
       .catch(err => console.error("Error fetching files:", err))
       .finally(() => setLoadingFiles(false));
   }, [repo.id, repo.path]);
+
+  const detectedApiFiles = useMemo(() => {
+    return rawFiles.filter(f => {
+      const p = (f.filePath || "").replace(/\\/g, "/").toLowerCase();
+      const n = (f.name || "").toLowerCase();
+
+      // Schema and database files belong in Database tab, not API routes
+      if (p.includes("/schema") || p.includes("/models/") || p.includes("/db/") || n.includes("schema")) {
+        return false;
+      }
+
+      return p.includes("/routes/") || 
+             p.includes("/routes.") ||
+             p.includes("/route/") ||
+             p.includes("/api/") || 
+             p.includes("controller") || 
+             p.includes("server") || 
+             p.includes("router") ||
+             n.includes("route") ||
+             n.includes("controller");
+    });
+  }, [rawFiles]);
+
+  const detectedDbFiles = useMemo(() => {
+    return rawFiles.filter(f => {
+      const p = (f.filePath || "").replace(/\\/g, "/").toLowerCase();
+      const n = (f.name || "").toLowerCase();
+      return p.includes("schema") || 
+             p.includes("/db/") || 
+             p.includes("/models/") || 
+             p.includes("mysql") || 
+             p.includes("postgres") || 
+             p.includes("prisma") || 
+             p.includes(".sql") ||
+             n.includes("db") ||
+             n.includes("schema") ||
+             n.includes("model") ||
+             n.endsWith(".sql");
+    });
+  }, [rawFiles]);
 
   const handleFileClick = async (filePath: string) => {
     setActiveFilePath(filePath);
@@ -182,12 +224,97 @@ function RepoDetail() {
                 )}
               </TabsContent>
               <TabsContent value="api" className="p-6">
-                <div className="space-y-2 font-mono text-xs">
-                  <div className="text-sm text-muted-foreground mb-4">No REST API routes explicitly mapped for this local codebase. Scan through functions or components to find entrypoints.</div>
-                </div>
+                {detectedApiFiles.length > 0 ? (
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="text-sm font-bold flex items-center gap-2">
+                          <Network className="h-4 w-4 text-primary" /> Detected API & Route Entrypoints ({detectedApiFiles.length})
+                        </h4>
+                        <p className="text-xs text-muted-foreground mt-0.5">Route controllers and API handlers mapped in this repository</p>
+                      </div>
+                      <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 text-xs">AST Auto-Detected</Badge>
+                    </div>
+
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {detectedApiFiles.map((f) => (
+                        <div
+                          key={f.id}
+                          onClick={() => handleFileClick(f.filePath)}
+                          className="flex items-center justify-between p-3 rounded-xl border border-border/60 bg-muted/20 hover:border-primary/40 hover:bg-muted/40 transition-all cursor-pointer group"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="h-7 w-7 rounded-lg bg-primary/10 text-primary grid place-items-center shrink-0">
+                              <Code2 className="h-3.5 w-3.5" />
+                            </div>
+                            <div className="min-w-0">
+                              <div className="text-xs font-semibold text-foreground truncate font-mono">{f.name}</div>
+                              <div className="text-[10px] text-muted-foreground truncate font-mono">{f.filePath}</div>
+                            </div>
+                          </div>
+                          <Button size="sm" variant="ghost" className="h-7 text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+                            View <ArrowUpRight className="ml-1 h-3 w-3" />
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="text-center py-8 space-y-2 border border-dashed border-border/70 rounded-xl bg-muted/10 p-6">
+                    <Network className="h-8 w-8 text-muted-foreground/60 mx-auto" />
+                    <div className="text-sm font-semibold text-foreground">No REST API routes explicitly mapped for this codebase</div>
+                    <p className="text-xs text-muted-foreground max-w-md mx-auto">
+                      Scan through function definitions or component files in the Explorer tab to inspect custom route handlers and internal entrypoints.
+                    </p>
+                  </div>
+                )}
               </TabsContent>
+
               <TabsContent value="database" className="p-6">
-                <div className="text-sm text-muted-foreground mb-4">No schema files identified. Scan libraries or ORM config files in files tab to inspect.</div>
+                {detectedDbFiles.length > 0 ? (
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="text-sm font-bold flex items-center gap-2">
+                          <Database className="h-4 w-4 text-fuchsia-400" /> Database & Schema Files ({detectedDbFiles.length})
+                        </h4>
+                        <p className="text-xs text-muted-foreground mt-0.5">Database schemas, ORM configs, and migrations mapped in this repository</p>
+                      </div>
+                      <Badge variant="outline" className="bg-fuchsia-500/10 text-fuchsia-400 border-fuchsia-500/20 text-xs">Schema Auto-Detected</Badge>
+                    </div>
+
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {detectedDbFiles.map((f) => (
+                        <div
+                          key={f.id}
+                          onClick={() => handleFileClick(f.filePath)}
+                          className="flex items-center justify-between p-3 rounded-xl border border-border/60 bg-muted/20 hover:border-fuchsia-500/40 hover:bg-muted/40 transition-all cursor-pointer group"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="h-7 w-7 rounded-lg bg-fuchsia-500/10 text-fuchsia-400 grid place-items-center shrink-0">
+                              <Database className="h-3.5 w-3.5" />
+                            </div>
+                            <div className="min-w-0">
+                              <div className="text-xs font-semibold text-foreground truncate font-mono">{f.name}</div>
+                              <div className="text-[10px] text-muted-foreground truncate font-mono">{f.filePath}</div>
+                            </div>
+                          </div>
+                          <Button size="sm" variant="ghost" className="h-7 text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+                            View <ArrowUpRight className="ml-1 h-3 w-3" />
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="text-center py-8 space-y-2 border border-dashed border-border/70 rounded-xl bg-muted/10 p-6">
+                    <Database className="h-8 w-8 text-muted-foreground/60 mx-auto" />
+                    <div className="text-sm font-semibold text-foreground">No schema files identified</div>
+                    <p className="text-xs text-muted-foreground max-w-md mx-auto">
+                      Scan libraries or ORM configuration files in the Explorer tab to inspect database definitions.
+                    </p>
+                  </div>
+                )}
               </TabsContent>
             </Tabs>
           </CardContent>

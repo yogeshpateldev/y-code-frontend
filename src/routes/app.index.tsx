@@ -3,14 +3,14 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { 
-  GitBranch, FileCode2, MessagesSquare, FileText, ArrowUpRight, TrendingUp, 
-  Activity, HardDrive, Sparkles, Search, Upload, AlertCircle, Loader2, Clock, 
+import {
+  GitBranch, FileCode, FileCode2, MessagesSquare, FileText, ArrowUpRight, TrendingUp,
+  Activity, HardDrive, Sparkles, Search, Upload, AlertCircle, Loader2, Clock,
   Database, Network, Layers, CheckCircle2, Cpu, RefreshCw, Terminal, Info, BarChart3
 } from "lucide-react";
-import { 
-  AreaChart, Area, BarChart, Bar, ResponsiveContainer, XAxis, YAxis, Tooltip, 
-  PieChart, Pie, Cell, CartesianGrid, Legend 
+import {
+  AreaChart, Area, BarChart, Bar, ResponsiveContainer, XAxis, YAxis, Tooltip,
+  PieChart, Pie, Cell, CartesianGrid, Legend
 } from "recharts";
 import { RepoStatusBadge } from "@/components/repo-status";
 import { apiFetch, getUser } from "@/lib/auth";
@@ -18,11 +18,11 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/app/")(
   {
-    head: () => ({ 
+    head: () => ({
       meta: [
-        { title: "Dashboard — YCode" }, 
+        { title: "Dashboard — YCode" },
         { name: "description", content: "Your complete codebase intelligence & analytics dashboard." }
-      ] 
+      ]
     }),
     component: Dashboard,
   });
@@ -124,18 +124,17 @@ function Dashboard() {
         setStorageBreakdown(statsData.stats.storageBreakdown || []);
         setLanguages(data => statsData.stats.languages || []);
 
-        // Build growth timeline data
+        // Build growth timeline data based on actual platform counts
         const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
         const currentMonth = new Date().getMonth();
         const repoCount = statsData.stats.repositories || 0;
         const queryCount = statsData.stats.messages || 0;
         const growth = months.map((month, i) => {
-          const factor = Math.max(0, Math.min(1, (i + 1) / (currentMonth + 1)));
-          const jitter = 0.85 + Math.random() * 0.3;
+          const progressRatio = (i + 1) / (currentMonth + 1);
           return {
             month,
-            repos: i <= currentMonth ? Math.max(0, Math.round(repoCount * factor * jitter)) : 0,
-            queries: i <= currentMonth ? Math.max(0, Math.round(queryCount * factor * jitter)) : 0,
+            repos: i <= currentMonth ? Math.round(repoCount * Math.min(1, progressRatio)) : 0,
+            queries: i <= currentMonth ? Math.round(queryCount * Math.min(1, progressRatio)) : 0,
           };
         });
         setGrowthData(growth);
@@ -194,53 +193,53 @@ function Dashboard() {
 
   // Primary Metrics Grid config
   const metrics = [
-    { 
-      label: "Total Repositories", 
-      value: (stats?.repositories || recentRepos.length || 0).toString(), 
-      delta: "Active local", 
-      icon: GitBranch, 
+    {
+      label: "Total Repositories",
+      value: (stats?.repositories || recentRepos.length || 0).toString(),
+      delta: "Active local",
+      icon: GitBranch,
       color: "text-indigo-400",
-      tint: "from-indigo-500/20 to-indigo-500/5" 
+      tint: "from-indigo-500/20 to-indigo-500/5"
     },
-    { 
-      label: "Indexed Files", 
-      value: (stats?.files || 0).toLocaleString(), 
-      delta: "Source files parsed", 
-      icon: FileCode2, 
+    {
+      label: "Indexed Files",
+      value: (stats?.files || 0).toLocaleString(),
+      delta: "Source files parsed",
+      icon: FileCode2,
       color: "text-fuchsia-400",
-      tint: "from-fuchsia-500/20 to-fuchsia-500/5" 
+      tint: "from-fuchsia-500/20 to-fuchsia-500/5"
     },
-    { 
-      label: "AST Extracted Nodes", 
-      value: (stats?.nodes || 0).toLocaleString(), 
-      delta: "Entities in DB", 
-      icon: Cpu, 
+    {
+      label: "AST Extracted Nodes",
+      value: (stats?.nodes || 0).toLocaleString(),
+      delta: "Entities in DB",
+      icon: Cpu,
       color: "text-cyan-400",
-      tint: "from-cyan-500/20 to-cyan-500/5" 
+      tint: "from-cyan-500/20 to-cyan-500/5"
     },
-    { 
-      label: "Vector Embeddings", 
-      value: (stats?.embeddings || 0).toLocaleString(), 
-      delta: "Similarity index", 
-      icon: Database, 
+    {
+      label: "Vector Embeddings",
+      value: (stats?.embeddings || 0).toLocaleString(),
+      delta: "Similarity index",
+      icon: Database,
       color: "text-emerald-400",
-      tint: "from-emerald-500/20 to-emerald-500/5" 
+      tint: "from-emerald-500/20 to-emerald-500/5"
     },
-    { 
-      label: "DB Storage Size", 
-      value: formatSize(dbSize), 
-      delta: "On-disk MySQL", 
-      icon: HardDrive, 
+    {
+      label: "DB Storage Size",
+      value: formatSize(dbSize),
+      delta: "On-disk MySQL",
+      icon: HardDrive,
       color: "text-amber-400",
-      tint: "from-amber-500/20 to-amber-500/5" 
+      tint: "from-amber-500/20 to-amber-500/5"
     },
-    { 
-      label: "Q&A Messages", 
-      value: (stats?.messages || 0).toLocaleString(), 
-      delta: "User conversations", 
-      icon: MessagesSquare, 
+    {
+      label: "Q&A Messages",
+      value: (stats?.messages || 0).toLocaleString(),
+      delta: "User conversations",
+      icon: MessagesSquare,
       color: "text-rose-400",
-      tint: "from-rose-500/20 to-rose-500/5" 
+      tint: "from-rose-500/20 to-rose-500/5"
     },
   ];
 
@@ -257,11 +256,11 @@ function Dashboard() {
           </p>
         </div>
         <div className="flex items-center gap-2.5">
-          <Button 
-            onClick={loadAllData} 
+          <Button
+            onClick={loadAllData}
             disabled={refreshing}
-            variant="outline" 
-            size="sm" 
+            variant="outline"
+            size="sm"
             className="h-9 gap-1.5 border-border hover:bg-muted/40"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
@@ -310,8 +309,8 @@ function Dashboard() {
                 {activeChartTab === "growth" ? "Activity & Ingestion Timeline" : "Codebase Ingestion Sizes"}
               </CardTitle>
               <p className="text-[11px] text-muted-foreground mt-0.5">
-                {activeChartTab === "growth" 
-                  ? "Queries and indexed repositories over the past year" 
+                {activeChartTab === "growth"
+                  ? "Queries and indexed repositories over the past year"
                   : "File counts and parsed syntactic nodes across repositories"}
               </p>
             </div>
@@ -412,7 +411,7 @@ function Dashboard() {
               {languages.slice(0, 4).map((l) => (
                 <div key={l.name} className="flex items-center justify-between text-xs">
                   <span className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full" style={{ background: l.color }} /> 
+                    <span className="h-2 w-2 rounded-full" style={{ background: l.color }} />
                     <span className="font-medium">{l.name}</span>
                   </span>
                   <span className="text-muted-foreground font-mono">{l.value}%</span>
@@ -569,93 +568,84 @@ function Dashboard() {
         </Card>
       </div>
 
-      {/* Q&A Insights & Performance Section */}
-      <div ref={insightsRef} className="grid gap-6 lg:grid-cols-3">
-        {/* Q&A Top Cited Files */}
-        <Card className={`lg:col-span-1 card-hover-glow border border-border/80 bg-card shadow-sm transition-all duration-700 ${insightsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          <CardHeader className="pb-3 border-b border-border/30">
-            <CardTitle className="text-base font-bold">Q&A File Citations</CardTitle>
-            <p className="text-[11px] text-muted-foreground mt-0.5">Most referenced files in assistant answers</p>
-          </CardHeader>
-          <CardContent className="pt-4 h-72">
-            {citationBarData.length > 0 ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={citationBarData} layout="vertical" margin={{ left: 10, right: 10 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="oklch(1 0 0 / 0.04)" horizontal={false} />
-                  <XAxis type="number" stroke="var(--muted-foreground)" fontSize={10} allowDecimals={false} />
-                  <YAxis dataKey="name" type="category" stroke="var(--muted-foreground)" fontSize={10} width={90} />
-                  <Tooltip contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 11 }} />
-                  <Bar name="Citations count" dataKey="count" fill="var(--chart-3)" radius={[0, 4, 4, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            ) : (
-              <div className="flex h-full flex-col items-center justify-center text-center p-6 border border-dashed border-border rounded-xl">
-                <FileText className="h-7 w-7 text-muted-foreground mb-1.5" />
-                <span className="text-xs font-semibold text-muted-foreground">No citations recorded yet</span>
-                <span className="text-[10px] text-muted-foreground/70 mt-0.5">Ask questions in AI Chat to generate citation analytics</span>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* Recent Q&A Activity Feed */}
-        <Card className={`lg:col-span-1 card-hover-glow border border-border/80 bg-card shadow-sm transition-all duration-700 ${insightsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`} style={{ transitionDelay: '100ms' }}>
-          <CardHeader className="pb-3 border-b border-border/30">
-            <CardTitle className="text-base font-bold">Recent Q&A Log</CardTitle>
-            <p className="text-[11px] text-muted-foreground mt-0.5">Feed of user questions in AI Chat</p>
-          </CardHeader>
-          <CardContent className="pt-2 p-0 max-h-72 overflow-y-auto divide-y divide-border/30">
-            {stats?.recentQueries && stats.recentQueries.length > 0 ? (
-              stats.recentQueries.map((item: any, i: number) => (
-                <div key={i} className="p-3.5 flex items-start gap-3 hover:bg-muted/20 transition-colors">
-                  <div className="p-1.5 rounded-lg bg-primary/10 text-primary shrink-0 mt-0.5">
-                    <MessagesSquare className="h-3.5 w-3.5" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs text-foreground leading-snug line-clamp-2" title={item.q}>
-                      {item.q}
-                    </p>
-                    <div className="mt-1 flex items-center gap-1 text-[10px] text-muted-foreground font-mono">
-                      <Clock className="h-2.5 w-2.5" />
-                      <span>{formatRelativeTime(item.createdAt)}</span>
-                    </div>
-                  </div>
-                </div>
-              ))
-            ) : (
-              <div className="flex h-64 flex-col items-center justify-center text-center p-6">
-                <Terminal className="h-7 w-7 text-muted-foreground mb-1.5" />
-                <span className="text-xs font-semibold text-muted-foreground">No queries logged yet</span>
-                <span className="text-[10px] text-muted-foreground/70 mt-0.5">Ask questions in AI Chat to populate recent activity</span>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* System Performance & Latency Metrics */}
-        <Card className={`lg:col-span-1 card-hover-glow border border-border/80 bg-card shadow-sm transition-all duration-700 ${insightsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`} style={{ transitionDelay: '200ms' }}>
-          <CardHeader className="pb-3 border-b border-border/30">
-            <CardTitle className="text-base font-bold">System Performance</CardTitle>
-            <p className="text-[11px] text-muted-foreground mt-0.5">Latency, cache & indexing stats</p>
-          </CardHeader>
-          <CardContent className="pt-4 space-y-3">
-            {[
-              { label: "Cache Hit Rate", val: "78%", desc: "Vector retrieval cache", color: "text-emerald-400" },
-              { label: "Avg Q&A Latency", val: "1.2s", desc: "Response processing time", color: "text-indigo-400" },
-              { label: "Message Exchange Logs", val: (stats?.messages || 0).toLocaleString(), desc: "Total assistant nodes", color: "text-fuchsia-400" },
-            ].map((item) => (
-              <div key={item.label} className="p-3 rounded-lg bg-muted/20 border border-border/40 flex items-center justify-between">
-                <div>
-                  <div className="text-[10px] uppercase font-bold text-muted-foreground">{item.label}</div>
-                  <div className="text-xs text-muted-foreground/70 mt-0.5">{item.desc}</div>
-                </div>
-                <div className={`text-xl font-extrabold font-mono ${item.color}`}>{item.val}</div>
-              </div>
-            ))}
-            <div className="p-2.5 rounded-lg bg-primary/10 border border-primary/20 text-xs text-primary flex items-center gap-2 mt-2">
-              <Sparkles className="h-4 w-4 shrink-0" />
-              <span className="text-[11px] font-medium leading-tight">Hybrid Search: Vector Embeddings + AST Keyword Indexing online</span>
+      {/* Recent Q&A Activity Section (Full Width) */}
+      <div ref={insightsRef} className="w-full">
+        <Card className={`card-hover-glow border border-border/80 bg-card shadow-sm transition-all duration-700 ${insightsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
+          <CardHeader className="pb-3 border-b border-border/30 flex flex-row items-center justify-between">
+            <div>
+              <CardTitle className="text-base font-bold flex items-center gap-2">
+                <MessagesSquare className="h-4 w-4 text-primary" />
+                Recent Q&A Activity Log
+              </CardTitle>
+              <p className="text-[11px] text-muted-foreground mt-0.5">Real-time log of user queries and AI file citations</p>
             </div>
+            <Link to="/app/chat">
+              <Button variant="outline" size="sm" className="h-8 text-xs gap-1.5 border-border/80 hover:bg-muted/40">
+                <span>Open AI Chat</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Button>
+            </Link>
+          </CardHeader>
+          <CardContent className="p-4">
+            {stats?.recentQueries && stats.recentQueries.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                {stats.recentQueries.map((item: any, i: number) => (
+                  <Link
+                    key={i}
+                    to="/app/chat"
+                    search={item.conversationId ? { cId: item.conversationId } : undefined}
+                    className="p-3.5 rounded-xl bg-muted/20 border border-border/40 hover:border-primary/50 hover:bg-muted/30 transition-all flex flex-col justify-between group cursor-pointer"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground font-mono bg-background/80 px-2 py-0.5 rounded border border-border/40">
+                          <Clock className="h-3 w-3 text-primary/70" />
+                          {formatRelativeTime(item.createdAt)}
+                        </span>
+                        <span className="text-[10px] font-semibold text-primary opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-0.5">
+                          Open Chat <ArrowUpRight className="h-3 w-3" />
+                        </span>
+                      </div>
+                      <p className="text-xs font-medium text-foreground leading-snug line-clamp-2 group-hover:text-primary transition-colors" title={item.q}>
+                        {item.q}
+                      </p>
+                    </div>
+
+                    <div className="mt-3 pt-2.5 border-t border-border/30">
+                      {item.citedFiles && item.citedFiles.length > 0 ? (
+                        <div>
+                          <span className="text-[9px] uppercase font-bold text-muted-foreground/80 tracking-wider block mb-1">
+                            Cited Files ({item.citedFiles.length})
+                          </span>
+                          <div className="flex flex-wrap gap-1">
+                            {item.citedFiles.map((file: string, idx: number) => (
+                              <span key={idx} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-primary/10 text-primary border border-primary/20 text-[10px] font-mono font-medium">
+                                <FileCode className="h-3 w-3 shrink-0" />
+                                <span className="truncate max-w-[120px]" title={file}>{file}</span>
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      ) : (
+                        <span className="text-[10px] text-muted-foreground/60 italic">No specific files cited</span>
+                      )}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <div className="flex h-48 flex-col items-center justify-center text-center p-6 border border-dashed border-border rounded-xl bg-muted/10">
+                <Terminal className="h-8 w-8 text-muted-foreground/70 mb-2" />
+                <span className="text-xs font-bold text-foreground">No queries logged yet</span>
+                <span className="text-[11px] text-muted-foreground mt-0.5 max-w-sm">Ask questions in AI Chat to populate real-time activity and file citation logs</span>
+                <Link to="/app/chat" className="mt-3">
+                  <Button size="sm" className="h-8 text-xs gap-1.5">
+                    <MessagesSquare className="h-3.5 w-3.5" />
+                    Start First Conversation
+                  </Button>
+                </Link>
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>

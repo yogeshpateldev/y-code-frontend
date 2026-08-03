@@ -70,7 +70,14 @@ function ChatPage() {
       const data = await res.json();
       if (data.success && data.conversations) {
         setConversations(data.conversations);
-        if (selectFirst && data.conversations.length > 0) {
+
+        const params = new URLSearchParams(window.location.search);
+        const urlCId = params.get("cId");
+
+        if (urlCId && data.conversations.some((c: any) => c.id === urlCId)) {
+          setActiveConvId(urlCId);
+          fetchMessages(urlCId);
+        } else if (selectFirst && data.conversations.length > 0) {
           const firstConv = data.conversations[0];
           setActiveConvId(firstConv.id);
           fetchMessages(firstConv.id);

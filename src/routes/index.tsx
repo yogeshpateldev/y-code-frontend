@@ -196,28 +196,27 @@ function Hero() {
 
   return (
     <section className="relative overflow-hidden bg-grid">
-      {/* Gradient mesh + floating orbs */}
-      <div className="absolute inset-0 bg-gradient-mesh" />
-      <div className="absolute top-[10%] left-[15%] h-72 w-72 rounded-full bg-primary/15 blur-[120px] animate-orb-1 pointer-events-none" />
-      <div className="absolute bottom-[15%] right-[10%] h-64 w-64 rounded-full bg-fuchsia-500/12 blur-[100px] animate-orb-2 pointer-events-none" />
-      <div className="absolute top-[50%] left-[60%] h-48 w-48 rounded-full bg-cyan-500/10 blur-[80px] animate-orb-3 pointer-events-none" />
+      {/* Soft background lighting */}
+      <div className="absolute inset-0 bg-gradient-mesh opacity-60" />
+      <div className="absolute top-[10%] left-[15%] h-72 w-72 rounded-full bg-primary/8 blur-[100px] animate-orb-1 pointer-events-none" />
+      <div className="absolute bottom-[15%] right-[10%] h-64 w-64 rounded-full bg-fuchsia-500/6 blur-[90px] animate-orb-2 pointer-events-none" />
 
       {/* Noise overlay for texture */}
       <div className="absolute inset-0 noise-overlay pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-32 text-center">
-        <Badge variant="outline" className="mb-6 border-primary/30 bg-primary/10 text-primary px-4 py-1.5 text-xs animate-slide-up font-semibold">
-          <Sparkles className="mr-1.5 h-3.5 w-3.5" /> Powered by frontier LLMs
+        <Badge variant="outline" className="mb-6 border-primary/25 bg-primary/5 text-primary px-4 py-1.5 text-xs animate-slide-up font-medium">
+          <Code2 className="mr-1.5 h-3.5 w-3.5 text-primary" /> Open-Source & Private Code Intelligence
         </Badge>
 
         <h1 className="mx-auto max-w-4xl text-5xl font-extrabold tracking-tight sm:text-7xl leading-tight">
-          <span className="animate-text-reveal inline-block">Chat with any </span>
-          <span className="gradient-text-animated animate-text-reveal delay-2 inline-block">codebase</span>
+          <span className="animate-text-reveal inline-block">Search & Reason Across </span>
+          <span className="gradient-text-animated animate-text-reveal delay-2 inline-block">Your Repositories</span>
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed animate-slide-up delay-3" style={{ animationFillMode: 'both' }}>
-          YCode indexes your GitHub repositories and turns them into an intelligent, searchable knowledge base.
-          Ask questions, generate docs, and understand architecture — instantly.
+          YCode parses your repositories into structured AST graph nodes and embeddings.
+          Perform hybrid semantic search, auto-generate docs, and explore file dependency maps.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4 animate-slide-up delay-4" style={{ animationFillMode: 'both' }}>
@@ -320,13 +319,14 @@ function Hero() {
                             <div className="space-y-3 max-w-[85%]">
                               <div className="rounded-2xl bg-gradient-to-br from-primary/10 to-fuchsia-500/5 border border-primary/20 p-4 text-sm text-foreground shadow-sm">
                                 <p className="leading-relaxed">
-                                  Database pooling is configured in <span className="font-mono bg-muted/60 px-1 rounded text-primary text-xs font-semibold">src/lib/db.ts</span> using <span className="font-mono text-xs bg-muted/60 px-1 rounded text-foreground">pg.Pool</span>.
+                                  Database connection pooling is initialized in <span className="font-mono bg-muted/60 px-1 rounded text-primary text-xs font-semibold">src/db/mysql.ts</span> using <span className="font-mono text-xs bg-muted/60 px-1 rounded text-foreground">mysql2/promise</span>.
                                 </p>
                                 <div className="mt-3 bg-background/80 p-3 rounded-lg border border-border/50 font-mono text-[11px] text-muted-foreground overflow-x-auto leading-normal">
-                                  <span className="text-primary font-semibold">export const</span> db = <span className="text-fuchsia-400">new</span> <span className="text-indigo-400">Pool</span>({`{`}
-                                  {"\n"}  max: <span className="text-amber-400">20</span>,
-                                  {"\n"}  idleTimeoutMillis: <span className="text-amber-400">30000</span>,
-                                  {"\n"}  ssl: <span className="text-primary font-semibold">true</span>
+                                  <span className="text-primary font-semibold">export const</span> pool = mysql.<span className="text-indigo-400">createPool</span>({`{`}
+                                  {"\n"}  host: process.env.MYSQL_HOST,
+                                  {"\n"}  user: process.env.MYSQL_USER,
+                                  {"\n"}  connectionLimit: <span className="text-amber-400">10</span>,
+                                  {"\n"}  waitForConnections: <span className="text-primary font-semibold">true</span>
                                   {"\n"}{`})`}
                                 </div>
                               </div>
@@ -463,31 +463,31 @@ function Hero() {
    ═══════════════════════════════════════════════════════════════ */
 function StatsStrip() {
   const { ref, inView } = useInView(0.3);
-  const stats = [
-    { value: 10000, suffix: "+", label: "Repos Indexed", icon: Database },
-    { value: 500000, suffix: "+", label: "Queries Answered", icon: MessagesSquare },
-    { value: 99, suffix: "%", label: "Uptime SLA", icon: Globe },
-    { value: 50, suffix: "ms", label: "Avg Response", icon: Zap },
+  const highlights = [
+    { label: "AST + Vector Hybrid RAG", desc: "BM25 keyword match combined with dense vector embeddings", icon: Database },
+    { label: "Self-Hosted & Private", desc: "Runs locally or on your private infrastructure without code leakage", icon: ShieldCheck },
+    { label: "Interactive Graph", desc: "Auto-maps dependencies, file imports, and symbol references", icon: Network },
+    { label: "Sub-Second Retrieval", desc: "Fast indexing and streaming response synthesis", icon: Zap },
   ];
 
   return (
-    <section ref={ref} className="relative border-y border-border bg-card/30 backdrop-blur-sm py-8 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-mesh opacity-40 pointer-events-none" />
+    <section ref={ref} className="relative border-y border-border bg-card/30 backdrop-blur-sm py-10 overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-mesh opacity-30 pointer-events-none" />
       <div className="relative mx-auto max-w-7xl px-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {stats.map((s, i) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {highlights.map((h, i) => (
             <div
-              key={s.label}
-              className={`text-center transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-              style={{ transitionDelay: `${i * 120}ms` }}
+              key={h.label}
+              className={`flex items-start gap-3.5 p-4 rounded-xl border border-border/60 bg-card/50 transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+              style={{ transitionDelay: `${i * 100}ms` }}
             >
-              <div className="inline-flex items-center justify-center h-10 w-10 rounded-xl bg-primary/10 text-primary mb-2 mx-auto">
-                <s.icon className="h-5 w-5" />
+              <div className="inline-flex items-center justify-center h-10 w-10 rounded-xl bg-primary/10 text-primary shrink-0">
+                <h.icon className="h-5 w-5" />
               </div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-foreground">
-                <AnimatedCounter target={s.value} suffix={s.suffix} />
+              <div>
+                <div className="text-sm font-bold text-foreground">{h.label}</div>
+                <div className="text-xs text-muted-foreground leading-snug mt-1">{h.desc}</div>
               </div>
-              <div className="text-xs text-muted-foreground font-medium mt-1">{s.label}</div>
             </div>
           ))}
         </div>
@@ -497,28 +497,34 @@ function StatsStrip() {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   LOGO STRIP — Infinite marquee with grayscale→color hover
+   LOGO STRIP — Tech Stack & Architecture Showcase
    ═══════════════════════════════════════════════════════════════ */
 function LogoStrip() {
-  const logos = ["Vercel", "Linear", "Supabase", "Prisma", "Stripe", "Cloudflare", "Shopify", "Notion"];
-  const doubled = [...logos, ...logos];
+  const stack = [
+    { name: "Fastify", role: "High-Speed Backend API" },
+    { name: "MySQL 8", role: "Relational & Vector Storage" },
+    { name: "Tree-sitter", role: "AST Code Parsing" },
+    { name: "TypeScript", role: "End-to-End Type Safety" },
+    { name: "Tailwind CSS", role: "Modern Design Tokens" },
+    { name: "Recharts", role: "Interactive Analytics" },
+    { name: "TanStack Router", role: "Type-Safe Navigation" },
+  ];
 
   return (
-    <section className="border-b border-border bg-card/10 backdrop-blur-sm relative overflow-hidden py-10">
-      <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-background pointer-events-none z-10" />
-      <div className="relative mx-auto max-w-7xl px-6">
-        <p className="text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground/60 mb-8">Trusted by engineers at</p>
-        <div className="overflow-hidden relative">
-          <div className="flex gap-8 animate-marquee w-max">
-            {doubled.map((n, i) => (
-              <span
-                key={`${n}-${i}`}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl glass border-border/40 hover:border-primary/30 text-muted-foreground/60 hover:text-foreground transition-all duration-300 shadow-sm cursor-pointer select-none shrink-0 text-sm font-semibold hover:scale-105 grayscale hover:grayscale-0"
-              >
-                <span className="h-2.5 w-2.5 rounded-full bg-primary/50 animate-pulse-dot" /> {n}
-              </span>
-            ))}
-          </div>
+    <section className="border-b border-border bg-card/10 backdrop-blur-sm relative overflow-hidden py-8">
+      <div className="relative mx-auto max-w-7xl px-6 text-center">
+        <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground/70 mb-5">Built on Modern Open Infrastructure</p>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          {stack.map((item) => (
+            <div
+              key={item.name}
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-card border border-border/60 text-xs font-semibold text-foreground shadow-sm hover:border-primary/40 transition-colors"
+            >
+              <span className="h-2 w-2 rounded-full bg-primary" />
+              <span>{item.name}</span>
+              <span className="text-[10px] text-muted-foreground font-normal border-l border-border pl-2">{item.role}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -688,21 +694,20 @@ function Demo() {
                 </div>
               </div>
               <pre className="overflow-x-auto text-left rounded-lg bg-background/80 p-4 text-xs leading-relaxed font-mono text-muted-foreground">
-{`> ycode ask "where is rate limiting?"
+{`> ycode ask "how is repository indexing executed?"
 
-`}<span className="text-success font-semibold">✓</span>{` Retrieved 4 files (avg similarity: `}<span className="text-primary">0.87</span>{`)
-`}<span className="text-success font-semibold">✓</span>{` Reasoning across `}<span className="text-primary">128</span>{` tokens
+`}<span className="text-success font-semibold">✓</span>{` Parsed AST tree nodes (AST tree-sitter)
+`}<span className="text-success font-semibold">✓</span>{` Stored vectors & symbols in MySQL 8 (similarity: `}<span className="text-primary">0.91</span>{`)
 
 `}<span className="text-foreground font-semibold">Answer:</span>{`
-Rate limiting is implemented in \`src/middleware.ts\`
-using Upstash Redis via the \`@upstash/ratelimit\` package.
-It runs on the edge for all /api/* routes with a
-sliding window of `}<span className="text-amber-400">10</span>{` requests / `}<span className="text-amber-400">10</span>{` seconds per IP.
+Repository indexing is driven by \`src/indexer/index.ts\`.
+Files are parsed into syntax tree nodes, chunked into functions
+and classes, and embedded into MySQL \`vectors\` and \`nodes\` tables.
 
 `}<span className="text-muted-foreground/60">References:</span>{`
-  `}<span className="text-primary">↳</span>{` src/middleware.ts:12-38
-  `}<span className="text-primary">↳</span>{` src/lib/rate-limit.ts:1-24
-  `}<span className="text-primary">↳</span>{` package.json:34`}
+  `}<span className="text-primary">↳</span>{` backend/src/indexer/index.ts:18-85
+  `}<span className="text-primary">↳</span>{` backend/src/db/mysql.ts:1-60
+  `}<span className="text-primary">↳</span>{` backend/src/retriever/search.ts:12-44`}
               </pre>
             </div>
           </div>

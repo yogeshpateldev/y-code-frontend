@@ -400,7 +400,9 @@ function AdminPage() {
                   <CardContent className="flex items-center justify-between">
                     <div>
                       <div className="text-3xl font-extrabold">{stats?.repositories}</div>
-                      <p className="text-[10px] text-muted-foreground mt-1">Indexed codebases</p>
+                      <p className="text-[10px] text-muted-foreground mt-1">
+                        Active indexed codebases <span className="text-rose-400 font-semibold">({stats?.deletedRepositories || 0} deleted)</span>
+                      </p>
                     </div>
                     <div className="p-3 bg-pink-500/10 rounded-xl text-pink-500">
                       <GitBranch className="h-6 w-6" />
@@ -567,7 +569,8 @@ function AdminPage() {
                       <th className="p-3">User</th>
                       <th className="p-3">Joined Date</th>
                       <th className="p-3">Role Badge</th>
-                      <th className="p-3 text-center">Repos</th>
+                      <th className="p-3 text-center">Active Repos</th>
+                      <th className="p-3 text-center">Deleted Repos</th>
                       <th className="p-3 text-center">Conversations</th>
                       <th className="p-3 text-right">Actions</th>
                     </tr>
@@ -605,6 +608,11 @@ function AdminPage() {
                         </td>
                         <td className="p-3 text-center font-semibold font-mono text-indigo-400">
                           {user.repoCount}
+                        </td>
+                        <td className="p-3 text-center font-mono">
+                          <span className="px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20 font-bold">
+                            {user.deletedReposCount || 0}
+                          </span>
                         </td>
                         <td className="p-3 text-center font-semibold font-mono text-fuchsia-400">
                           {user.convCount}
