@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")(
   });
 
 /* ═══════════════════════════════════════════════════════════════
-   HELPER: Intersection Observer Hook for scroll-triggered animations
+   HELPER : Intersection Observer Hook for scroll-triggered animations
    ═══════════════════════════════════════════════════════════════ */
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
@@ -131,8 +131,8 @@ function Nav({ theme, toggleTheme }: { theme: 'dark' | 'light'; toggleTheme: () 
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-500 ${scrolled
-          ? "glass shadow-[0_1px_20px_-6px_oklch(0_0_0/0.3)]"
-          : "bg-transparent border-b border-transparent"
+        ? "glass shadow-[0_1px_20px_-6px_oklch(0_0_0/0.3)]"
+        : "bg-transparent border-b border-transparent"
         }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
