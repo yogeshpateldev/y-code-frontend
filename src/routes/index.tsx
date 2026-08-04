@@ -4,26 +4,25 @@ import { Badge } from "@/components/ui/badge";
 import { useState, useEffect, useRef } from "react";
 import {
   ArrowRight, Sparkles, Code2, MessagesSquare, FileText,
-  Network, ShieldCheck, Zap, Github, Search, BarChart3, Check,
-  Sun, Moon, Folder, File, Database, Lock, Terminal, Globe, Cpu, Eye,
-  Coffee, Heart, Layers, Laptop, Command
+  ShieldCheck, Zap, Github, BarChart3, Check,
+  Sun, Moon, Folder, File, Database, Terminal, Globe,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")(
   {
-    head: () => ({
-      meta: [
-        { title: "YCode — Chat with any codebase" },
-        { name: "description", content: "Upload a GitHub repository and interact with it using AI-powered codebase intelligence." },
-        { property: "og:title", content: "YCode — Chat with any codebase" },
-        { property: "og:description", content: "AI-powered codebase intelligence for developers." },
-      ],
-    }),
-    component: Landing,
-  });
+  head: () => ({
+    meta: [
+      { title: "YCode — Chat with any codebase" },
+      { name: "description", content: "Upload a GitHub repository and interact with it using AI. Ask questions and get grounded, cited answers instantly." },
+      { property: "og:title", content: "YCode — Chat with any codebase" },
+      { property: "og:description", content: "AI-powered codebase intelligence for developers." },
+    ],
+  }),
+  component: Landing,
+});
 
 /* ═══════════════════════════════════════════════════════════════
-   HELPER : Intersection Observer Hook for scroll-triggered animations
+   HELPER: Intersection Observer Hook for scroll-triggered animations
    ═══════════════════════════════════════════════════════════════ */
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
@@ -79,7 +78,7 @@ function Landing() {
       document.documentElement.classList.remove("dark");
     }
     localStorage.setItem("ycode_theme", theme);
-
+    
     // sync accent color variables
     try {
       const accent = localStorage.getItem("ycode_accent_color") || "indigo";
@@ -95,7 +94,7 @@ function Landing() {
       document.documentElement.style.setProperty("--primary", primaryVal);
       document.documentElement.style.setProperty("--sidebar-primary", primaryVal);
       document.documentElement.style.setProperty("--ring", primaryVal);
-    } catch (e) { }
+    } catch (e) {}
   }, [theme]);
 
   const toggleTheme = () => {
@@ -107,9 +106,9 @@ function Landing() {
       <Nav theme={theme} toggleTheme={toggleTheme} />
       <Hero />
       <StatsStrip />
+      <LogoStrip />
       <Features />
       <Architecture />
-      <CraftedByHumans />
       <Demo />
       <CTA />
       <Footer />
@@ -130,10 +129,11 @@ function Nav({ theme, toggleTheme }: { theme: 'dark' | 'light'; toggleTheme: () 
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-500 ${scrolled
-        ? "glass shadow-[0_1px_20px_-6px_oklch(0_0_0/0.3)]"
-        : "bg-transparent border-b border-transparent"
-        }`}
+      className={`sticky top-0 z-50 transition-all duration-500 ${
+        scrolled
+          ? "glass shadow-[0_1px_20px_-6px_oklch(0_0_0/0.3)]"
+          : "bg-transparent border-b border-transparent"
+      }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <Link to="/" className="flex items-center gap-2 group">
@@ -173,18 +173,12 @@ function Nav({ theme, toggleTheme }: { theme: 'dark' | 'light'; toggleTheme: () 
    HERO — Gradient mesh bg, staggered reveal, 3D mockup
    ═══════════════════════════════════════════════════════════════ */
 function Hero() {
-  const [activeTab, setActiveTab] = useState<'chat' | 'search' | 'graph'>('chat');
   const [typedText, setTypedText] = useState("");
   const [typingIndex, setTypingIndex] = useState(0);
 
   const chatQuestion = "How does database pooling work here?";
 
   useEffect(() => {
-    if (activeTab !== "chat") {
-      setTypedText("");
-      setTypingIndex(0);
-      return;
-    }
     const timer = setTimeout(() => {
       if (typingIndex < chatQuestion.length) {
         setTypedText((prev) => prev + chatQuestion[typingIndex]);
@@ -192,24 +186,14 @@ function Hero() {
       }
     }, 45);
     return () => clearTimeout(timer);
-  }, [activeTab, typingIndex]);
+  }, [typingIndex]);
 
   return (
     <section className="relative overflow-hidden bg-grid">
-      {/* Prominent Visible Background Image for Hero */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <img
-          src="/hero-bg-developer.png"
-          alt="Developer at workstation background"
-          className="w-full h-full object-cover object-center opacity-40 dark:opacity-50 transition-opacity duration-500 scale-105 filter saturate-125"
-        />
-        {/* Gradient overlay to guarantee crisp text legibility while keeping the background image clearly visible */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background z-10" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,var(--background)_90%)] z-10" />
-      </div>
-
+      {/* Ambient background image: floating code snippets & connection graph */}
+      <div className="absolute inset-0 bg-hero-image animate-bg-drift pointer-events-none" />
       {/* Gradient mesh + floating orbs */}
-      <div className="absolute inset-0 bg-gradient-mesh z-0 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-mesh" />
       <div className="absolute top-[10%] left-[15%] h-72 w-72 rounded-full bg-primary/15 blur-[120px] animate-orb-1 pointer-events-none" />
       <div className="absolute bottom-[15%] right-[10%] h-64 w-64 rounded-full bg-fuchsia-500/12 blur-[100px] animate-orb-2 pointer-events-none" />
       <div className="absolute top-[50%] left-[60%] h-48 w-48 rounded-full bg-cyan-500/10 blur-[80px] animate-orb-3 pointer-events-none" />
@@ -217,20 +201,19 @@ function Hero() {
       {/* Noise overlay for texture */}
       <div className="absolute inset-0 noise-overlay pointer-events-none" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-24 pb-32 text-center">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-semibold text-amber-400 backdrop-blur-md shadow-lg animate-slide-up">
-          <span className="flex h-2 w-2 rounded-full bg-amber-400 animate-ping" />
-          Handcrafted for developers in flow state ☕
-        </div>
+      <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-32 text-center">
+        <Badge variant="outline" className="mb-6 border-primary/30 bg-primary/10 text-primary px-4 py-1.5 text-xs animate-slide-up font-semibold">
+          <Sparkles className="mr-1.5 h-3.5 w-3.5" /> Powered by frontier LLMs
+        </Badge>
 
         <h1 className="mx-auto max-w-4xl text-5xl font-extrabold tracking-tight sm:text-7xl leading-tight">
-          <span className="animate-text-reveal inline-block">Search & Reason Across </span>
-          <span className="gradient-text-animated animate-text-reveal delay-2 inline-block">Your Repositories</span>
+          <span className="animate-text-reveal inline-block">Chat with any </span>
+          <span className="gradient-text-animated animate-text-reveal delay-2 inline-block">codebase</span>
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed animate-slide-up delay-3" style={{ animationFillMode: 'both' }}>
-          YCode indexes your GitHub repositories and turns them into an intelligent knowledge base.
-          Ask questions and reason across your code — instantly.
+          YCode indexes your GitHub repositories and turns them into an intelligent, conversational knowledge base.
+          Ask questions and get grounded, cited answers — instantly.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4 animate-slide-up delay-4" style={{ animationFillMode: 'both' }}>
@@ -246,7 +229,7 @@ function Hero() {
         <div className="mx-auto mt-20 max-w-5xl animate-slide-up delay-5" style={{ animationFillMode: 'both' }}>
           <div className="card-3d glass rounded-2xl p-2.5 shadow-elegant border border-border/80 gradient-border-active noise-overlay">
             <div className="relative z-10 rounded-xl border border-border bg-card/90 overflow-hidden shadow-inner">
-
+              
               {/* Tab Selector Header */}
               <div className="flex items-center justify-between border-b border-border bg-muted/20 px-4 py-3">
                 <div className="flex gap-1.5">
@@ -255,16 +238,16 @@ function Hero() {
                   <div className="h-3 w-3 rounded-full bg-green-500/70 hover:bg-green-500 transition-colors" />
                 </div>
                 <div className="flex items-center gap-1 bg-card border border-border/60 rounded-lg p-0.5 shadow-sm">
-                  <div className="px-3 py-1 text-xs font-semibold rounded-md bg-primary text-primary-foreground shadow-sm shadow-primary/30">
+                  <span className="px-3 py-1 text-xs font-semibold rounded-md bg-primary text-primary-foreground shadow-sm shadow-primary/30">
                     💬 AI Chat
-                  </div>
+                  </span>
                 </div>
                 <div className="w-[52px] hidden sm:block" />
               </div>
 
               {/* Mockup Workspace Grid */}
               <div className="grid grid-cols-12 gap-0 min-h-[320px]">
-
+                
                 {/* Left Side: Mock Files Explorer */}
                 <div className="col-span-12 md:col-span-3 border-b md:border-b-0 md:border-r border-border p-4 text-left bg-card/40">
                   <div className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/70 mb-3 flex items-center gap-1.5">
@@ -297,7 +280,7 @@ function Hero() {
 
                 {/* Right Side: Tab Specific Interactive Screens */}
                 <div className="col-span-12 md:col-span-9 bg-card/20">
-                  {activeTab === 'chat' && (
+                  {(
                     <div className="p-5 text-left flex flex-col h-full justify-between min-h-[320px]">
                       <div className="space-y-4 overflow-y-auto max-h-[250px]">
                         <div className="flex gap-3">
@@ -318,14 +301,13 @@ function Hero() {
                             <div className="space-y-3 max-w-[85%]">
                               <div className="rounded-2xl bg-gradient-to-br from-primary/10 to-fuchsia-500/5 border border-primary/20 p-4 text-sm text-foreground shadow-sm">
                                 <p className="leading-relaxed">
-                                  Database connection pooling is initialized in <span className="font-mono bg-muted/60 px-1 rounded text-primary text-xs font-semibold">src/db/mysql.ts</span> using <span className="font-mono text-xs bg-muted/60 px-1 rounded text-foreground">mysql2/promise</span>.
+                                  Database pooling is configured in <span className="font-mono bg-muted/60 px-1 rounded text-primary text-xs font-semibold">src/lib/db.ts</span> using <span className="font-mono text-xs bg-muted/60 px-1 rounded text-foreground">pg.Pool</span>.
                                 </p>
                                 <div className="mt-3 bg-background/80 p-3 rounded-lg border border-border/50 font-mono text-[11px] text-muted-foreground overflow-x-auto leading-normal">
-                                  <span className="text-primary font-semibold">export const</span> pool = mysql.<span className="text-indigo-400">createPool</span>({`{`}
-                                  {"\n"}  host: process.env.MYSQL_HOST,
-                                  {"\n"}  user: process.env.MYSQL_USER,
-                                  {"\n"}  connectionLimit: <span className="text-amber-400">10</span>,
-                                  {"\n"}  waitForConnections: <span className="text-primary font-semibold">true</span>
+                                  <span className="text-primary font-semibold">export const</span> db = <span className="text-fuchsia-400">new</span> <span className="text-indigo-400">Pool</span>({`{`}
+                                  {"\n"}  max: <span className="text-amber-400">20</span>,
+                                  {"\n"}  idleTimeoutMillis: <span className="text-amber-400">30000</span>,
+                                  {"\n"}  ssl: <span className="text-primary font-semibold">true</span>
                                   {"\n"}{`})`}
                                 </div>
                               </div>
@@ -348,6 +330,7 @@ function Hero() {
                       </div>
                     </div>
                   )}
+
                 </div>
               </div>
 
@@ -365,31 +348,31 @@ function Hero() {
    ═══════════════════════════════════════════════════════════════ */
 function StatsStrip() {
   const { ref, inView } = useInView(0.3);
-  const highlights = [
-    { label: "AST + Vector Hybrid RAG", desc: "BM25 keyword match combined with dense vector embeddings", icon: Database },
-    { label: "Self-Hosted & Private", desc: "Runs locally or on your private infrastructure without code leakage", icon: ShieldCheck },
-    { label: "Interactive Graph", desc: "Auto-maps dependencies, file imports, and symbol references", icon: Network },
-    { label: "Sub-Second Retrieval", desc: "Fast indexing and streaming response synthesis", icon: Zap },
+  const stats = [
+    { value: 10000, suffix: "+", label: "Repos Indexed", icon: Database },
+    { value: 500000, suffix: "+", label: "Queries Answered", icon: MessagesSquare },
+    { value: 99, suffix: "%", label: "Uptime SLA", icon: Globe },
+    { value: 50, suffix: "ms", label: "Avg Response", icon: Zap },
   ];
 
   return (
-    <section ref={ref} className="relative border-y border-border bg-card/30 backdrop-blur-sm py-10 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-mesh opacity-30 pointer-events-none" />
+    <section ref={ref} className="relative border-y border-border bg-card/30 backdrop-blur-sm py-8 overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-mesh opacity-40 pointer-events-none" />
       <div className="relative mx-auto max-w-7xl px-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {highlights.map((h, i) => (
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          {stats.map((s, i) => (
             <div
-              key={h.label}
-              className={`flex items-start gap-3.5 p-4 rounded-xl border border-border/60 bg-card/50 transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-              style={{ transitionDelay: `${i * 100}ms` }}
+              key={s.label}
+              className={`text-center transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+              style={{ transitionDelay: `${i * 120}ms` }}
             >
-              <div className="inline-flex items-center justify-center h-10 w-10 rounded-xl bg-primary/10 text-primary shrink-0">
-                <h.icon className="h-5 w-5" />
+              <div className="inline-flex items-center justify-center h-10 w-10 rounded-xl bg-primary/10 text-primary mb-2 mx-auto">
+                <s.icon className="h-5 w-5" />
               </div>
-              <div>
-                <div className="text-sm font-bold text-foreground">{h.label}</div>
-                <div className="text-xs text-muted-foreground leading-snug mt-1">{h.desc}</div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-foreground">
+                <AnimatedCounter target={s.value} suffix={s.suffix} />
               </div>
+              <div className="text-xs text-muted-foreground font-medium mt-1">{s.label}</div>
             </div>
           ))}
         </div>
@@ -398,7 +381,34 @@ function StatsStrip() {
   );
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   LOGO STRIP — Infinite marquee with grayscale→color hover
+   ═══════════════════════════════════════════════════════════════ */
+function LogoStrip() {
+  const logos = ["Vercel", "Linear", "Supabase", "Prisma", "Stripe", "Cloudflare", "Shopify", "Notion"];
+  const doubled = [...logos, ...logos];
 
+  return (
+    <section className="border-b border-border bg-card/10 backdrop-blur-sm relative overflow-hidden py-10">
+      <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-background pointer-events-none z-10" />
+      <div className="relative mx-auto max-w-7xl px-6">
+        <p className="text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground/60 mb-8">Trusted by engineers at</p>
+        <div className="overflow-hidden relative">
+          <div className="flex gap-8 animate-marquee w-max">
+            {doubled.map((n, i) => (
+              <span
+                key={`${n}-${i}`}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl glass border-border/40 hover:border-primary/30 text-muted-foreground/60 hover:text-foreground transition-all duration-300 shadow-sm cursor-pointer select-none shrink-0 text-sm font-semibold hover:scale-105 grayscale hover:grayscale-0"
+              >
+                <span className="h-2.5 w-2.5 rounded-full bg-primary/50 animate-pulse-dot" /> {n}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 /* ═══════════════════════════════════════════════════════════════
    FEATURES — Cards with gradient borders and staggered entrance
@@ -412,7 +422,8 @@ function Features() {
   ];
 
   return (
-    <section id="features" className="mx-auto max-w-7xl px-6 py-28 relative" ref={ref}>
+    <section id="features" className="mx-auto max-w-7xl px-6 py-28 relative overflow-hidden" ref={ref}>
+      <div className="absolute inset-0 bg-circuit-image animate-circuit-drift pointer-events-none" />
       <div className="absolute top-[20%] left-[-10%] w-[350px] h-[350px] bg-primary/10 rounded-full blur-[120px] pointer-events-none animate-orb-1" />
       <div className="absolute bottom-[10%] right-[-5%] w-[250px] h-[250px] bg-fuchsia-500/8 rounded-full blur-[100px] pointer-events-none animate-orb-2" />
 
@@ -426,8 +437,9 @@ function Features() {
         {items.map((f, i) => (
           <div
             key={f.title}
-            className={`group relative overflow-hidden rounded-2xl border border-border/80 bg-card/45 p-6 card-hover-glow gradient-border transition-all duration-500 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              }`}
+            className={`group relative overflow-hidden rounded-2xl border border-border/80 bg-card/45 p-6 card-hover-glow gradient-border transition-all duration-500 ${
+              inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
             style={{ transitionDelay: `${i * 100}ms` }}
           >
             <div className="relative z-10">
@@ -446,50 +458,37 @@ function Features() {
   );
 }
 
-
-
 /* ═══════════════════════════════════════════════════════════════
-   ARCHITECTURE — High-throughput pipeline visualization
+   ARCHITECTURE — Pipeline steps with animated connections
    ═══════════════════════════════════════════════════════════════ */
 function Architecture() {
   const { ref, inView } = useInView(0.15);
   const layers = [
-    { icon: Github, label: "GitHub Sync Engine", desc: "Clones, watches, & indexes source trees", num: "01", status: "Active" },
-    { icon: Zap, label: "AST Parser & Chunker", desc: "Tree-sitter language-aware splitting", num: "02", status: "Real-time" },
-    { icon: Database, label: "Dense Vector Store", desc: "Embeddings index & fast semantic lookup", num: "03", status: "Indexed" },
-    { icon: Sparkles, label: "Grounded LLM Reasoning", desc: "Multi-file retrieval & streaming synthesis", num: "04", status: "Ready" },
+    { icon: Github, label: "GitHub Repo", desc: "Clone & sync", num: "01" },
+    { icon: Zap, label: "Parser + Chunker", desc: "AST-aware splitting", num: "02" },
+    { icon: Database, label: "Vector Store", desc: "Embeddings index", num: "03" },
+    { icon: Sparkles, label: "LLM Reasoning", desc: "Retrieval augmented", num: "04" },
   ];
 
   return (
     <section id="architecture" className="border-y border-border bg-card/10 backdrop-blur-sm relative py-28 overflow-hidden">
-      {/* Visible Neon Developer Background */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <img
-          src="/hero-bg-neon.jpg"
-          alt="Neon developer workspace background"
-          className="w-full h-full object-cover object-center opacity-35 dark:opacity-45 scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background z-10" />
-      </div>
+      <div className="absolute inset-0 bg-circuit-image animate-circuit-drift pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-mesh opacity-30 pointer-events-none" />
       <div className="absolute inset-0 noise-overlay pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-6" ref={ref}>
         <div className="mx-auto max-w-2xl text-center">
-          <Badge variant="outline" className="mb-4 border-primary/20 bg-primary/5 text-primary font-semibold px-3 py-1">
-            <Layers className="mr-1.5 h-3.5 w-3.5" /> Data Pipeline & Architecture
-          </Badge>
-          <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">How it works under the hood</h2>
-          <p className="mt-4 text-muted-foreground text-md leading-relaxed">
-            A modern, high-throughput code reasoning architecture designed for speed, safety, and deep contextual accuracy.
-          </p>
+          <Badge variant="outline" className="mb-4 border-primary/20 bg-primary/5 text-primary">Data Ingestion</Badge>
+          <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">How it works</h2>
+          <p className="mt-4 text-muted-foreground text-md leading-relaxed">A modern semantic retrieval pipeline built specifically for code.</p>
         </div>
-
         <div className="mt-16 grid gap-6 md:grid-cols-4">
           {layers.map((l, i) => (
             <div
               key={l.label}
-              className={`group relative rounded-2xl border border-border/80 bg-background/80 p-6 text-center card-hover-glow gradient-border transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-                }`}
+              className={`group relative rounded-2xl border border-border/80 bg-background/80 p-6 text-center card-hover-glow gradient-border transition-all duration-700 ${
+                inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+              }`}
               style={{ transitionDelay: `${i * 150}ms` }}
             >
               <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -503,12 +502,7 @@ function Architecture() {
                 <l.icon className="h-6 w-6" />
               </div>
               <div className="text-sm font-semibold text-foreground">{l.label}</div>
-              <div className="text-xs text-muted-foreground mt-1.5 leading-relaxed">{l.desc}</div>
-
-              <div className="mt-4 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/5 border border-primary/15 text-[10px] font-semibold text-primary">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" /> {l.status}
-              </div>
-
+              <div className="text-xs text-muted-foreground mt-1.5">{l.desc}</div>
               {i < layers.length - 1 && (
                 <div className="absolute top-1/2 -right-4 hidden -translate-y-1/2 text-primary/40 md:block z-10 text-xl font-bold">
                   →
@@ -516,119 +510,6 @@ function Architecture() {
               )}
             </div>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   CRAFTED BY HUMANS — Authentic Developer Experience & Showcase
-   ═══════════════════════════════════════════════════════════════ */
-function CraftedByHumans() {
-  const { ref, inView } = useInView(0.15);
-
-  return (
-    <section className="relative mx-auto max-w-7xl px-6 py-28 overflow-hidden" ref={ref}>
-      <div className="absolute top-[10%] right-[-5%] w-[300px] h-[300px] bg-primary/10 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-[5%] left-[-5%] w-[300px] h-[300px] bg-fuchsia-500/10 rounded-full blur-[100px] pointer-events-none" />
-
-      <div className="mx-auto max-w-2xl text-center">
-        <Badge variant="outline" className="mb-4 border-amber-500/30 bg-amber-500/10 text-amber-400 font-semibold px-3.5 py-1 text-xs">
-          <Coffee className="mr-1.5 h-3.5 w-3.5 text-amber-400" /> Crafted by Engineers, for Engineers
-        </Badge>
-        <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Human-designed for flow state</h2>
-        <p className="mt-4 text-muted-foreground text-md leading-relaxed">
-          No sterile corporate templates. Handcrafted with deep care, warm ergonomics, and thoughtful details for developers who code late into the night.
-        </p>
-      </div>
-
-      <div className="mt-16 grid gap-10 lg:grid-cols-2 items-center">
-        {/* Left Side: Handcrafted Photo Gallery Grid */}
-        <div className={`space-y-6 transition-all duration-700 ${inView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
-          <div className="relative rounded-2xl overflow-hidden border border-border/80 shadow-2xl group transition-all duration-500 hover:border-primary/40">
-            <img
-              src="/developer-cafe.jpg"
-              alt="Developer working late in flow state"
-              className="w-full h-[340px] object-cover object-center transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent pointer-events-none" />
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-              <div className="glass rounded-xl px-3.5 py-2 border border-border/60 text-xs font-semibold text-foreground flex items-center gap-2 shadow-lg backdrop-blur-md">
-                <Coffee className="h-4 w-4 text-amber-400" /> Late night debugging session
-              </div>
-              <Badge className="bg-primary text-primary-foreground text-[10px] font-mono shadow-glow">
-                ☕ 100% Handcrafted UX
-              </Badge>
-            </div>
-          </div>
-
-          <div className="relative rounded-2xl overflow-hidden border border-border/80 shadow-2xl group transition-all duration-500 hover:border-primary/40">
-            <img
-              src="/developer-workspace.jpg"
-              alt="Ergonomic minimalist developer desk setup"
-              className="w-full h-[220px] object-cover object-center transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent pointer-events-none" />
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-              <div className="glass rounded-xl px-3.5 py-2 border border-border/60 text-xs font-semibold text-foreground flex items-center gap-2 shadow-lg backdrop-blur-md">
-                <Laptop className="h-4 w-4 text-primary" /> Ergonomic minimalist workstation
-              </div>
-              <span className="text-[11px] font-mono text-muted-foreground bg-background/80 px-2 py-1 rounded border border-border/60">
-                ⌘K Quick Command
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Side: Handcrafted UX Principles */}
-        <div className={`space-y-6 text-left transition-all duration-700 ${inView ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`} style={{ transitionDelay: '200ms' }}>
-          <div className="rounded-2xl border border-border/80 bg-card/60 p-6 card-hover-glow relative overflow-hidden">
-            <div className="flex items-start gap-4">
-              <div className="h-10 w-10 rounded-xl bg-amber-500/15 text-amber-400 grid place-items-center shrink-0">
-                <Heart className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-foreground">Tactile Keyboard Shortcuts</h3>
-                <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                  Navigate seamlessly without touching the mouse. Press <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-muted rounded border border-border">⌘K</kbd> anywhere to search files, classes, methods, and functions in real-time.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-border/80 bg-card/60 p-6 card-hover-glow relative overflow-hidden">
-            <div className="flex items-start gap-4">
-              <div className="h-10 w-10 rounded-xl bg-primary/15 text-primary grid place-items-center shrink-0">
-                <Sparkles className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-foreground">Grounded Line-Level Citations</h3>
-                <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                  No hallucinated explanations. Every answer links back directly to the exact file path and line numbers in your codebase with one-click preview drawers.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-border/80 bg-card/60 p-6 card-hover-glow relative overflow-hidden">
-            <div className="flex items-start gap-4">
-              <div className="h-10 w-10 rounded-xl bg-emerald-500/15 text-emerald-400 grid place-items-center shrink-0">
-                <ShieldCheck className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-foreground">Distraction-Free Environment</h3>
-                <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                  Zero clutter, no annoying popups, and clean dark/light ambient themes designed to keep you in flow state during long programming sessions.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="p-4 rounded-xl glass border border-amber-500/20 bg-amber-500/5 text-xs text-amber-300/90 flex items-center gap-3">
-            <Coffee className="h-5 w-5 text-amber-400 shrink-0" />
-            <span>"Made by developers who spend 10+ hours a day in terminal and code editor windows."</span>
-          </div>
         </div>
       </div>
     </section>
@@ -644,7 +525,6 @@ function Demo() {
     "Ground answers in real files with line-level references",
     "Streaming responses with confidence scores",
     "Works with private repos via access token",
-    "Instant codebase indexing & code search",
   ];
 
   return (
@@ -660,8 +540,9 @@ function Demo() {
             {bullets.map((b, i) => (
               <li
                 key={b}
-                className={`flex items-start gap-3 text-sm text-muted-foreground transition-all duration-500 ${inView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
-                  }`}
+                className={`flex items-start gap-3 text-sm text-muted-foreground transition-all duration-500 ${
+                  inView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
+                }`}
                 style={{ transitionDelay: `${300 + i * 100}ms` }}
               >
                 <div className="mt-0.5 h-5 w-5 rounded-full bg-success/15 grid place-items-center shrink-0">
@@ -690,20 +571,21 @@ function Demo() {
                 </div>
               </div>
               <pre className="overflow-x-auto text-left rounded-lg bg-background/80 p-4 text-xs leading-relaxed font-mono text-muted-foreground">
-                {`> ycode ask "how is repository indexing executed?"
+{`> ycode ask "where is rate limiting?"
 
-`}<span className="text-success font-semibold">✓</span>{` Parsed AST tree nodes (AST tree-sitter)
-`}<span className="text-success font-semibold">✓</span>{` Stored vectors & symbols in MySQL 8 (similarity: `}<span className="text-primary">0.91</span>{`)
+`}<span className="text-success font-semibold">✓</span>{` Retrieved 4 files (avg similarity: `}<span className="text-primary">0.87</span>{`)
+`}<span className="text-success font-semibold">✓</span>{` Reasoning across `}<span className="text-primary">128</span>{` tokens
 
 `}<span className="text-foreground font-semibold">Answer:</span>{`
-Repository indexing is driven by \`src/indexer/index.ts\`.
-Files are parsed into syntax tree nodes, chunked into functions
-and classes, and embedded into MySQL \`vectors\` and \`nodes\` tables.
+Rate limiting is implemented in \`src/middleware.ts\`
+using Upstash Redis via the \`@upstash/ratelimit\` package.
+It runs on the edge for all /api/* routes with a
+sliding window of `}<span className="text-amber-400">10</span>{` requests / `}<span className="text-amber-400">10</span>{` seconds per IP.
 
 `}<span className="text-muted-foreground/60">References:</span>{`
-  `}<span className="text-primary">↳</span>{` backend/src/indexer/index.ts:18-85
-  `}<span className="text-primary">↳</span>{` backend/src/db/mysql.ts:1-60
-  `}<span className="text-primary">↳</span>{` backend/src/retriever/search.ts:12-44`}
+  `}<span className="text-primary">↳</span>{` src/middleware.ts:12-38
+  `}<span className="text-primary">↳</span>{` src/lib/rate-limit.ts:1-24
+  `}<span className="text-primary">↳</span>{` package.json:34`}
               </pre>
             </div>
           </div>
@@ -719,28 +601,19 @@ and classes, and embedded into MySQL \`vectors\` and \`nodes\` tables.
 function CTA() {
   const { ref, inView } = useInView(0.2);
   return (
-    <section id="pricing" className="mx-auto max-w-5xl px-6 py-20 relative" ref={ref}>
-      <div className={`relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-primary/10 via-card to-fuchsia-500/10 p-12 sm:p-16 text-center shadow-elegant gradient-border-active noise-overlay transition-all duration-700 ${inView ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-        }`}>
-        {/* Visible Background Image texture */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none rounded-3xl">
-          <img
-            src="/hero-bg-glasses.png"
-            alt="Glasses and coffee on laptop background"
-            className="w-full h-full object-cover object-center opacity-45 dark:opacity-55"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-background/80 via-background/60 to-background/90 z-10 backdrop-blur-[2px]" />
-        </div>
-
-        <div className="absolute inset-0 bg-gradient-mesh opacity-60 pointer-events-none z-0" />
-
+    <section id="pricing" className="mx-auto max-w-5xl px-6 py-20" ref={ref}>
+      <div className={`relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-primary/10 via-card to-fuchsia-500/10 p-12 sm:p-16 text-center shadow-elegant gradient-border-active noise-overlay transition-all duration-700 ${
+        inView ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+      }`}>
+        <div className="absolute inset-0 bg-gradient-mesh opacity-60 pointer-events-none" />
+        
         {/* Floating particles */}
-        <div className="absolute top-[15%] left-[10%] h-2 w-2 rounded-full bg-primary/40 animate-twinkle pointer-events-none z-10" />
-        <div className="absolute top-[25%] right-[15%] h-1.5 w-1.5 rounded-full bg-fuchsia-400/40 animate-twinkle pointer-events-none z-10" style={{ animationDelay: '0.5s' }} />
-        <div className="absolute bottom-[20%] left-[20%] h-1.5 w-1.5 rounded-full bg-cyan-400/40 animate-twinkle pointer-events-none z-10" style={{ animationDelay: '1s' }} />
-        <div className="absolute top-[60%] right-[25%] h-2 w-2 rounded-full bg-primary/30 animate-twinkle pointer-events-none z-10" style={{ animationDelay: '1.5s' }} />
-        <div className="absolute bottom-[35%] left-[60%] h-1 w-1 rounded-full bg-fuchsia-300/50 animate-twinkle pointer-events-none z-10" style={{ animationDelay: '2s' }} />
-        <div className="absolute top-[40%] left-[5%] h-1 w-1 rounded-full bg-primary/50 animate-twinkle pointer-events-none z-10" style={{ animationDelay: '0.8s' }} />
+        <div className="absolute top-[15%] left-[10%] h-2 w-2 rounded-full bg-primary/40 animate-twinkle pointer-events-none" />
+        <div className="absolute top-[25%] right-[15%] h-1.5 w-1.5 rounded-full bg-fuchsia-400/40 animate-twinkle pointer-events-none" style={{ animationDelay: '0.5s' }} />
+        <div className="absolute bottom-[20%] left-[20%] h-1.5 w-1.5 rounded-full bg-cyan-400/40 animate-twinkle pointer-events-none" style={{ animationDelay: '1s' }} />
+        <div className="absolute top-[60%] right-[25%] h-2 w-2 rounded-full bg-primary/30 animate-twinkle pointer-events-none" style={{ animationDelay: '1.5s' }} />
+        <div className="absolute bottom-[35%] left-[60%] h-1 w-1 rounded-full bg-fuchsia-300/50 animate-twinkle pointer-events-none" style={{ animationDelay: '2s' }} />
+        <div className="absolute top-[40%] left-[5%] h-1 w-1 rounded-full bg-primary/50 animate-twinkle pointer-events-none" style={{ animationDelay: '0.8s' }} />
 
         <div className="relative max-w-2xl mx-auto z-10">
           <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Ready to understand your code?</h2>
@@ -767,7 +640,7 @@ function Footer() {
     <footer className="relative border-t border-border overflow-hidden">
       {/* Animated top gradient line */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
-
+      
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-muted-foreground md:flex-row">
         <div className="flex items-center gap-2 font-semibold">
           <div className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-primary to-fuchsia-500 animate-logo-pulse">

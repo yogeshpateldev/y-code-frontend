@@ -459,6 +459,38 @@
     radial-gradient(at 80% 40%, color-mix(in oklab, var(--primary) 10%, transparent) 0%, transparent 40%);
 }
 
+/* --- Hero & Circuit Background Images --- */
+@utility bg-hero-image {
+  background-image: url('/hero_bg_developer.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.15;
+  mix-blend-mode: luminosity;
+}
+
+@utility bg-circuit-image {
+  background-image: url('/hero_bg_neon.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+}
+
+@keyframes bg-drift {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+@utility animate-bg-drift {
+  animation: bg-drift 25s ease-in-out infinite;
+}
+
+@utility animate-circuit-drift {
+  animation: bg-drift 35s ease-in-out infinite;
+}
+
+
 /* --- Floating Orbs --- */
 @keyframes orb-float-1 {
   0%, 100% { transform: translate(0, 0) scale(1); }
