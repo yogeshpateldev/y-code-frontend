@@ -16,23 +16,9 @@ export default defineConfig({
     }),
     nitro({
       preset: "vercel",
-      noExternals: true,
       externals: {
-        inline: [
-          "tslib",
-          /@radix-ui/,
-          "lucide-react",
-          "clsx",
-          "tailwind-merge",
-          "cmdk",
-          "sonner",
-          "vaul",
-          "input-otp",
-          "class-variance-authority",
-          "recharts",
-          "lodash",
-          "date-fns"
-        ]
+        inline: [/.*/],
+        trace: false
       }
     }),
     react(),
