@@ -10,16 +10,16 @@ import {
 
 export const Route = createFileRoute("/")(
   {
-  head: () => ({
-    meta: [
-      { title: "YCode — Chat with any codebase" },
-      { name: "description", content: "Upload a GitHub repository and interact with it using AI. Ask questions and get grounded, cited answers instantly." },
-      { property: "og:title", content: "YCode — Chat with any codebase" },
-      { property: "og:description", content: "AI-powered codebase intelligence for developers." },
-    ],
-  }),
-  component: Landing,
-});
+    head: () => ({
+      meta: [
+        { title: "YCode — Chat with any codebase" },
+        { name: "description", content: "Upload a GitHub repository and interact with it using AI. Ask questions and get grounded, cited answers instantly." },
+        { property: "og:title", content: "YCode — Chat with any codebase" },
+        { property: "og:description", content: "AI-powered codebase intelligence for developers." },
+      ],
+    }),
+    component: Landing,
+  });
 
 /* ═══════════════════════════════════════════════════════════════
    HELPER: Intersection Observer Hook for scroll-triggered animations
@@ -78,7 +78,7 @@ function Landing() {
       document.documentElement.classList.remove("dark");
     }
     localStorage.setItem("ycode_theme", theme);
-    
+
     // sync accent color variables
     try {
       const accent = localStorage.getItem("ycode_accent_color") || "indigo";
@@ -94,7 +94,7 @@ function Landing() {
       document.documentElement.style.setProperty("--primary", primaryVal);
       document.documentElement.style.setProperty("--sidebar-primary", primaryVal);
       document.documentElement.style.setProperty("--ring", primaryVal);
-    } catch (e) {}
+    } catch (e) { }
   }, [theme]);
 
   const toggleTheme = () => {
@@ -129,11 +129,10 @@ function Nav({ theme, toggleTheme }: { theme: 'dark' | 'light'; toggleTheme: () 
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-500 ${
-        scrolled
+      className={`sticky top-0 z-50 transition-all duration-500 ${scrolled
           ? "glass shadow-[0_1px_20px_-6px_oklch(0_0_0/0.3)]"
           : "bg-transparent border-b border-transparent"
-      }`}
+        }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <Link to="/" className="flex items-center gap-2 group">
@@ -170,12 +169,11 @@ function Nav({ theme, toggleTheme }: { theme: 'dark' | 'light'; toggleTheme: () 
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   HERO — Gradient mesh bg, staggered reveal, 3D mockup
+   HERO MOCKUP — Isolated typing state to avoid Hero re-renders
    ═══════════════════════════════════════════════════════════════ */
-function Hero() {
+function HeroMockup() {
   const [typedText, setTypedText] = useState("");
   const [typingIndex, setTypingIndex] = useState(0);
-
   const chatQuestion = "How does database pooling work here?";
 
   useEffect(() => {
@@ -189,9 +187,123 @@ function Hero() {
   }, [typingIndex]);
 
   return (
+    <div className="mx-auto mt-20 max-w-5xl animate-slide-up delay-5" style={{ animationFillMode: 'both' }}>
+      <div className="card-3d glass rounded-2xl p-2.5 shadow-elegant border border-border/80 gradient-border-active noise-overlay">
+        <div className="relative z-10 rounded-xl border border-border bg-card/90 overflow-hidden shadow-inner">
+
+          {/* Tab Selector Header */}
+          <div className="flex items-center justify-between border-b border-border bg-muted/20 px-4 py-3">
+            <div className="flex gap-1.5">
+              <div className="h-3 w-3 rounded-full bg-red-500/70 hover:bg-red-500 transition-colors" />
+              <div className="h-3 w-3 rounded-full bg-yellow-500/70 hover:bg-yellow-500 transition-colors" />
+              <div className="h-3 w-3 rounded-full bg-green-500/70 hover:bg-green-500 transition-colors" />
+            </div>
+            <div className="flex items-center gap-1 bg-card border border-border/60 rounded-lg p-0.5 shadow-sm">
+              <span className="px-3 py-1 text-xs font-semibold rounded-md bg-primary text-primary-foreground shadow-sm shadow-primary/30">
+                💬 AI Chat
+              </span>
+            </div>
+            <div className="w-[52px] hidden sm:block" />
+          </div>
+
+          {/* Mockup Workspace Grid */}
+          <div className="grid grid-cols-12 gap-0 min-h-[320px]">
+
+            {/* Left Side: Mock Files Explorer */}
+            <div className="col-span-12 md:col-span-3 border-b md:border-b-0 md:border-r border-border p-4 text-left bg-card/40">
+              <div className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/70 mb-3 flex items-center gap-1.5">
+                <Folder className="h-3.5 w-3.5 text-primary/70" /> Project Workspace
+              </div>
+              <div className="space-y-1.5 font-mono text-xs text-muted-foreground select-none">
+                <div className="flex items-center gap-1.5 text-foreground py-0.5 px-1.5 rounded bg-muted/40 font-semibold">
+                  <Folder className="h-3.5 w-3.5 text-yellow-500/80" /> src
+                </div>
+                <div className="flex items-center gap-1.5 pl-4 py-0.5 hover:text-foreground cursor-pointer transition-colors">
+                  <Folder className="h-3.5 w-3.5 text-yellow-500/80" /> lib
+                </div>
+                <div className="flex items-center gap-1.5 pl-8 py-0.5 text-primary bg-primary/5 rounded border-l-2 border-primary px-1 font-semibold">
+                  <File className="h-3.5 w-3.5 text-primary" /> db.ts
+                </div>
+                <div className="flex items-center gap-1.5 pl-8 py-0.5 hover:text-foreground cursor-pointer transition-colors">
+                  <File className="h-3.5 w-3.5 text-muted-foreground/75" /> auth.ts
+                </div>
+                <div className="flex items-center gap-1.5 pl-4 py-0.5 hover:text-foreground cursor-pointer transition-colors">
+                  <Folder className="h-3.5 w-3.5 text-yellow-500/80" /> routes
+                </div>
+                <div className="flex items-center gap-1.5 pl-4 py-0.5 hover:text-foreground cursor-pointer transition-colors">
+                  <File className="h-3.5 w-3.5 text-muted-foreground/75" /> middleware.ts
+                </div>
+                <div className="flex items-center gap-1.5 py-0.5 hover:text-foreground cursor-pointer transition-colors">
+                  <File className="h-3.5 w-3.5 text-muted-foreground/75" /> package.json
+                </div>
+              </div>
+            </div>
+
+            {/* Right Side: Tab Specific Interactive Screens */}
+            <div className="col-span-12 md:col-span-9 bg-card/20">
+              <div className="p-5 text-left flex flex-col h-full justify-between min-h-[320px]">
+                <div className="space-y-4 overflow-y-auto max-h-[250px]">
+                  <div className="flex gap-3">
+                    <div className="h-8 w-8 rounded-full bg-secondary border border-border grid place-items-center text-xs font-semibold shrink-0">
+                      U
+                    </div>
+                    <div className="rounded-2xl bg-muted/70 px-4 py-2 text-sm max-w-[85%] text-foreground font-medium shadow-sm">
+                      {typedText || <span className="text-muted-foreground italic">Typing...</span>}
+                      {typingIndex < chatQuestion.length && <span className="inline-block w-1.5 h-4 ml-0.5 bg-primary caret-blink" />}
+                    </div>
+                  </div>
+
+                  {typingIndex >= chatQuestion.length && (
+                    <div className="flex gap-3 animate-slide-up">
+                      <div className="h-8 w-8 rounded-full bg-gradient-to-br from-primary to-fuchsia-500 shadow-glow grid place-items-center shrink-0">
+                        <Sparkles className="h-4 w-4 text-primary-foreground" />
+                      </div>
+                      <div className="space-y-3 max-w-[85%]">
+                        <div className="rounded-2xl bg-gradient-to-br from-primary/10 to-fuchsia-500/5 border border-primary/20 p-4 text-sm text-foreground shadow-sm">
+                          <p className="leading-relaxed">
+                            Database pooling is configured in <span className="font-mono bg-muted/60 px-1 rounded text-primary text-xs font-semibold">src/lib/db.ts</span> using <span className="font-mono text-xs bg-muted/60 px-1 rounded text-foreground">pg.Pool</span>.
+                          </p>
+                          <div className="mt-3 bg-background/80 p-3 rounded-lg border border-border/50 font-mono text-[11px] text-muted-foreground overflow-x-auto leading-normal">
+                            <span className="text-primary font-semibold">export const</span> db = <span className="text-fuchsia-400">new</span> <span className="text-indigo-400">Pool</span>({`{`}
+                            {"\n"}  max: <span className="text-amber-400">20</span>,
+                            {"\n"}  idleTimeoutMillis: <span className="text-amber-400">30000</span>,
+                            {"\n"}  ssl: <span className="text-primary font-semibold">true</span>
+                            {"\n"}{`})`}
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap gap-2 items-center">
+                          <span className="text-[10px] uppercase font-bold text-muted-foreground mr-1">References:</span>
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline cursor-pointer bg-primary/5 px-2.5 py-0.5 rounded-full border border-primary/10 hover:border-primary/30 transition-colors">
+                            <FileText className="h-3 w-3" /> db.ts:10-18
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground cursor-pointer bg-muted/50 px-2.5 py-0.5 rounded-full border border-border hover:border-primary/20 transition-colors">
+                            <FileText className="h-3 w-3" /> server.ts:42
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+                <div className="border-t border-border/75 pt-3 mt-auto flex gap-2">
+                  <input disabled placeholder="Ask YCode a question..." className="bg-background/40 border border-border px-3.5 py-1.5 rounded-xl text-xs flex-grow focus:outline-none" />
+                  <Button size="sm" className="rounded-xl px-4 text-xs" disabled>Send</Button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO — Gradient mesh bg, staggered reveal, 3D mockup
+   ═══════════════════════════════════════════════════════════════ */
+function Hero() {
+  return (
     <section className="relative overflow-hidden bg-grid">
-      {/* Ambient background image: floating code snippets & connection graph */}
-      <div className="absolute inset-0 bg-hero-image animate-bg-drift pointer-events-none" />
       {/* Gradient mesh + floating orbs */}
       <div className="absolute inset-0 bg-gradient-mesh" />
       <div className="absolute top-[10%] left-[15%] h-72 w-72 rounded-full bg-primary/15 blur-[120px] animate-orb-1 pointer-events-none" />
@@ -226,117 +338,7 @@ function Hero() {
         </div>
 
         {/* Interactive App Mockup Preview — 3D Tilt */}
-        <div className="mx-auto mt-20 max-w-5xl animate-slide-up delay-5" style={{ animationFillMode: 'both' }}>
-          <div className="card-3d glass rounded-2xl p-2.5 shadow-elegant border border-border/80 gradient-border-active noise-overlay">
-            <div className="relative z-10 rounded-xl border border-border bg-card/90 overflow-hidden shadow-inner">
-              
-              {/* Tab Selector Header */}
-              <div className="flex items-center justify-between border-b border-border bg-muted/20 px-4 py-3">
-                <div className="flex gap-1.5">
-                  <div className="h-3 w-3 rounded-full bg-red-500/70 hover:bg-red-500 transition-colors" />
-                  <div className="h-3 w-3 rounded-full bg-yellow-500/70 hover:bg-yellow-500 transition-colors" />
-                  <div className="h-3 w-3 rounded-full bg-green-500/70 hover:bg-green-500 transition-colors" />
-                </div>
-                <div className="flex items-center gap-1 bg-card border border-border/60 rounded-lg p-0.5 shadow-sm">
-                  <span className="px-3 py-1 text-xs font-semibold rounded-md bg-primary text-primary-foreground shadow-sm shadow-primary/30">
-                    💬 AI Chat
-                  </span>
-                </div>
-                <div className="w-[52px] hidden sm:block" />
-              </div>
-
-              {/* Mockup Workspace Grid */}
-              <div className="grid grid-cols-12 gap-0 min-h-[320px]">
-                
-                {/* Left Side: Mock Files Explorer */}
-                <div className="col-span-12 md:col-span-3 border-b md:border-b-0 md:border-r border-border p-4 text-left bg-card/40">
-                  <div className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/70 mb-3 flex items-center gap-1.5">
-                    <Folder className="h-3.5 w-3.5 text-primary/70" /> Project Workspace
-                  </div>
-                  <div className="space-y-1.5 font-mono text-xs text-muted-foreground select-none">
-                    <div className="flex items-center gap-1.5 text-foreground py-0.5 px-1.5 rounded bg-muted/40 font-semibold">
-                      <Folder className="h-3.5 w-3.5 text-yellow-500/80" /> src
-                    </div>
-                    <div className="flex items-center gap-1.5 pl-4 py-0.5 hover:text-foreground cursor-pointer transition-colors">
-                      <Folder className="h-3.5 w-3.5 text-yellow-500/80" /> lib
-                    </div>
-                    <div className="flex items-center gap-1.5 pl-8 py-0.5 text-primary bg-primary/5 rounded border-l-2 border-primary px-1 font-semibold">
-                      <File className="h-3.5 w-3.5 text-primary" /> db.ts
-                    </div>
-                    <div className="flex items-center gap-1.5 pl-8 py-0.5 hover:text-foreground cursor-pointer transition-colors">
-                      <File className="h-3.5 w-3.5 text-muted-foreground/75" /> auth.ts
-                    </div>
-                    <div className="flex items-center gap-1.5 pl-4 py-0.5 hover:text-foreground cursor-pointer transition-colors">
-                      <Folder className="h-3.5 w-3.5 text-yellow-500/80" /> routes
-                    </div>
-                    <div className="flex items-center gap-1.5 pl-4 py-0.5 hover:text-foreground cursor-pointer transition-colors">
-                      <File className="h-3.5 w-3.5 text-muted-foreground/75" /> middleware.ts
-                    </div>
-                    <div className="flex items-center gap-1.5 py-0.5 hover:text-foreground cursor-pointer transition-colors">
-                      <File className="h-3.5 w-3.5 text-muted-foreground/75" /> package.json
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right Side: Tab Specific Interactive Screens */}
-                <div className="col-span-12 md:col-span-9 bg-card/20">
-                  {(
-                    <div className="p-5 text-left flex flex-col h-full justify-between min-h-[320px]">
-                      <div className="space-y-4 overflow-y-auto max-h-[250px]">
-                        <div className="flex gap-3">
-                          <div className="h-8 w-8 rounded-full bg-secondary border border-border grid place-items-center text-xs font-semibold shrink-0">
-                            U
-                          </div>
-                          <div className="rounded-2xl bg-muted/70 px-4 py-2 text-sm max-w-[85%] text-foreground font-medium shadow-sm">
-                            {typedText || <span className="text-muted-foreground italic">Typing...</span>}
-                            {typingIndex < chatQuestion.length && <span className="inline-block w-1.5 h-4 ml-0.5 bg-primary caret-blink" />}
-                          </div>
-                        </div>
-
-                        {typingIndex >= chatQuestion.length && (
-                          <div className="flex gap-3 animate-slide-up">
-                            <div className="h-8 w-8 rounded-full bg-gradient-to-br from-primary to-fuchsia-500 shadow-glow grid place-items-center shrink-0">
-                              <Sparkles className="h-4 w-4 text-primary-foreground" />
-                            </div>
-                            <div className="space-y-3 max-w-[85%]">
-                              <div className="rounded-2xl bg-gradient-to-br from-primary/10 to-fuchsia-500/5 border border-primary/20 p-4 text-sm text-foreground shadow-sm">
-                                <p className="leading-relaxed">
-                                  Database pooling is configured in <span className="font-mono bg-muted/60 px-1 rounded text-primary text-xs font-semibold">src/lib/db.ts</span> using <span className="font-mono text-xs bg-muted/60 px-1 rounded text-foreground">pg.Pool</span>.
-                                </p>
-                                <div className="mt-3 bg-background/80 p-3 rounded-lg border border-border/50 font-mono text-[11px] text-muted-foreground overflow-x-auto leading-normal">
-                                  <span className="text-primary font-semibold">export const</span> db = <span className="text-fuchsia-400">new</span> <span className="text-indigo-400">Pool</span>({`{`}
-                                  {"\n"}  max: <span className="text-amber-400">20</span>,
-                                  {"\n"}  idleTimeoutMillis: <span className="text-amber-400">30000</span>,
-                                  {"\n"}  ssl: <span className="text-primary font-semibold">true</span>
-                                  {"\n"}{`})`}
-                                </div>
-                              </div>
-                              <div className="flex flex-wrap gap-2 items-center">
-                                <span className="text-[10px] uppercase font-bold text-muted-foreground mr-1">References:</span>
-                                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline cursor-pointer bg-primary/5 px-2.5 py-0.5 rounded-full border border-primary/10 hover:border-primary/30 transition-colors">
-                                  <FileText className="h-3 w-3" /> db.ts:10-18
-                                </span>
-                                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground cursor-pointer bg-muted/50 px-2.5 py-0.5 rounded-full border border-border hover:border-primary/20 transition-colors">
-                                  <FileText className="h-3 w-3" /> server.ts:42
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                      <div className="border-t border-border/75 pt-3 mt-auto flex gap-2">
-                        <input disabled placeholder="Ask YCode a question..." className="bg-background/40 border border-border px-3.5 py-1.5 rounded-xl text-xs flex-grow focus:outline-none" />
-                        <Button size="sm" className="rounded-xl px-4 text-xs" disabled>Send</Button>
-                      </div>
-                    </div>
-                  )}
-
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
+        <HeroMockup />
 
       </div>
     </section>
@@ -423,7 +425,6 @@ function Features() {
 
   return (
     <section id="features" className="mx-auto max-w-7xl px-6 py-28 relative overflow-hidden" ref={ref}>
-      <div className="absolute inset-0 bg-circuit-image animate-circuit-drift pointer-events-none" />
       <div className="absolute top-[20%] left-[-10%] w-[350px] h-[350px] bg-primary/10 rounded-full blur-[120px] pointer-events-none animate-orb-1" />
       <div className="absolute bottom-[10%] right-[-5%] w-[250px] h-[250px] bg-fuchsia-500/8 rounded-full blur-[100px] pointer-events-none animate-orb-2" />
 
@@ -437,9 +438,8 @@ function Features() {
         {items.map((f, i) => (
           <div
             key={f.title}
-            className={`group relative overflow-hidden rounded-2xl border border-border/80 bg-card/45 p-6 card-hover-glow gradient-border transition-all duration-500 ${
-              inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-            }`}
+            className={`group relative overflow-hidden rounded-2xl border border-border/80 bg-card/45 p-6 card-hover-glow gradient-border transition-all duration-500 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+              }`}
             style={{ transitionDelay: `${i * 100}ms` }}
           >
             <div className="relative z-10">
@@ -472,7 +472,6 @@ function Architecture() {
 
   return (
     <section id="architecture" className="border-y border-border bg-card/10 backdrop-blur-sm relative py-28 overflow-hidden">
-      <div className="absolute inset-0 bg-circuit-image animate-circuit-drift pointer-events-none" />
       <div className="absolute inset-0 bg-gradient-mesh opacity-30 pointer-events-none" />
       <div className="absolute inset-0 noise-overlay pointer-events-none" />
 
@@ -486,9 +485,8 @@ function Architecture() {
           {layers.map((l, i) => (
             <div
               key={l.label}
-              className={`group relative rounded-2xl border border-border/80 bg-background/80 p-6 text-center card-hover-glow gradient-border transition-all duration-700 ${
-                inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-              }`}
+              className={`group relative rounded-2xl border border-border/80 bg-background/80 p-6 text-center card-hover-glow gradient-border transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                }`}
               style={{ transitionDelay: `${i * 150}ms` }}
             >
               <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -540,9 +538,8 @@ function Demo() {
             {bullets.map((b, i) => (
               <li
                 key={b}
-                className={`flex items-start gap-3 text-sm text-muted-foreground transition-all duration-500 ${
-                  inView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
-                }`}
+                className={`flex items-start gap-3 text-sm text-muted-foreground transition-all duration-500 ${inView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
+                  }`}
                 style={{ transitionDelay: `${300 + i * 100}ms` }}
               >
                 <div className="mt-0.5 h-5 w-5 rounded-full bg-success/15 grid place-items-center shrink-0">
@@ -571,7 +568,7 @@ function Demo() {
                 </div>
               </div>
               <pre className="overflow-x-auto text-left rounded-lg bg-background/80 p-4 text-xs leading-relaxed font-mono text-muted-foreground">
-{`> ycode ask "where is rate limiting?"
+                {`> ycode ask "where is rate limiting?"
 
 `}<span className="text-success font-semibold">✓</span>{` Retrieved 4 files (avg similarity: `}<span className="text-primary">0.87</span>{`)
 `}<span className="text-success font-semibold">✓</span>{` Reasoning across `}<span className="text-primary">128</span>{` tokens
@@ -602,11 +599,10 @@ function CTA() {
   const { ref, inView } = useInView(0.2);
   return (
     <section id="pricing" className="mx-auto max-w-5xl px-6 py-20" ref={ref}>
-      <div className={`relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-primary/10 via-card to-fuchsia-500/10 p-12 sm:p-16 text-center shadow-elegant gradient-border-active noise-overlay transition-all duration-700 ${
-        inView ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-      }`}>
+      <div className={`relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-primary/10 via-card to-fuchsia-500/10 p-12 sm:p-16 text-center shadow-elegant gradient-border-active noise-overlay transition-all duration-700 ${inView ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+        }`}>
         <div className="absolute inset-0 bg-gradient-mesh opacity-60 pointer-events-none" />
-        
+
         {/* Floating particles */}
         <div className="absolute top-[15%] left-[10%] h-2 w-2 rounded-full bg-primary/40 animate-twinkle pointer-events-none" />
         <div className="absolute top-[25%] right-[15%] h-1.5 w-1.5 rounded-full bg-fuchsia-400/40 animate-twinkle pointer-events-none" style={{ animationDelay: '0.5s' }} />
@@ -640,7 +636,7 @@ function Footer() {
     <footer className="relative border-t border-border overflow-hidden">
       {/* Animated top gradient line */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
-      
+
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-muted-foreground md:flex-row">
         <div className="flex items-center gap-2 font-semibold">
           <div className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-primary to-fuchsia-500 animate-logo-pulse">

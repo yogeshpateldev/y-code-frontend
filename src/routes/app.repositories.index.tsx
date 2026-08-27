@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { GitBranch, Star, FileCode2, Trash2, RefreshCw, ExternalLink, Plus, Search, Lock, Github } from "lucide-react";
-import { repositories } from "@/lib/mock-data";
 import { RepoStatusBadge } from "@/components/repo-status";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -173,20 +172,6 @@ function RepositoriesPage() {
   );
 }
 
-const getRepoId = (pathOrUrl: string) => {
-  const normalized = pathOrUrl.trim().replace(/\\/g, "/").replace(/\/$/, "");
-  const isGitUrl = normalized.startsWith("http://") || 
-                   normalized.startsWith("https://") || 
-                   normalized.startsWith("git@") || 
-                   normalized.includes("github.com");
-  if (isGitUrl) {
-    let name = normalized.replace(/\.git$/, "").split("/").pop() || "cloned-repo";
-    if (name.includes(":")) name = name.split(":").pop() || "cloned-repo";
-    return name;
-  } else {
-    return normalized.split("/").pop() || "cloned-repo";
-  }
-};
 
 function AddRepoDialog({ open, setOpen, onCompleted }: { open: boolean; setOpen: (v: boolean) => void; onCompleted: () => void }) {
   const [path, setPath] = useState("src");
@@ -232,7 +217,21 @@ function AddRepoDialog({ open, setOpen, onCompleted }: { open: boolean; setOpen:
     setLogs([`[${new Date().toLocaleTimeString()}] Submitting indexing request...`]);
     setError(null);
 
-    const repoId = getRepoId(targetPath);
+    let repoId = "";
+    try {
+      const resolveRes = await apiFetch(`/repositories/resolve-id?path=${encodeURIComponent(targetPath.trim())}`);
+      const resolveData = await resolveRes.json();
+      if (!resolveRes.ok || !resolveData.success || !resolveData.repoId) {
+        throw new Error(resolveData.error || "Failed to resolve repository ID.");
+      }
+      repoId = resolveData.repoId;
+    } catch (err: any) {
+      setStatus("error");
+      setError(err.message || "Failed to resolve repository ID.");
+      toast.error(err.message || "Failed to resolve repository ID.");
+      return;
+    }
+
     let isFinished = false;
 
     // Start polling repository logs in DB

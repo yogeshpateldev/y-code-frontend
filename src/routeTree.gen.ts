@@ -16,12 +16,12 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppAdminRouteImport } from './routes/app.admin'
-import { Route as AppAnalyticsRouteImport } from './routes/app.analytics'
 import { Route as AppArchitectureRouteImport } from './routes/app.architecture'
 import { Route as AppChatRouteImport } from './routes/app.chat'
-import { Route as AppDocsRouteImport } from './routes/app.docs'
 import { Route as AppGraphRouteImport } from './routes/app.graph'
+import { Route as AppSecurityRouteImport } from './routes/app.security'
 import { Route as AppSettingsRouteImport } from './routes/app.settings'
+import { Route as AppTestingRouteImport } from './routes/app.testing'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as AppRepositoriesIndexRouteImport } from './routes/app.repositories.index'
 import { Route as AppRepositoriesIdRouteImport } from './routes/app.repositories.$id'
@@ -61,11 +61,6 @@ const AppAdminRoute = AppAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AppRoute,
 } as any)
-const AppAnalyticsRoute = AppAnalyticsRouteImport.update({
-  id: '/analytics',
-  path: '/analytics',
-  getParentRoute: () => AppRoute,
-} as any)
 const AppArchitectureRoute = AppArchitectureRouteImport.update({
   id: '/architecture',
   path: '/architecture',
@@ -76,19 +71,24 @@ const AppChatRoute = AppChatRouteImport.update({
   path: '/chat',
   getParentRoute: () => AppRoute,
 } as any)
-const AppDocsRoute = AppDocsRouteImport.update({
-  id: '/docs',
-  path: '/docs',
-  getParentRoute: () => AppRoute,
-} as any)
 const AppGraphRoute = AppGraphRouteImport.update({
   id: '/graph',
   path: '/graph',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSecurityRoute = AppSecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSettingsRoute = AppSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTestingRoute = AppTestingRouteImport.update({
+  id: '/testing',
+  path: '/testing',
   getParentRoute: () => AppRoute,
 } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
@@ -114,12 +114,12 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/app/admin': typeof AppAdminRoute
-  '/app/analytics': typeof AppAnalyticsRoute
   '/app/architecture': typeof AppArchitectureRoute
   '/app/chat': typeof AppChatRoute
-  '/app/docs': typeof AppDocsRoute
   '/app/graph': typeof AppGraphRoute
+  '/app/security': typeof AppSecurityRoute
   '/app/settings': typeof AppSettingsRoute
+  '/app/testing': typeof AppTestingRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/app/': typeof AppIndexRoute
   '/app/repositories/$id': typeof AppRepositoriesIdRoute
@@ -131,12 +131,12 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/app/admin': typeof AppAdminRoute
-  '/app/analytics': typeof AppAnalyticsRoute
   '/app/architecture': typeof AppArchitectureRoute
   '/app/chat': typeof AppChatRoute
-  '/app/docs': typeof AppDocsRoute
   '/app/graph': typeof AppGraphRoute
+  '/app/security': typeof AppSecurityRoute
   '/app/settings': typeof AppSettingsRoute
+  '/app/testing': typeof AppTestingRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/app': typeof AppIndexRoute
   '/app/repositories/$id': typeof AppRepositoriesIdRoute
@@ -150,12 +150,12 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/app/admin': typeof AppAdminRoute
-  '/app/analytics': typeof AppAnalyticsRoute
   '/app/architecture': typeof AppArchitectureRoute
   '/app/chat': typeof AppChatRoute
-  '/app/docs': typeof AppDocsRoute
   '/app/graph': typeof AppGraphRoute
+  '/app/security': typeof AppSecurityRoute
   '/app/settings': typeof AppSettingsRoute
+  '/app/testing': typeof AppTestingRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/app/': typeof AppIndexRoute
   '/app/repositories/$id': typeof AppRepositoriesIdRoute
@@ -170,12 +170,12 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/app/admin'
-    | '/app/analytics'
     | '/app/architecture'
     | '/app/chat'
-    | '/app/docs'
     | '/app/graph'
+    | '/app/security'
     | '/app/settings'
+    | '/app/testing'
     | '/auth/callback'
     | '/app/'
     | '/app/repositories/$id'
@@ -187,12 +187,12 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/app/admin'
-    | '/app/analytics'
     | '/app/architecture'
     | '/app/chat'
-    | '/app/docs'
     | '/app/graph'
+    | '/app/security'
     | '/app/settings'
+    | '/app/testing'
     | '/auth/callback'
     | '/app'
     | '/app/repositories/$id'
@@ -205,12 +205,12 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/app/admin'
-    | '/app/analytics'
     | '/app/architecture'
     | '/app/chat'
-    | '/app/docs'
     | '/app/graph'
+    | '/app/security'
     | '/app/settings'
+    | '/app/testing'
     | '/auth/callback'
     | '/app/'
     | '/app/repositories/$id'
@@ -277,13 +277,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/analytics': {
-      id: '/app/analytics'
-      path: '/analytics'
-      fullPath: '/app/analytics'
-      preLoaderRoute: typeof AppAnalyticsRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/app/architecture': {
       id: '/app/architecture'
       path: '/architecture'
@@ -298,13 +291,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppChatRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/docs': {
-      id: '/app/docs'
-      path: '/docs'
-      fullPath: '/app/docs'
-      preLoaderRoute: typeof AppDocsRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/app/graph': {
       id: '/app/graph'
       path: '/graph'
@@ -312,11 +298,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGraphRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/security': {
+      id: '/app/security'
+      path: '/security'
+      fullPath: '/app/security'
+      preLoaderRoute: typeof AppSecurityRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/settings': {
       id: '/app/settings'
       path: '/settings'
       fullPath: '/app/settings'
       preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/testing': {
+      id: '/app/testing'
+      path: '/testing'
+      fullPath: '/app/testing'
+      preLoaderRoute: typeof AppTestingRouteImport
       parentRoute: typeof AppRoute
     }
     '/auth/callback': {
@@ -345,12 +345,12 @@ declare module '@tanstack/react-router' {
 
 interface AppRouteChildren {
   AppAdminRoute: typeof AppAdminRoute
-  AppAnalyticsRoute: typeof AppAnalyticsRoute
   AppArchitectureRoute: typeof AppArchitectureRoute
   AppChatRoute: typeof AppChatRoute
-  AppDocsRoute: typeof AppDocsRoute
   AppGraphRoute: typeof AppGraphRoute
+  AppSecurityRoute: typeof AppSecurityRoute
   AppSettingsRoute: typeof AppSettingsRoute
+  AppTestingRoute: typeof AppTestingRoute
   AppIndexRoute: typeof AppIndexRoute
   AppRepositoriesIdRoute: typeof AppRepositoriesIdRoute
   AppRepositoriesIndexRoute: typeof AppRepositoriesIndexRoute
@@ -358,12 +358,12 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppAdminRoute: AppAdminRoute,
-  AppAnalyticsRoute: AppAnalyticsRoute,
   AppArchitectureRoute: AppArchitectureRoute,
   AppChatRoute: AppChatRoute,
-  AppDocsRoute: AppDocsRoute,
   AppGraphRoute: AppGraphRoute,
+  AppSecurityRoute: AppSecurityRoute,
   AppSettingsRoute: AppSettingsRoute,
+  AppTestingRoute: AppTestingRoute,
   AppIndexRoute: AppIndexRoute,
   AppRepositoriesIdRoute: AppRepositoriesIdRoute,
   AppRepositoriesIndexRoute: AppRepositoriesIndexRoute,

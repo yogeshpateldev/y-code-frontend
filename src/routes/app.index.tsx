@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import {
   GitBranch, FileCode, FileCode2, MessagesSquare, FileText, ArrowUpRight, TrendingUp,
   Activity, HardDrive, Sparkles, Search, Upload, AlertCircle, Loader2, Clock,
-  Database, Network, Layers, CheckCircle2, Cpu, RefreshCw, Terminal, Info, BarChart3
+  Database, Network, Layers, CheckCircle2, Cpu, RefreshCw, Terminal, Info, BarChart3,
+  ShieldAlert, TestTube2, Wrench, Code2
 } from "lucide-react";
 import {
   AreaChart, Area, BarChart, Bar, ResponsiveContainer, XAxis, YAxis, Tooltip,
@@ -296,6 +297,71 @@ function Dashboard() {
             </CardContent>
           </Card>
         ))}
+      </div>
+
+      {/* Intelligence Modules Quick Hub */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+            <Sparkles className="h-3.5 w-3.5 text-primary" /> Intelligence Command Hub
+          </span>
+          <span className="text-xs text-muted-foreground">Jump directly to deep codebase analyzers</span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
+          {[
+            {
+              title: "AI Chat & Docs",
+              desc: "RAG & README Generator",
+              icon: MessagesSquare,
+              href: "/app/chat",
+              color: "text-primary border-primary/30 hover:border-primary/60 bg-primary/5",
+            },
+            {
+              title: "Architecture & APIs",
+              desc: "System Flow & API Docs",
+              icon: Code2,
+              href: "/app/architecture",
+              color: "text-amber-400 border-amber-500/30 hover:border-amber-500/60 bg-amber-500/5",
+            },
+            {
+              title: "Security & Audit",
+              desc: "CVEs, Secrets & Quality",
+              icon: ShieldAlert,
+              href: "/app/security",
+              color: "text-rose-400 border-rose-500/30 hover:border-rose-500/60 bg-rose-500/5",
+            },
+            {
+              title: "Testing & QA",
+              desc: "Suites & AI Tests",
+              icon: TestTube2,
+              href: "/app/testing",
+              color: "text-emerald-400 border-emerald-500/30 hover:border-emerald-500/60 bg-emerald-500/5",
+            },
+            {
+              title: "Dependency Graph",
+              desc: "Node-link relations",
+              icon: Network,
+              href: "/app/graph",
+              color: "text-cyan-400 border-cyan-500/30 hover:border-cyan-500/60 bg-cyan-500/5",
+            },
+          ].map((card) => (
+            <Link
+              key={card.title}
+              to={card.href}
+              className={`p-3.5 rounded-xl border transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between h-[105px] group ${card.color}`}
+            >
+              <div className="flex items-center justify-between">
+                <card.icon className="h-5 w-5 shrink-0" />
+                <ArrowUpRight className="h-3.5 w-3.5 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </div>
+              <div>
+                <div className="font-bold text-sm text-foreground truncate">{card.title}</div>
+                <div className="text-[11px] text-muted-foreground truncate">{card.desc}</div>
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
 
       {/* Charts Section 1: Growth / Ingestion Sizes & Language Mix */}

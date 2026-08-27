@@ -1,7 +1,7 @@
 import { Link, Outlet, createFileRoute, useRouterState, useNavigate } from "@tanstack/react-router";
 import {
   LayoutDashboard, GitBranch, MessagesSquare, FileText, Network,
-  BarChart3, Settings, Search, Bell, Code2, Command, LogOut, Loader2, FileCode, Folder, Shield
+  BarChart3, Settings, Search, Bell, Code2, Command, LogOut, Loader2, FileCode, Folder, Shield, ShieldAlert, TestTube2, Wrench
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,11 +20,11 @@ export const Route = createFileRoute("/app")({
 const nav: { to: string; label: string; icon: typeof LayoutDashboard; exact?: boolean }[] = [
   { to: "/app", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { to: "/app/repositories", label: "Repositories", icon: GitBranch },
-  { to: "/app/chat", label: "AI Chat", icon: MessagesSquare },
-  // { to: "/app/docs", label: "Documentation", icon: FileText },
-  // { to: "/app/graph", label: "Dependency Graph", icon: Network },
-  // { to: "/app/architecture", label: "Architecture", icon: Code2 },
-  // { to: "/app/analytics", label: "Analytics", icon: BarChart3 },
+  { to: "/app/chat", label: "AI Chat & Docs", icon: MessagesSquare },
+  { to: "/app/graph", label: "Dependency Graph", icon: Network },
+  { to: "/app/architecture", label: "Architecture & APIs", icon: Code2 },
+  { to: "/app/security", label: "Security & Audit", icon: ShieldAlert },
+  { to: "/app/testing", label: "Testing & QA", icon: TestTube2 },
   { to: "/app/settings", label: "Settings", icon: Settings },
 ];
 

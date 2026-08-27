@@ -1,12 +1,15 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useState, useEffect, useMemo } from "react";
 import { toast } from "sonner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ChevronRight, Folder, File as FileIcon, Star, GitBranch, FileCode2, Clock, Download, RefreshCw, Network, Database, FileText, ArrowUpRight, Code2 } from "lucide-react";
-import { fileTree, repositories } from "@/lib/mock-data";
+import {
+  ChevronRight, Folder, File as FileIcon, Star, GitBranch, FileCode2, Clock,
+  Download, RefreshCw, Network, Database, FileText, ArrowUpRight, Code2,
+  MessagesSquare, ShieldAlert, TestTube2, Wrench, Sparkles
+} from "lucide-react";
 import { RepoStatusBadge } from "@/components/repo-status";
 import { cn } from "@/lib/utils";
 import { apiFetch } from "@/lib/auth";
@@ -132,6 +135,46 @@ function RepoDetail() {
             <span className="flex items-center gap-1"><FileCode2 className="h-3 w-3" /> {repo.files.toLocaleString()} files</span>
             <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {repo.lastIndexed}</span>
           </div>
+        </div>
+
+        {/* Quick Action Navigation Buttons */}
+        <div className="flex flex-wrap items-center gap-2">
+          <Button asChild size="sm" className="gap-1.5 bg-primary text-primary-foreground shadow-glow-sm cursor-pointer">
+            <Link to="/app/chat" search={{ repoId: repo.id }}>
+              <MessagesSquare className="h-3.5 w-3.5" />
+              <span>Ask AI Chat</span>
+            </Link>
+          </Button>
+
+          <Button asChild variant="outline" size="sm" className="gap-1.5 border-border hover:border-rose-500/40 text-xs cursor-pointer">
+            <Link to="/app/security">
+              <ShieldAlert className="h-3.5 w-3.5 text-rose-400" />
+              <span>Security</span>
+            </Link>
+          </Button>
+
+          <Button asChild variant="outline" size="sm" className="gap-1.5 border-border hover:border-emerald-500/40 text-xs cursor-pointer">
+            <Link to="/app/testing">
+              <TestTube2 className="h-3.5 w-3.5 text-emerald-400" />
+              <span>Testing</span>
+            </Link>
+          </Button>
+
+          <Button asChild variant="outline" size="sm" className="gap-1.5 border-border hover:border-amber-500/40 text-xs cursor-pointer">
+            <Link to="/app/architecture" search={{ repoId: repo.id }}>
+              <Code2 className="h-3.5 w-3.5 text-amber-400" />
+              <span>Architecture</span>
+            </Link>
+          </Button>
+
+
+
+          <Button asChild variant="outline" size="sm" className="gap-1.5 border-border hover:border-primary/40 text-xs cursor-pointer">
+            <Link to="/app/graph" search={{ repoId: repo.id }}>
+              <Network className="h-3.5 w-3.5 text-cyan-400" />
+              <span>Graph</span>
+            </Link>
+          </Button>
         </div>
       </div>
 

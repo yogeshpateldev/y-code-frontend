@@ -73,10 +73,6 @@ export async function apiFetch(url: string, options: RequestInit = {}): Promise<
   const apiBase = isLocal 
     ? "http://localhost:3000" 
     : (import.meta.env.VITE_API_URL || "");
-  
-  if (!IS_SERVER) {
-    console.log(`[YCode API] Base URL:`, apiBase || "(Local Origin)");
-  }
 
   let targetUrl = url;
   if (apiBase && !url.startsWith("http")) {

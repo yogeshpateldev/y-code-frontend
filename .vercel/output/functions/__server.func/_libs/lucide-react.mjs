@@ -125,6 +125,19 @@ var Activity = createLucideIcon("activity", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ArrowDown = createLucideIcon("arrow-down", [["path", {
+	d: "M12 5v14",
+	key: "s699le"
+}], ["path", {
+	d: "m19 12-7 7-7-7",
+	key: "1idqje"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var ArrowLeft = createLucideIcon("arrow-left", [["path", {
 	d: "m12 19-7-7 7-7",
 	key: "1l729n"
@@ -190,19 +203,6 @@ var Bell = createLucideIcon("bell", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var BookOpen = createLucideIcon("book-open", [["path", {
-	d: "M12 7v14",
-	key: "1akyts"
-}], ["path", {
-	d: "M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z",
-	key: "ruj8y"
-}]]);
-/**
-* @license lucide-react v0.575.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var Box = createLucideIcon("box", [
 	["path", {
 		d: "M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z",
@@ -215,6 +215,58 @@ var Box = createLucideIcon("box", [
 	["path", {
 		d: "M12 22V12",
 		key: "d0xqtd"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Bug = createLucideIcon("bug", [
+	["path", {
+		d: "M12 20v-9",
+		key: "1qisl0"
+	}],
+	["path", {
+		d: "M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z",
+		key: "uouzyp"
+	}],
+	["path", {
+		d: "M14.12 3.88 16 2",
+		key: "qol33r"
+	}],
+	["path", {
+		d: "M21 21a4 4 0 0 0-3.81-4",
+		key: "1b0z45"
+	}],
+	["path", {
+		d: "M21 5a4 4 0 0 1-3.55 3.97",
+		key: "5cxbf6"
+	}],
+	["path", {
+		d: "M22 13h-4",
+		key: "1jl80f"
+	}],
+	["path", {
+		d: "M3 21a4 4 0 0 1 3.81-4",
+		key: "1fjd4g"
+	}],
+	["path", {
+		d: "M3 5a4 4 0 0 0 3.55 3.97",
+		key: "1d7oge"
+	}],
+	["path", {
+		d: "M6 13H2",
+		key: "82j7cp"
+	}],
+	["path", {
+		d: "m8 2 1.88 1.88",
+		key: "fmnt4t"
+	}],
+	["path", {
+		d: "M9 7.13V6a3 3 0 1 1 6 0v1.13",
+		key: "1vgav8"
 	}]
 ]);
 /**
@@ -309,6 +361,19 @@ var CircleAlert = createLucideIcon("circle-alert", [
 		key: "4dfq90"
 	}]
 ]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var CircleCheckBig = createLucideIcon("circle-check-big", [["path", {
+	d: "M21.801 10A10 10 0 1 1 17 3.335",
+	key: "yps3ct"
+}], ["path", {
+	d: "m9 11 3 3L22 4",
+	key: "1pflzl"
+}]]);
 /**
 * @license lucide-react v0.575.0 - ISC
 *
@@ -424,6 +489,39 @@ var CodeXml = createLucideIcon("code-xml", [
 var Command = createLucideIcon("command", [["path", {
 	d: "M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3",
 	key: "11bfej"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Compass = createLucideIcon("compass", [["circle", {
+	cx: "12",
+	cy: "12",
+	r: "10",
+	key: "1mglay"
+}], ["path", {
+	d: "m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z",
+	key: "9ktpf1"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Copy = createLucideIcon("copy", [["rect", {
+	width: "14",
+	height: "14",
+	x: "8",
+	y: "8",
+	rx: "2",
+	ry: "2",
+	key: "17jyea"
+}], ["path", {
+	d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2",
+	key: "zix9uf"
 }]]);
 /**
 * @license lucide-react v0.575.0 - ISC
@@ -566,6 +664,21 @@ var ExternalLink = createLucideIcon("external-link", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Eye = createLucideIcon("eye", [["path", {
+	d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
+	key: "1nclc0"
+}], ["circle", {
+	cx: "12",
+	cy: "12",
+	r: "3",
+	key: "1v7zrd"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var FileCodeCorner = createLucideIcon("file-code-corner", [
 	["path", {
 		d: "M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35",
@@ -649,6 +762,46 @@ var File = createLucideIcon("file", [["path", {
 	d: "M14 2v5a1 1 0 0 0 1 1h5",
 	key: "wfsgrz"
 }]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Flame = createLucideIcon("flame", [["path", {
+	d: "M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4",
+	key: "1slcih"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Focus = createLucideIcon("focus", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "3",
+		key: "1v7zrd"
+	}],
+	["path", {
+		d: "M3 7V5a2 2 0 0 1 2-2h2",
+		key: "aa7l1z"
+	}],
+	["path", {
+		d: "M17 3h2a2 2 0 0 1 2 2v2",
+		key: "4qcy5o"
+	}],
+	["path", {
+		d: "M21 17v2a2 2 0 0 1-2 2h-2",
+		key: "6vwrx8"
+	}],
+	["path", {
+		d: "M7 21H5a2 2 0 0 1-2-2v-2",
+		key: "ioqczr"
+	}]
+]);
 /**
 * @license lucide-react v0.575.0 - ISC
 *
@@ -740,6 +893,28 @@ var HardDrive = createLucideIcon("hard-drive", [
 	["path", {
 		d: "M6 16h.01",
 		key: "1pmjb7"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Info = createLucideIcon("info", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["path", {
+		d: "M12 16v-4",
+		key: "1dtifu"
+	}],
+	["path", {
+		d: "M12 8h.01",
+		key: "e9boi3"
 	}]
 ]);
 /**
@@ -1409,6 +1584,30 @@ var Sparkles = createLucideIcon("sparkles", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Split = createLucideIcon("split", [
+	["path", {
+		d: "M16 3h5v5",
+		key: "1806ms"
+	}],
+	["path", {
+		d: "M8 3H3v5",
+		key: "15dfkv"
+	}],
+	["path", {
+		d: "M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3",
+		key: "1qrqzj"
+	}],
+	["path", {
+		d: "m15 9 6-6",
+		key: "ko1vev"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Star = createLucideIcon("star", [["path", {
 	d: "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z",
 	key: "r04s7s"
@@ -1472,6 +1671,26 @@ var Terminal = createLucideIcon("terminal", [["path", {
 	d: "m4 17 6-6-6-6",
 	key: "1yngyt"
 }]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var TestTubeDiagonal = createLucideIcon("test-tube-diagonal", [
+	["path", {
+		d: "M21 7 6.82 21.18a2.83 2.83 0 0 1-3.99-.01a2.83 2.83 0 0 1 0-4L17 3",
+		key: "1ub6xw"
+	}],
+	["path", {
+		d: "m16 2 6 6",
+		key: "1gw87d"
+	}],
+	["path", {
+		d: "M12 16H4",
+		key: "1cjfip"
+	}]
+]);
 /**
 * @license lucide-react v0.575.0 - ISC
 *
@@ -1580,6 +1799,34 @@ var Users = createLucideIcon("users", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Workflow = createLucideIcon("workflow", [
+	["rect", {
+		width: "8",
+		height: "8",
+		x: "3",
+		y: "3",
+		rx: "2",
+		key: "by2w9f"
+	}],
+	["path", {
+		d: "M7 11v4a2 2 0 0 0 2 2h4",
+		key: "xkn7yn"
+	}],
+	["rect", {
+		width: "8",
+		height: "8",
+		x: "13",
+		y: "13",
+		rx: "2",
+		key: "1cgmvn"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var X = createLucideIcon("x", [["path", {
 	d: "M18 6 6 18",
 	key: "1bl5f8"
@@ -1661,4 +1908,4 @@ var ZoomOut = createLucideIcon("zoom-out", [
 	}]
 ]);
 //#endregion
-export { ExternalLink as $, Moon as A, LayoutDashboard as B, Save as C, Activity as Ct, Paperclip as D, Plus as E, Maximize2 as F, Globe as G, Laptop as H, LogOut as I, Folder as J, Github as K, Lock as L, Mic as M, MessageSquare as N, Network as O, MessagesSquare as P, FileCodeCorner as Q, LoaderCircle as R, Search as S, ArrowLeft as St, Printer as T, Key as U, Layers as V, HardDrive as W, FileText as X, File as Y, FileCode as Z, ShieldAlert as _, BookOpen as _t, Users as a, Clock as at, Server as b, ArrowUpRight as bt, TrendingUp as c, CircleQuestionMark as ct, Sun as d, ChevronUp as dt, Download as et, Star as f, ChevronRight as ft, ShieldCheck as g, Box as gt, Shield as h, ChartColumn as ht, X as i, CodeXml as it, Minus as j, Move as k, Trash2 as l, CircleCheck as lt, SlidersVertical as m, Check as mt, ZoomIn as n, Cpu as nt, User as o, Circle as ot, Sparkles as p, ChevronDown as pt, GitBranch as q, Zap as r, Command as rt, TriangleAlert as s, CircleX as st, ZoomOut as t, Database as tt, Terminal as u, CircleAlert as ut, Settings as v, Bell as vt, RefreshCw as w, Send as x, ArrowRight as xt, Settings2 as y, ArrowUp as yt, LayoutGrid as z };
+export { Focus as $, Paperclip as A, ArrowUpRight as At, Lock as B, Server as C, ChevronDown as Ct, RefreshCw as D, Box as Dt, Save as E, Bug as Et, Mic as F, Laptop as G, LayoutGrid as H, MessageSquare as I, HardDrive as J, Key as K, MessagesSquare as L, Move as M, ArrowLeft as Mt, Moon as N, ArrowDown as Nt, Printer as O, Bell as Ot, Minus as P, Activity as Pt, Folder as Q, Maximize2 as R, Settings2 as S, ChevronRight as St, Search as T, ChartColumn as Tt, LayoutDashboard as U, LoaderCircle as V, Layers as W, Github as X, Globe as Y, GitBranch as Z, SlidersVertical as _, CircleQuestionMark as _t, Workflow as a, Eye as at, ShieldAlert as b, CircleAlert as bt, TriangleAlert as c, Database as ct, TestTubeDiagonal as d, Compass as dt, Flame as et, Terminal as f, Command as ft, Sparkles as g, CircleX as gt, Split as h, Circle as ht, X as i, FileCodeCorner as it, Network as j, ArrowRight as jt, Plus as k, ArrowUp as kt, TrendingUp as l, Cpu as lt, Star as m, Clock as mt, ZoomIn as n, FileText as nt, Users as o, ExternalLink as ot, Sun as p, CodeXml as pt, Info as q, Zap as r, FileCode as rt, User as s, Download as st, ZoomOut as t, File as tt, Trash2 as u, Copy as ut, Shield as v, CircleCheck as vt, Send as w, Check as wt, Settings as x, ChevronUp as xt, ShieldCheck as y, CircleCheckBig as yt, LogOut as z };

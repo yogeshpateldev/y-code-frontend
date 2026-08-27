@@ -1,5 +1,5 @@
 import { f as require_jsx_runtime } from "../_libs/@radix-ui/react-avatar+[...].mjs";
-import { it as CodeXml } from "../_libs/lucide-react.mjs";
+import { pt as CodeXml } from "../_libs/lucide-react.mjs";
 import { f as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/auth-layout-B23f0FXZ.js
 var import_jsx_runtime = require_jsx_runtime();

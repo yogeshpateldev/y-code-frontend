@@ -1,4 +1,4 @@
-import type { RepoStatus } from "@/lib/mock-data";
+import type { RepoStatus } from "@/types/repository";
 import { cn } from "@/lib/utils";
 import { CheckCircle2, Clock, Loader2, XCircle } from "lucide-react";
 
