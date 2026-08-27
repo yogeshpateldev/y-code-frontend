@@ -6,9 +6,6 @@ import tailwindcss from "@tailwindcss/vite";
 import { nitro } from "nitro/vite";
 
 export default defineConfig({
-  ssr: {
-    noExternal: true,
-  },
   plugins: [
     tsconfigPaths(),
     tanstackStart({
