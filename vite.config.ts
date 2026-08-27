@@ -6,6 +6,9 @@ import tailwindcss from "@tailwindcss/vite";
 import { nitro } from "nitro/vite";
 
 export default defineConfig({
+  ssr: {
+    noExternal: true,
+  },
   plugins: [
     tsconfigPaths(),
     tanstackStart({
@@ -13,8 +16,23 @@ export default defineConfig({
     }),
     nitro({
       preset: "vercel",
+      noExternals: true,
       externals: {
-        inline: ["tslib"]
+        inline: [
+          "tslib",
+          /@radix-ui/,
+          "lucide-react",
+          "clsx",
+          "tailwind-merge",
+          "cmdk",
+          "sonner",
+          "vaul",
+          "input-otp",
+          "class-variance-authority",
+          "recharts",
+          "lodash",
+          "date-fns"
+        ]
       }
     }),
     react(),
