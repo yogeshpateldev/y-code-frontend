@@ -5,10 +5,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
-import { 
-  ZoomIn, ZoomOut, Maximize2, Network, Loader2, AlertCircle, 
+import {
+  ZoomIn, ZoomOut, Maximize2, Network, Loader2, AlertCircle,
   FileCode, Cpu, Layers, Box, HelpCircle, Search, Terminal,
-  ArrowRight, ArrowLeft, Eye, Compass, RefreshCw, ShieldCheck, 
+  ArrowRight, ArrowLeft, Eye, Compass, RefreshCw, ShieldCheck,
   Database, Server, Split, Move, Focus, Sparkles, Filter, X
 } from "lucide-react";
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
@@ -17,11 +17,11 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/app/graph")({
-  head: () => ({ 
+  head: () => ({
     meta: [
-      { title: "Dependency Graph & Visual Topology — YCode" }, 
+      { title: "Dependency Graph & Visual Topology — YCode" },
       { name: "description", content: "Interactive, high-fidelity visual dependency graph with draggable physics, hierarchical DAG, and cluster hulls." }
-    ] 
+    ]
   }),
   component: GraphPage,
 });
@@ -164,7 +164,7 @@ export function GraphPage() {
           const edges = data.edges || [];
           setRawNodes(nodes);
           setRawEdges(edges);
-          
+
           // Initial Layout Position Calculation
           computeLayoutPositions(nodes, edges, layoutMode, viewMode, activeCategory);
         } else {
@@ -183,8 +183,8 @@ export function GraphPage() {
 
   // Compute Layout Positions (Hierarchical DAG, Cluster Blocks, or Force Orbit)
   const computeLayoutPositions = (
-    nodes: any[], 
-    edges: any[], 
+    nodes: any[],
+    edges: any[],
     mode: "hierarchical" | "clusters" | "force",
     vMode: "files" | "symbols",
     category: string
@@ -296,7 +296,7 @@ export function GraphPage() {
 
     if (searchTerm.trim()) {
       const term = searchTerm.toLowerCase();
-      nodes = nodes.filter(n => 
+      nodes = nodes.filter(n =>
         n.name.toLowerCase().includes(term) || (n.filePath && n.filePath.toLowerCase().includes(term))
       );
     }
@@ -381,7 +381,7 @@ export function GraphPage() {
         };
       });
 
-    const definitions = node.type === "file" 
+    const definitions = node.type === "file"
       ? rawNodes.filter(n => n.filePath === node.filePath && n.type !== "file" && n.type !== "import")
       : [];
 
@@ -570,7 +570,7 @@ export function GraphPage() {
             </SelectContent>
           </Select>
 
-          {/* Layout Mode Switcher */}
+          {/* Layout Mode Switcher
           <div className="flex rounded-lg border border-border bg-card p-0.5 h-8 items-center">
             <button
               onClick={() => handleLayoutChange("hierarchical")}
@@ -604,7 +604,7 @@ export function GraphPage() {
               <Compass className="h-3 w-3" />
               <span>Force Radial</span>
             </button>
-          </div>
+          </div> */}
 
           {/* Search Box */}
           <div className="relative w-44">
@@ -762,8 +762,8 @@ export function GraphPage() {
                         className={cn("transition-all duration-200", isConnected && "animate-pulse")}
                         markerEnd={
                           isIncoming ? "url(#arrow-incoming)" :
-                          isOutgoing ? "url(#arrow-outgoing)" :
-                          "url(#arrow-neutral)"
+                            isOutgoing ? "url(#arrow-outgoing)" :
+                              "url(#arrow-neutral)"
                         }
                       />
                     );
@@ -974,7 +974,7 @@ export function GraphPage() {
                     </div>
                     {selectedNodeDetails.incoming.length > 0 ? (
                       <div className="space-y-1.5 max-h-28 overflow-y-auto">
-                        {selectedNodeDetails.incoming.map((dep, i) => (
+                        {selectedNodeDetails.incoming.map((dep: any, i: number) => (
                           <div
                             key={i}
                             onClick={() => handleFlyToNode(dep.id)}
@@ -999,7 +999,7 @@ export function GraphPage() {
                     </div>
                     {selectedNodeDetails.outgoing.length > 0 ? (
                       <div className="space-y-1.5 max-h-28 overflow-y-auto">
-                        {selectedNodeDetails.outgoing.map((dep, i) => (
+                        {selectedNodeDetails.outgoing.map((dep: any, i: number) => (
                           <div
                             key={i}
                             onClick={() => handleFlyToNode(dep.id)}
@@ -1022,7 +1022,7 @@ export function GraphPage() {
                         <span>Functions & Classes ({selectedNodeDetails.definitions.length})</span>
                       </div>
                       <div className="flex flex-wrap gap-1 max-h-28 overflow-y-auto">
-                        {selectedNodeDetails.definitions.map((def, i) => (
+                        {selectedNodeDetails.definitions.map((def: any, i: number) => (
                           <Badge key={i} variant="outline" className="text-[9px] font-mono">
                             {def.name} ({def.type})
                           </Badge>

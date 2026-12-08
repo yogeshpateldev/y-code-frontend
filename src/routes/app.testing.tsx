@@ -264,9 +264,9 @@ ${testingData?.untestedCriticalModules?.length === 0 ? "✅ All identified criti
   const healthGrade = healthScore >= 80 ? "A" : healthScore >= 60 ? "B" : healthScore >= 40 ? "C" : "D";
   const healthColor =
     healthScore >= 80 ? "text-emerald-400 border-emerald-500/30 bg-emerald-500/10" :
-    healthScore >= 60 ? "text-blue-400 border-blue-500/30 bg-blue-500/10" :
-    healthScore >= 40 ? "text-amber-400 border-amber-500/30 bg-amber-500/10" :
-    "text-rose-400 border-rose-500/30 bg-rose-500/10";
+      healthScore >= 60 ? "text-blue-400 border-blue-500/30 bg-blue-500/10" :
+        healthScore >= 40 ? "text-amber-400 border-amber-500/30 bg-amber-500/10" :
+          "text-rose-400 border-rose-500/30 bg-rose-500/10";
 
   return (
     <div className="p-6 md:p-8 space-y-8 max-w-7xl mx-auto">
@@ -433,10 +433,10 @@ ${testingData?.untestedCriticalModules?.length === 0 ? "✅ All identified criti
                 <FileCode2 className="h-4 w-4" />
                 <span>Discovered Test Files ({testingData?.totalTestFiles || 0})</span>
               </TabsTrigger>
-              <TabsTrigger value="strategy" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+              {/* <TabsTrigger value="strategy" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                 <Sparkles className="h-4 w-4" />
                 <span>QA Recommendations</span>
-              </TabsTrigger>
+              </TabsTrigger> */}
             </TabsList>
 
             {/* TAB 1: Untested Critical Modules */}
@@ -577,10 +577,10 @@ ${testingData?.untestedCriticalModules?.length === 0 ? "✅ All identified criti
                       <span>{rec}</span>
                     </div>
                   )) || (
-                    <div className="text-xs text-muted-foreground">
-                      Prioritize writing unit tests for authentication middleware and database controllers.
-                    </div>
-                  )}
+                      <div className="text-xs text-muted-foreground">
+                        Prioritize writing unit tests for authentication middleware and database controllers.
+                      </div>
+                    )}
                 </div>
               </Card>
             </TabsContent>

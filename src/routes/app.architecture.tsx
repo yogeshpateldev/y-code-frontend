@@ -15,7 +15,8 @@ import {
   Network, ZoomIn, ZoomOut, Maximize2, Move, Sparkles, AlertCircle,
   Loader2, Download, Code2, CheckCircle2, Info, ChevronRight, Eye,
   Activity, ArrowDownUp, Check, Copy, FileText, Share2,
-  CornerDownRight, Globe, Lock, Workflow, Terminal, ChevronDown, ChevronUp, Printer
+  CornerDownRight, Globe, Lock, Workflow, Terminal, ChevronDown, ChevronUp, Printer,
+  ShieldAlert
 } from "lucide-react";
 import { apiFetch } from "@/lib/auth";
 import { toast } from "sonner";
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/app/architecture")({
   head: () => ({
     meta: [
       { title: "Architecture Studio & System Flow Drawing — YCode" },
-      { name: "description", content: "Interactive 5-tier system architecture blueprint, expandable in-place request flow breakdown, API catalog, and module topology." }
+      { name: "description", content: "Interactive 5-tier system architecture blueprint, expandable in-place request flow breakdown and API catalogand." }
     ]
   }),
   component: ArchPage,
@@ -224,7 +225,7 @@ function getRelativeDirName(filePath: string): string {
 // Force-Directed Graph Layout Solver for Folder Nodes
 const runFolderLayout = (nodes: any[], edges: any[], width = 900, height = 480) => {
   if (nodes.length === 0) return [];
-  
+
   const layoutNodes = nodes.map((node, i) => {
     const angle = (i / nodes.length) * 2 * Math.PI;
     const r = 90 + Math.random() * 60;
@@ -254,7 +255,7 @@ const runFolderLayout = (nodes: any[], edges: any[], width = 900, height = 480) 
         const dy = n2.y - n1.y;
         const distSq = dx * dx + dy * dy + 0.1;
         const dist = Math.sqrt(distSq);
-        
+
         if (dist < 280) {
           const force = repulsionForce / distSq;
           const fx = (dx / dist) * force;
@@ -274,7 +275,7 @@ const runFolderLayout = (nodes: any[], edges: any[], width = 900, height = 480) 
         const dx = targetNode.x - sourceNode.x;
         const dy = targetNode.y - sourceNode.y;
         const dist = Math.sqrt(dx * dx + dy * dy) || 0.1;
-        
+
         if (dist > idealDistance) {
           const force = (dist - idealDistance) * attractionForce;
           const fx = (dx / dist) * force;
@@ -883,11 +884,11 @@ ${codebaseAnalysisResult.folders.map(f => `- **${f.name}** (\`${f.path}\`): ${f.
               <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
                 System Architecture Drawing & Request Flow Studio
                 <Badge variant="outline" className="text-xs font-mono border-amber-500/30 text-amber-400 bg-amber-500/5">
-                  Expandable Blueprint
+                  Blueprint
                 </Badge>
               </h1>
               <p className="text-sm text-muted-foreground mt-0.5">
-                5-tier architectural flow drawing with in-place step explanations, real repository files, API catalog, and module topology.
+                5-tier architectural flow drawing with in-place step explanations, real repository files and API catalog.
               </p>
             </div>
           </div>
@@ -987,16 +988,16 @@ ${codebaseAnalysisResult.folders.map(f => `- **${f.name}** (\`${f.path}\`): ${f.
               </TabsTrigger>
               <TabsTrigger value="endpoints" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                 <Server className="h-4 w-4" />
-                <span>Discovered APIs & Schemas ({endpointsList.length + dbModelsList.length})</span>
+                <span>Discovered APIs({endpointsList.length + dbModelsList.length})</span>
               </TabsTrigger>
-              <TabsTrigger value="topology" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+              {/* <TabsTrigger value="topology" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                 <Network className="h-4 w-4" />
                 <span>Module Topology</span>
               </TabsTrigger>
               <TabsTrigger value="qa" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                 <Sparkles className="h-4 w-4" />
                 <span>Architecture AI Reasoner</span>
-              </TabsTrigger>
+              </TabsTrigger> */}
             </TabsList>
 
             {/* TAB 1: SYSTEM ARCHITECTURE FLOW DRAWING WITH IN-PLACE EXPANDABLE TIERS & FILES */}
@@ -1238,7 +1239,7 @@ ${codebaseAnalysisResult.folders.map(f => `- **${f.name}** (\`${f.path}\`): ${f.
               {/* Top Filter and Search Toolbar */}
               <div className="p-4 rounded-xl border border-border bg-card/60 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-center gap-2">
+                  {/* <div className="flex items-center gap-2">
                     <button
                       onClick={() => setApiSubTab("endpoints")}
                       className={cn(
@@ -1263,7 +1264,7 @@ ${codebaseAnalysisResult.folders.map(f => `- **${f.name}** (\`${f.path}\`): ${f.
                       <Database className="h-3.5 w-3.5" />
                       <span>Database Schemas ({dbModelsList.length})</span>
                     </button>
-                  </div>
+                  </div> */}
 
                   <div className="relative w-full sm:w-72">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
@@ -1356,11 +1357,11 @@ ${codebaseAnalysisResult.folders.map(f => `- **${f.name}** (\`${f.path}\`): ${f.
                               <div className="flex items-center gap-3 min-w-0">
                                 <div className="grid h-8 w-8 place-items-center rounded-lg bg-primary/10 text-primary border border-primary/20 shrink-0">
                                   {sec.key === "auth" ? <ShieldCheck className="h-4 w-4" /> :
-                                   sec.key === "analytics" ? <ShieldAlert className="h-4 w-4" /> :
-                                   sec.key === "repositories" ? <GitBranch className="h-4 w-4" /> :
-                                   sec.key === "ai_chat" ? <Sparkles className="h-4 w-4" /> :
-                                   sec.key === "search" ? <FileCode className="h-4 w-4" /> :
-                                   <Server className="h-4 w-4" />}
+                                    sec.key === "analytics" ? <ShieldAlert className="h-4 w-4" /> :
+                                      sec.key === "repositories" ? <GitBranch className="h-4 w-4" /> :
+                                        sec.key === "ai_chat" ? <Sparkles className="h-4 w-4" /> :
+                                          sec.key === "search" ? <FileCode className="h-4 w-4" /> :
+                                            <Server className="h-4 w-4" />}
                                 </div>
                                 <div className="min-w-0">
                                   <div className="flex items-center gap-2">
@@ -1396,9 +1397,9 @@ ${codebaseAnalysisResult.folders.map(f => `- **${f.name}** (\`${f.path}\`): ${f.
                                               className={cn(
                                                 "px-2.5 py-1 text-xs font-mono font-black rounded-lg shrink-0 uppercase tracking-wider",
                                                 isGet ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30" :
-                                                isPost ? "bg-indigo-500/15 text-indigo-400 border border-indigo-500/30" :
-                                                isDelete ? "bg-rose-500/15 text-rose-400 border border-rose-500/30" :
-                                                "bg-amber-500/15 text-amber-400 border border-amber-500/30"
+                                                  isPost ? "bg-indigo-500/15 text-indigo-400 border border-indigo-500/30" :
+                                                    isDelete ? "bg-rose-500/15 text-rose-400 border border-rose-500/30" :
+                                                      "bg-amber-500/15 text-amber-400 border border-amber-500/30"
                                               )}
                                             >
                                               {e.method}

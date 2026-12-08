@@ -357,7 +357,7 @@ function Dashboard() {
               </div>
               <div>
                 <div className="font-bold text-sm text-foreground truncate">{card.title}</div>
-                <div className="text-[11px] text-muted-foreground truncate">{card.desc}</div>
+                {/* <div className="text-[11px] text-muted-foreground truncate">{card.desc}</div> */}
               </div>
             </Link>
           ))}

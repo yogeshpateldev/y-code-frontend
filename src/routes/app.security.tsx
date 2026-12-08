@@ -297,8 +297,8 @@ ${group.map((item: any) => `- \`${item.filePath}\` (Lines ${item.startLine}-${it
     overallScore >= 90 ? "A+" : overallScore >= 80 ? "A" : overallScore >= 70 ? "B" : overallScore >= 60 ? "C" : "F";
   const gradeColor =
     overallScore >= 80 ? "text-emerald-400 border-emerald-500/30 bg-emerald-500/10" :
-    overallScore >= 70 ? "text-amber-400 border-amber-500/30 bg-amber-500/10" :
-    "text-rose-400 border-rose-500/30 bg-rose-500/10";
+      overallScore >= 70 ? "text-amber-400 border-amber-500/30 bg-amber-500/10" :
+        "text-rose-400 border-rose-500/30 bg-rose-500/10";
 
   return (
     <div className="p-6 md:p-8 space-y-8 max-w-7xl mx-auto">
@@ -561,10 +561,10 @@ ${group.map((item: any) => `- \`${item.filePath}\` (Lines ${item.startLine}-${it
                 <Cpu className="h-4 w-4" />
                 <span>Complexity Hotspots</span>
               </TabsTrigger>
-              <TabsTrigger value="impact" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+              {/* <TabsTrigger value="impact" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                 <Zap className="h-4 w-4" />
                 <span>Impact Simulator</span>
-              </TabsTrigger>
+              </TabsTrigger> */}
             </TabsList>
 
             {/* TAB 1: Vulnerabilities */}
@@ -617,8 +617,8 @@ ${group.map((item: any) => `- \`${item.filePath}\` (Lines ${item.startLine}-${it
                     const badgeColor = isHigh
                       ? "bg-rose-500/15 text-rose-400 border-rose-500/30"
                       : isMedium
-                      ? "bg-amber-500/15 text-amber-400 border-amber-500/30"
-                      : "bg-slate-500/15 text-slate-300 border-slate-500/30";
+                        ? "bg-amber-500/15 text-amber-400 border-amber-500/30"
+                        : "bg-slate-500/15 text-slate-300 border-slate-500/30";
 
                     return (
                       <Card key={idx} className="border-border bg-card/60 overflow-hidden shadow-sm hover:border-border/90 transition-all">
@@ -854,8 +854,8 @@ ${group.map((item: any) => `- \`${item.filePath}\` (Lines ${item.startLine}-${it
                             simResult.riskLevel === "high"
                               ? "bg-rose-500/20 text-rose-400 border-rose-500/40"
                               : simResult.riskLevel === "medium"
-                              ? "bg-amber-500/20 text-amber-400 border-amber-500/40"
-                              : "bg-emerald-500/20 text-emerald-400 border-emerald-500/40"
+                                ? "bg-amber-500/20 text-amber-400 border-amber-500/40"
+                                : "bg-emerald-500/20 text-emerald-400 border-emerald-500/40"
                           )}
                         >
                           {simResult.riskLevel || "Low"} Risk Impact

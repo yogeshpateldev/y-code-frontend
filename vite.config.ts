@@ -12,11 +12,7 @@ export default defineConfig({
       server: { entry: "server" }
     }),
     nitro({
-      preset: "vercel",
-      externals: {
-        inline: [/.*/],
-        trace: false
-      }
+      preset: "vercel"
     }),
     react(),
     tailwindcss()

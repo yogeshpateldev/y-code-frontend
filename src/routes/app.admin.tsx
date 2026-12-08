@@ -26,6 +26,7 @@ export const Route = createFileRoute("/app/admin")({
 interface AdminStats {
   users: number;
   repositories: number;
+  deletedRepositories?: number;
   nodes: number;
   edges: number;
   embeddings: number;
@@ -41,6 +42,7 @@ interface AdminUser {
   role: string;
   createdAt: string;
   repoCount: number;
+  deletedReposCount?: number;
   convCount: number;
 }
 
