@@ -1,124 +1,159 @@
-# Frontend Architecture - Codebase Intelligence Platform (CIP)
+# Codebase Intelligence Platform (CIP) — Frontend
 
-This document describes the structure, components, and design patterns of the **CIP Client**, located in the `frontend-main` directory.
+This directory contains the **CIP Web Client** (`frontend-main`), built with React 19, TypeScript, TanStack Start, Tailwind CSS v4, and shadcn/ui. It provides the web interface for repository indexing, AI codebase chat with inline source citations, AST dependency graph visualization, architecture/security/testing analytics, and admin management.
 
 ---
 
-## 🛠️ Technology Stack
+## 🛠️ Tech Stack
 
-The frontend is built on a modern React meta-framework architecture:
-- **Core Framework:** [React 18](https://react.dev/) & [TypeScript](https://www.typescriptlang.org/)
-- **Meta-Framework & Routing:** [TanStack Start](https://tanstack.com/router/v1/docs/start/overview) (file-based routing, server-side rendering, and hydration)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/) for fluid responsive designs and utility-first styling
-- **Components:** [shadcn/ui](https://ui.shadcn.com/) (built on Radix UI primitives) for accessible visual elements
-- **Build Tool:** [Vite](https://vite.dev/) configured with automatic backend routing proxies
+- **Core Framework:** [React 19](https://react.dev/) & [TypeScript](https://www.typescriptlang.org/)
+- **Meta-Framework & Routing:** [TanStack Start](https://tanstack.com/start/latest) & [TanStack Router](https://tanstack.com/router/latest) (file-based routing + SSR)
+- **Data Fetching:** [TanStack Query](https://tanstack.com/query/latest)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`)
+- **UI Primitives & Icons:** [shadcn/ui](https://ui.shadcn.com/) (Radix UI), [Lucide React](https://lucide.dev/), [Recharts](https://recharts.org/), [Sonner](https://sonner.emilkowal.ski/)
+- **Forms & Validation:** `react-hook-form` + `zod`
+- **Build & Deployment:** [Vite](https://vite.dev/) + [Nitro](https://nitro.build/) (configured with the `vercel` preset)
 
 ---
 
 ## 📁 Directory Structure
 
-```
+```text
 frontend-main/
 ├── src/
 │   ├── components/
-│   │   ├── ui/               # Reusable shadcn/ui components (buttons, inputs, cards, etc.)
-│   │   ├── auth-layout.tsx   # Common layout wrapper for login/register pages
-│   │   └── repo-status.tsx   # Visual status badge for indexing jobs
+│   │   ├── ui/                    # Reusable shadcn/ui components (Radix primitives)
+│   │   ├── auth-layout.tsx        # Shared layout wrapper for auth pages
+│   │   ├── markdown-renderer.tsx  # Markdown & code-block renderer for AI responses
+│   │   └── repo-status.tsx        # Indexing status badge component
 │   │
-│   ├── hooks/                # Custom React Hooks
-│   │   └── use-mobile.tsx    # Hook to detect mobile viewports
+│   ├── hooks/
+│   │   └── use-mobile.tsx         # Responsive mobile viewport hook
 │   │
-│   ├── lib/                  # Core helpers and utilities
-│   │   ├── auth.ts           # Session manager & fetch wrappers for JWT authentication
-│   │   ├── mock-data.ts      # Mock dataset for development fallback
-│   │   └── utils.ts          # Tailwind CSS class merger (cn helper)
+│   ├── lib/
+│   │   ├── auth.ts                # JWT storage, `getApiUrl`, & `apiFetch` wrapper
+│   │   ├── error-capture.ts       # Client error capture utilities
+│   │   ├── error-page.ts          # Error page helpers
+│   │   ├── error-reporting.ts     # Error reporting helpers
+│   │   ├── mock-data.ts           # Fallback mock data for UI development
+│   │   └── utils.ts               # `cn()` Tailwind class merge helper
 │   │
-│   ├── routes/               # File-based routing definitions
-│   │   ├── __root.tsx        # Root HTML shell structure, metadata, & global styles
-│   │   ├── index.tsx         # Public marketing landing page
-│   │   ├── login.tsx         # Registration/Login forms
-│   │   ├── app.tsx           # Dashboard layout container (Sidebar + Header)
-│   │   ├── app.index.tsx     # main Dashboard view (stats & search bar)
-│   │   ├── app.chat.tsx      # AI Conversation module with source code citations
-│   │   ├── app.graph.tsx     # AST node visual relationship layout
-│   │   └── app.repositories.tsx # Monitored directories and indexing history
+│   ├── routes/                    # File-based TanStack Router routes
+│   │   ├── __root.tsx             # Root HTML shell, providers, & global styles
+│   │   ├── index.tsx              # Public landing page (`/`)
+│   │   ├── login.tsx              # Login page (`/login`)
+│   │   ├── register.tsx           # OTP-verified registration page (`/register`)
+│   │   ├── forgot-password.tsx    # Password reset flow (`/forgot-password`)
+│   │   ├── auth.callback.tsx      # GitHub OAuth callback handler (`/auth/callback`)
+│   │   ├── app.tsx                # Authenticated dashboard shell (sidebar + header)
+│   │   ├── app.index.tsx          # Dashboard overview & quick search (`/app`)
+│   │   ├── app.repositories.index.tsx # Repository list & indexer (`/app/repositories`)
+│   │   ├── app.repositories.$id.tsx   # Repository detail view (`/app/repositories/:id`)
+│   │   ├── app.chat.tsx           # Grounded AI Q&A chat (`/app/chat`)
+│   │   ├── app.graph.tsx          # Interactive AST dependency graph (`/app/graph`)
+│   │   ├── app.architecture.tsx   # Codebase structure & impact analysis (`/app/architecture`)
+│   │   ├── app.security.tsx       # Security audit findings (`/app/security`)
+│   │   ├── app.testing.tsx        # Testing & maintainability metrics (`/app/testing`)
+│   │   ├── app.settings.tsx       # User profile, LLM provider, & API keys (`/app/settings`)
+│   │   └── app.admin.tsx          # Admin dashboard (`/app/admin`)
 │   │
-│   ├── styles.css            # Global CSS styles & Tailwind directives
-│   ├── router.tsx            # TanStack Router instances config
-│   ├── start.ts              # TanStack Start middleware & SSR configurations
-│   └── server.ts             # Entry-point for TanStack server handler
+│   ├── types/
+│   │   └── repository.ts          # Shared TypeScript interfaces for repositories
+│   ├── router.tsx                 # TanStack Router configuration
+│   ├── routeTree.gen.ts           # Auto-generated route tree (do not edit manually)
+│   ├── start.ts                   # TanStack Start entry config
+│   ├── server.ts                  # SSR server entry point
+│   └── styles.css                 # Global CSS & Tailwind v4 directives
 │
-├── vite.config.ts            # Vite proxy definitions
-└── tsconfig.json             # TypeScript settings
+├── vite.config.ts                 # Vite, Nitro, & local API proxy configuration
+├── tsconfig.json                  # TypeScript configuration (`@/*` -> `./src/*`)
+├── components.json                # shadcn/ui configuration
+└── package.json                   # Scripts & dependencies
 ```
 
 ---
 
-## 🧭 Routing Architecture (`src/routes/`)
+## ⚡ Quick Start
 
-TanStack Router automatically generates static route trees in `src/routeTree.gen.ts` based on the file layout:
+### 1. Prerequisites
+- **Node.js** v18+ and **pnpm**
+- Running **backend** server on `http://127.0.0.1:3000` (see [`../backend/README.md`](../backend/README.md))
 
-### 1. Public Routes
-* **`/` (`index.tsx`):** Marketing landing page introducing platform capabilities (AST parsing, hybrid search, AI reasoning).
-* **`/login` & `/register` (`login.tsx` / `register.tsx`):** Unauthenticated login, registration, and onboarding flows.
-
-### 2. Authenticated Shell (`app.tsx`)
-This layout serves as the parent container for all dashboard activities:
-* Wraps downstream routes in a responsive shell containing the **Sidebar** layout (main features, user account, app switcher) and a global top navbar.
-
-### 3. Core App Subroutes
-* **`/app` (`app.index.tsx`):** The primary hub display. Displays key platform KPIs (total files, code nodes indexed, query history) and a central codebase query engine.
-* **`/app/repositories` (`app.repositories.tsx` / `app.repositories.$id.tsx`):** Repository manager. Allows developers to add codebases, trigger index runs, and monitor ingestion tasks.
-* **`/app/chat` (`app.chat.tsx`):** Interactive AI Assistant. Exposes a conversation panel equipped with full semantic search capability, references, and formatted markdown code blocks citing the codebase.
-* **`/app/graph` (`app.graph.tsx`):** Interactive visualization screen. Renders class hierarchies and function execution graphs generated during parser execution.
-* **`/app/settings` (`app.settings.tsx`):** User profile modifications, AI models configuration, and theme toggling.
-
----
-
-## 🔒 Authentication & API Integration
-
-All HTTP calls to the backend are consolidated through `src/lib/auth.ts`:
-
-* **Session Storage:** JWT tokens are stored in the client's `localStorage` as `ycode_auth_token`, along with basic user profiles.
-* **`apiFetch` Wrapper:** A tailored wrapper around the browser `fetch` API:
-  * Automatically injects the `Authorization: Bearer <token>` header if a token is present.
-  * Captures `401 Unauthorized` responses, clears expired tokens, and automatically redirects the client browser back to `/login`.
-
----
-
-## 🔌 Vite Proxy Configuration
-
-To prevent Cross-Origin Resource Sharing (CORS) complications during local development, the [vite.config.ts](file:///c:/Project/Codebase%20Intelligence%20Platform/frontend-main/vite.config.ts) file is configured to proxy all API requests to the Fastify instance:
-
-```ts
-proxy: {
-  '/auth': 'http://127.0.0.1:3000',
-  '/index': 'http://127.0.0.1:3000',
-  '/search': 'http://127.0.0.1:3000',
-  '/query': 'http://127.0.0.1:3000',
-  '/file': 'http://127.0.0.1:3000',
-  '/stats': 'http://127.0.0.1:3000',
-  '/repositories': 'http://127.0.0.1:3000',
-}
+### 2. Install Dependencies
+From the monorepo root (recommended) or inside `frontend-main/`:
+```bash
+pnpm install
 ```
-This ensures that the client code communicates with backend endpoints natively relative to local origin (e.g. `/auth/login` maps correctly).
+
+### 3. Configure Environment Variables
+Create `frontend-main/.env` (optional for local dev, required for production deployments):
+
+```env
+VITE_ENV=development
+VITE_API_URL=http://localhost:3000
+```
+
+> **Note:** In `src/lib/auth.ts`, when running on `localhost` or `127.0.0.1`, API requests automatically target `http://localhost:3000`. In deployed environments, requests use `VITE_API_URL`.
+
+### 4. Available Scripts
+
+```bash
+# Start development server (http://localhost:5173)
+pnpm run dev
+
+# Build for production
+pnpm run build
+
+# Build in development mode
+pnpm run build:dev
+
+# Preview production build
+pnpm run preview
+
+# Lint & format
+pnpm run lint
+pnpm run format
+```
 
 ---
 
-## 🚀 Vercel + Render Deployment & Environment Variables
+## 🧭 Routing & Features
 
-When deploying YCode as a split application (hosting the frontend client on **Vercel** and the backend API server on **Render**):
+TanStack Router auto-generates `src/routeTree.gen.ts` from `src/routes/`.
 
-### 1. Configure the Frontend Environment Variable
-On Vercel, you need to add an environment variable to let the frontend bundle point to your Render backend API directly instead of the local proxy:
+### Public Routes
+- **`/` (`index.tsx`):** Marketing & feature overview landing page.
+- **`/login` (`login.tsx`):** Email/password sign-in and GitHub OAuth entry.
+- **`/register` (`register.tsx`):** Account creation with 6-digit email OTP verification.
+- **`/forgot-password` (`forgot-password.tsx`):** OTP-based password reset flow.
+- **`/auth/callback` (`auth.callback.tsx`):** Completes GitHub OAuth login and stores the JWT.
 
-1. Go to your project settings in the **Vercel Dashboard**.
-2. Navigate to **Environment Variables**.
-3. Create a new variable:
-   - **Key:** `VITE_API_URL`
-   - **Value:** `https://your-backend.onrender.com` (replace with your actual Render service URL, make sure there is no trailing slash).
-4. Save and trigger a redeploy of your Vercel project.
+### Authenticated Dashboard (`/app/*`)
+Protected by the layout shell in `src/routes/app.tsx`:
+- **`/app` (`app.index.tsx`):** Overview KPIs, recent activity, and quick semantic search.
+- **`/app/repositories` (`app.repositories.index.tsx`) & `/app/repositories/:id` (`app.repositories.$id.tsx`):** Index local paths or GitHub repositories, inspect parsed files, and manage repositories.
+- **`/app/chat` (`app.chat.tsx`):** Persistent multi-turn AI chat grounded in indexed code with clickable file/line citations.
+- **`/app/graph` (`app.graph.tsx`):** Interactive AST and import dependency graph viewer.
+- **`/app/architecture` (`app.architecture.tsx`):** Module structure, dead-code, duplicate-code, and impact analysis.
+- **`/app/security` (`app.security.tsx`):** Static security findings and severity breakdown.
+- **`/app/testing` (`app.testing.tsx`):** Test coverage heuristics and maintainability metrics.
+- **`/app/settings` (`app.settings.tsx`):** Configure LLM provider (`gemini` / `groq`), model names, and API keys.
+- **`/app/admin` (`app.admin.tsx`):** Platform stats, user role management, and global repository oversight (admin role required).
 
-### 2. Configure CORS on the Backend
-To allow the browser to send requests from your Vercel URL to your Render backend, ensure that CORS is properly allowed on Render by configuring your Vercel domain in your backend settings, or setting up appropriate headers in your Fastify server.
+---
 
+## 🔒 Authentication & API Client
+
+HTTP communication is centralized in [`src/lib/auth.ts`](src/lib/auth.ts):
+- **Token Storage:** Stores the JWT in `localStorage` under `ycode_auth_token` and the user object under `ycode_auth_user`.
+- **`apiFetch(url, options)`:** Automatically attaches `Authorization: Bearer <token>`, resolves the backend base URL, and redirects to `/login` on `401 Unauthorized` responses.
+
+---
+
+## 🔌 Local Dev Proxy & Production Deployment
+
+During local development, [`vite.config.ts`](vite.config.ts) proxies `/auth`, `/index`, `/search`, `/query`, `/file`, `/stats`, `/repositories`, `/settings`, and `/admin` to `http://127.0.0.1:3000`.
+
+For split production deployment (e.g., **Vercel** for `frontend-main` + **Render** for `backend`):
+1. Set `VITE_API_URL` in your frontend hosting environment variables to your backend URL (e.g. `https://your-backend.onrender.com`, without a trailing slash).
+2. Add your frontend origin to `ALLOWED_ORIGINS` and `FRONTEND_URL` in the backend environment variables so CORS and OAuth redirects work properly.
