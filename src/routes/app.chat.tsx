@@ -739,7 +739,7 @@ function MessageBubble({
             <div className="space-y-1.5">
               {m.refs.map((r) => (
                 <button
-                  key={r.file}
+                  key={`${r.file}:${r.lines}`}
                   onClick={() => onRefClick(r.file, r.lines)}
                   className="flex items-center gap-2 text-xs text-left w-full hover:text-primary transition-colors cursor-pointer focus:outline-none"
                 >
